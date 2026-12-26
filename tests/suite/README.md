@@ -102,9 +102,10 @@ session, `source("tests/suite/review.R")` leaves it running in the background
 until `stop_review_server()`. The page re-reads the review state on every
 load, so a re-run or an agent decision shows on refresh.
 
-- The suite overview (tiles by family, coloured by status) is the default
-  view, unless the link names an output. The sidebar groups every output by
-  status, with search; "your turn" is the inbox of Agent approved outputs.
+- The suite overview (tiles by family, coloured by status; hover one for its
+  title) is the default view, unless the link names an output. The sidebar
+  groups every output by status, with search; "your turn" is the inbox of
+  Agent approved outputs.
   The page follows the system's light or dark setting.
 - Each inbox item shows its `title` and `purpose`, the agent note ("Why it
   was made" or "Why it changed"), the output (an image with swipe or

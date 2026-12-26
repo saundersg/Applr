@@ -286,11 +286,22 @@ function overview() {
   const count = s => ids().filter(id => key(OUT[id]) === s).length;
   const f = ui.filter.toLowerCase();
   const rows = Object.keys(fams).sort().map(fam => `<div class="fam"><div><b>${esc(fam)}</b><span class="muted">${fams[fam].length} output${fams[fam].length > 1 ? "s" : ""}</span></div>
-    <div class="tiles">${fams[fam].map(id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" title="${esc(id)}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}"></div>`).join("")}</div></div>`).join("");
+    <div class="tiles">${fams[fam].map(id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" aria-label="${esc(titleOf(OUT[id]))}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}" data-tip></div>`).join("")}</div></div>`).join("");
   return `<div class="head"><h2>Suite overview</h2><button data-act="next" ${yourQueue().length ? "" : "disabled"}>Next needing me →</button></div>
     <div class="legend small muted">${GROUP_ORDER.map(s => `<span><i class="sw t-${s}"></i>${STATUS_LABEL[s]}: ${count(s)}</span>`).join("")}</div>
     <div>${rows || `<p class="muted">No judged outputs yet.</p>`}</div>
-    <p class="muted small">One tile per judged output, grouped by the family of the first function its case covers. Click a tile to open it; the sidebar search dims the rest.</p>`;
+    <p class="muted small">One tile per judged output, grouped by the family of the first function its case covers. Click a tile to open it; the sidebar search dims the rest.</p>
+    <div id="tip" hidden></div>`;
+}
+
+// Shown at once, unlike a native title, and kept inside the window.
+function showTip(tile) {
+  const tip = document.getElementById("tip"), o = OUT[tile.dataset.pick], at = tile.getBoundingClientRect();
+  tip.innerHTML = `<b>${esc(titleOf(o))}</b><div class="small muted">${STATUS_LABEL[key(o)]}</div>${titleOf(o) === o.id ? "" : `<div class="mono muted">${esc(o.id)}</div>`}`;
+  tip.hidden = false;
+  const below = at.bottom + 6, fits = below + tip.offsetHeight <= innerHeight;
+  tip.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - tip.offsetWidth - 8))}px`;
+  tip.style.top = `${fits ? below : at.top - tip.offsetHeight - 6}px`;
 }
 
 // ---- inventory ----
@@ -506,6 +517,10 @@ function render() {
   }));
   app.querySelectorAll("[data-group]").forEach(h => h.addEventListener("click", () => { ui.open[h.dataset.group] = !ui.open[h.dataset.group]; render(); }));
   app.querySelectorAll("[data-pick]").forEach(d => d.addEventListener("click", () => go("case", d.dataset.pick)));
+  app.querySelectorAll("[data-tip]").forEach(t => {
+    t.addEventListener("mouseenter", () => showTip(t));
+    t.addEventListener("mouseleave", () => { document.getElementById("tip").hidden = true; });
+  });
   app.querySelectorAll("[data-case]").forEach(d => d.addEventListener("click", () => { const id = firstOutputOf(d.dataset.case); if (id) go("case", id); }));
   app.querySelectorAll("[data-go]").forEach(d => d.addEventListener("click", e => { e.preventDefault(); go(d.dataset.go); }));
   app.querySelectorAll("[data-compare]").forEach(b => b.addEventListener("click", () => { ui.compare = b.dataset.compare; render(); }));
