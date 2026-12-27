@@ -2325,50 +2325,50 @@
     "view": "image",
     "states": "plot"
   },
-  "text_equation_shapes/factor_terms": {
-    "agent_note": "LaTeX factor labels match lm_equation()'s three styles: (Species=\"versicolor\"), [versicolor], Speciesversicolor, interactions joined with ':'. factor(cyl) and as.factor(am) keep their call in the label. factor(cyl)6 and 8 both round to -4.79 at 3 significant figures (-4.786, -4.792); that's rounding, not a repeat. The quotes inside \\text{} typeset as straight-ish quotes in LaTeX, readable but not ideal.",
+  "text_equations/simple": {
+    "agent_note": "Read both: response, intercept, then coefficient*term, with '- 5.34*wt' rather than '+ -5.34*wt'. New: the plainest equations; the other two outputs vary the terms and the model.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-13T18:27:58-0700",
-    "case": "text_equation_shapes",
-    "type": "returned_text",
-    "view": "text",
-    "states": "text",
-    "fingerprint": "dfe97ecfdc9b",
-    "parts": {
-      "main": "dfe97ecfdc9b"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
-  "text_equations/equations": {
-    "agent_note": "Eight models' equations. Simple, multiple, transformed (log(mpg) response, I(wt^2) kept), no intercept, rank-deficient (NA term dropped) and exact fit ('y = 0 + 2*x', residue zeroed) all read well. KNOWN BUG: intercept-only gives 'mpg = 20.1 + *'. The 0 intercept in 'y = 0 + 2*x' is arguably noise worth dropping; your call.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:29-0700",
+    "when": "2026-12-27T01:24:10-0700",
     "case": "text_equations",
     "type": "returned_text",
     "view": "text",
     "states": "text",
-    "fingerprint": "00431553d2e8",
+    "fingerprint": "cb61dd518685",
     "parts": {
-      "main": "00431553d2e8"
+      "main": "cb61dd518685"
     },
     "engine_version": "",
     "status": "Agent approved"
   },
-  "text_equations/latex": {
-    "agent_note": "The same eight as LaTeX. Underbraces and numbering read well. KNOWN BUGS: intercept-only gives an empty '\\underbrace{X_{i}}_{\\text{}}' term, and 'wt_lb' goes into \\text{} unescaped, which breaks typesetting.",
+  "text_equations/transformed": {
+    "agent_note": "Read all three: log(mpg), I(wt^2), log(hp) and wt:hp appear as the formula has them. New: the only output on transformed names; simple has bare variables.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:29-0700",
+    "when": "2026-12-27T01:24:11-0700",
     "case": "text_equations",
     "type": "returned_text",
     "view": "text",
     "states": "text",
-    "fingerprint": "353fa04fa463",
+    "fingerprint": "bdf2d86115a0",
     "parts": {
-      "main": "353fa04fa463"
+      "main": "bdf2d86115a0"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_equations/unusual_models": {
+    "agent_note": "Read all three: no intercept shown, the duplicate I(2 * wt) gone with no NA, and the perfect fit as 'y = 0 + 2*x'. New: the only output on models that could print clutter.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:24:11-0700",
+    "case": "text_equations",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "be292c3637b7",
+    "parts": {
+      "main": "be292c3637b7"
     },
     "engine_version": "",
     "status": "Agent approved"
@@ -2389,6 +2389,38 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "text_latex/simple": {
+    "agent_note": "Read all three: Pred. mpg under the prediction and each variable's name under X_1i, X_2i in order. Judged as source text, not typeset. New: the only plain LaTeX output.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:24:11-0700",
+    "case": "text_latex",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "0168f69b77ec",
+    "parts": {
+      "main": "0168f69b77ec"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_latex/styles": {
+    "agent_note": "Read all three: the labels under the braces match lm_equation()'s in each style, interactions included. New: the only LaTeX output with factor terms.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:24:11-0700",
+    "case": "text_latex",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "e3aaae045b02",
+    "parts": {
+      "main": "e3aaae045b02"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "text_lm_equation_styles/equations": {
     "agent_note": "One interaction model in the three styles: spelled out, [level] brackets, and raw design-matrix names. All three read as intended; prettier is long but unambiguous.",
     "rejection_note": "",
@@ -2401,6 +2433,22 @@
     "fingerprint": "9c649e04a75f",
     "parts": {
       "main": "9c649e04a75f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_lm_equation_styles/factor_in_formula": {
+    "agent_note": "Read both: (factor(cyl)=\"6\") and wt:(as.factor(am)=\"1\"). The two cyl coefficients really are both 4.79 when rounded (4.786 and 4.792). New: the equations output has a factor column, not one made in the formula.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:24:11-0700",
+    "case": "text_lm_equation_styles",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "f36328aea07b",
+    "parts": {
+      "main": "f36328aea07b"
     },
     "engine_version": "",
     "status": "Agent approved"

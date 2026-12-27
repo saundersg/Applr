@@ -1,0 +1,5 @@
+[factor_call]
+mpg = 29.5 - 0.0273*disp - 4.79*(factor(cyl)="6") - 4.79*(factor(cyl)="8")
+
+[in_an_interaction]
+mpg = 31.4 - 3.79*wt + 14.9*(as.factor(am)="1") - 5.3*wt:(as.factor(am)="1")

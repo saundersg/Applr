@@ -1,0 +1,5 @@
+[one_predictor]
+mpg = 37.3 - 5.34*wt
+
+[two_predictors]
+mpg = 30.7 - 0.0303*disp - 0.0248*hp

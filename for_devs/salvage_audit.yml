@@ -83,14 +83,13 @@ additions:
     entries: [shared.validation.every-entry-point]
     why: The old suite refused bad models and arguments in every engine; the new one only through geom_slice(). This found scatter_3d()'s hint naming geom_slice(), pinned as a known bug.
   - id: latex-factor-styles
-    case: text_equation_shapes
-    tests: ["factor_terms", "lm_latex() names factor terms in each style as lm_equation() does",
-            "a factor made in the formula keeps its call in the term name"]
+    case: text_latex
+    tests: ["styles", "With the LaTeX markup taken off, it is exactly lm_equation()'s equation, in every style."]
     entries: [lm_latex.factor-styles, lm_equation.response-and-term-names]
     why: lm_latex() was tested on numeric terms only; factor labels in LaTeX, and factor(cyl) or as.factor(am) term names, were never looked at. Their wording is judged.
   - id: equation-names
-    case: text_equation_shapes
-    tests: ["the response and terms are named as the formula writes them"]
+    case: text_equations
+    tests: ["The response and terms keep the names the formula gives them."]
     entries: [lm_equation.response-and-term-names]
     why: Equations of 1/y, sqrt(y), exp(y) and y^2 responses, and of x:z and I(x * z) terms, were never checked.
   - id: subtitle-equation-only
@@ -307,7 +306,7 @@ old:
   - {id: "test-lm_equation: lm_equation() writes a plain-text equation", verdict: covered, by: [text_equations], note: "Rounding and signs."}
   - {id: "test-lm_equation: lm_equation() keeps a transformed response on the left side", verdict: covered, by: [text_equations], note: "log(mpg) on the left."}
   - {id: "test-lm_equation: lm_equation() spells out factor levels", verdict: added, added: [latex-factor-styles], note: "factor(cyl) in the formula."}
-  - {id: "test-lm_equation: lm_latex() returns display-math LaTeX", verdict: covered, by: [text_equations, num_misc], note: "Format and invisible return."}
+  - {id: "test-lm_equation: lm_latex() returns display-math LaTeX", verdict: covered, by: [text_latex], note: "Format and invisible return."}
   - {id: "test-plots: autoplot() builds a ggplot and summary = FALSE keeps it quiet", verdict: covered, by: [num_autoplot], note: "summary = FALSE prints nothing."}
   - {id: "test-plots: autoplot() prints the model summary by default", verdict: covered, by: [num_autoplot], note: "summary() printed first."}
   - {id: "test-plots: slice_2d() and add_slice_2d() draw in base graphics", verdict: covered, by: [look_base, num_misc], note: "Drawn and judged."}

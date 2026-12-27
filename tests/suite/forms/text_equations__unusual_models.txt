@@ -1,0 +1,8 @@
+[no_intercept]
+mpg = 5.29*wt
+
+[repeated_term]
+mpg = 37.3 - 5.34*wt
+
+[perfect_fit]
+y = 0 + 2*x

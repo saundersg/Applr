@@ -1,11 +1,9 @@
 # CASE: num_misc
 # Smaller computed outputs: raw variables recovered from transformed terms,
-# add_slice_2d(), the raw StatSlice layer, a glm, lm_latex()'s return and
-# diagnose()'s graphical parameters.
+# add_slice_2d(), the raw StatSlice layer, a glm, and diagnose()'s graphical parameters.
 
 covers("shared.model-data.raw-variables", "add_slice_2d.line-is-prediction",
-       "ggproto_objects.raw-layer", "shared.validation.glm", "lm_latex.prints-and-returns",
-       "diagnose.restores-par")
+       "ggproto_objects.raw-layer", "shared.validation.glm", "diagnose.restores-par")
 
 # Title: Transformed term axis
 test_that("a transformed term slices along its raw variable", {
@@ -46,15 +44,6 @@ test_that("a glm is sliced on the link scale", {
   m <- glm(am ~ wt, family = binomial, data = mtcars)
   d <- slice_data(ggplot2::ggplot(mtcars, ggplot2::aes(wt, am)) + geom_slice(m, n = 10))
   expect_equal(d$y, expected_line(m, list(wt = d$x)))
-})
-
-# Title: lm_latex() return value
-test_that("lm_latex() prints its string and returns it invisibly", {
-  m <- lm(mpg ~ wt, mtcars)
-  out <- capture.output(v <- withVisible(lm_latex(m)))
-  expect_false(v$visible)
-  expect_equal(out, v$value)
-  expect_match(v$value, "^\\$\\$.*\\$\\$$")
 })
 
 # Title: diagnose() restores mfrow
