@@ -18,8 +18,11 @@ _Avoid_: Check (collides with R CMD check), tier 0, assertion
 Any output whose correctness needs a reviewer's judgment: plot appearance, message wording, an interactive output or an animation. Every judged output has one fingerprint and one review status, and is judged as a whole.
 _Avoid_: Visual case, console case, snapshot
 
+**Checks**:
+What a case checks, as a list of rules in plain words: one line per judged output, in its declaring call, and one per test, its description. Lives in the case file permanently and plays no part in the fingerprint.
+
 **Purpose**:
-One line in a judged output's declaring call saying why the output exists: what situation it puts the function in that no other output does. It lives in the case file permanently and plays no part in the fingerprint.
+Being replaced by Checks, except on condition outputs. One line in a judged output's declaring call saying why the output exists: what situation it puts the function in that no other output does. It lives in the case file permanently and plays no part in the fingerprint.
 
 **State**:
 One sampled view of a judged output: the single image of a static plot, one slider position, one camera angle, or one animation frame. States decide what a reviewer sees; they are never fingerprinted on their own.

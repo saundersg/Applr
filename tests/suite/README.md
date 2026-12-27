@@ -31,14 +31,15 @@ Rscript tests/suite/release.R                   # the release check, before CRAN
 
 ## Writing and approving judged outputs (agents)
 
-Every judged output carries a **purpose**: one line, a string literal in the
-declaring call, saying what situation it puts the function in and why that
-matters. It stays in the case file for good and the review page shows it
-above the output.
+Every judged output says what it **checks**: one line, a string literal in the
+declaring call, giving the rule the output shows. It stays in the case file
+for good and the review page shows it above the output, in a list with the
+rest of its case. Cases not converted yet have a `purpose` line instead, and
+`raises()` keeps `purpose`, since wording is reviewed on its own page.
 
 ```r
 judged_output("band_named", band_named,
-              purpose = "A band named by the user, with its two levels pinned, labels each line by level.")
+              checks = "When you pin a band's two levels, each line is labelled by its level.")
 raises("no_inverse", call, "warning", "no inverse", purpose = "A response transform with no known inverse warns and plots on the transformed scale.")
 ```
 
@@ -47,14 +48,14 @@ and what it shows. When the output is **new** (never Human approved; the page
 marks it), the note also says why it exists: what it catches that no other
 output in its case or family already does, naming the closest one and how
 this differs. If you can't say that, it doesn't earn its place: change it so
-it does, or remove it, rather than approve it. An output you add without a
-purpose line is shown to the maintainer as missing one.
+it does, or remove it, rather than approve it. Give every output you add a
+`checks` line.
 
 `suite.R list` also lists every Rejected output with who rejected it and the
 note. A human rejection note is the maintainer's instruction: change the case
-as it asks (the data, the call, the purpose, or removing the output) and run
+as it asks (the data, the call, the `checks` line, or removing the output) and run
 again. A Rejected output stays Rejected until its fingerprint changes, so a
-fix that only rewrites the purpose line doesn't send it back for review; say
+fix that only rewrites the `checks` line doesn't send it back for review; say
 so to the maintainer instead.
 
 `review_state.json`, `human_decisions.json`, `forms/`, `test_report.json` and
@@ -87,12 +88,21 @@ page shows that code beside the output: plain `ggplot()` calls (ggplot2 is
 attached in `helper-judged.R`), no case-local helper functions, no
 `suppressMessages()`. Base graphics are wrapped in `function() { ... }`,
 which the page drops. Give each `judged_output()` a `title` of about three
-words and a one-sentence `purpose`. Returned text with several examples is
+words and a one-sentence `checks`. Returned text with several examples is
 `c(name = <user code>, ...)`, wrapping plot code in a reader such as
 `subtitle_of()` when the text lives on a plot. Each numeric test gets a
 `# Title:` line directly above its `test_that()`, whose description is the
 sentence the numeric tests page shows; numeric expectations compare with
 `expected_line()` (`helper-core.R`).
+
+Keep a case to one topic, because the review page lists everything it checks
+as one box, "What this checks": its top comment, then each output's `checks`
+line, then each test's `test_that()` description. So write both as rules a
+user would recognise ("When full names no longer fit, factor terms shorten"),
+not as today's numbers, and order the outputs so the list reads well.
+`test-case_look_subtitles.R` and `test-case_look_wrapping.R` are the models.
+Once one output in a case has a `checks` line, all of them need one (a unit
+test requires it).
 
 ## The review page
 
@@ -107,7 +117,7 @@ load, so a re-run or an agent decision shows on refresh.
   groups every output by status, with search; "your turn" is the inbox of
   Agent approved outputs.
   The page follows the system's light or dark setting.
-- Each inbox item shows its `title` and `purpose`, the agent note ("Why it
+- Each inbox item shows its `title` and what its case checks, the agent note ("Why it
   was made" or "Why it changed"), the output (an image with swipe or
   side-by-side comparison against the last human-approved render, a text
   diff, or sampled states plus the live widget) and beside it the code a

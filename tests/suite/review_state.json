@@ -1887,22 +1887,6 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_labels/caption": {
-    "agent_note": "The same text as a right-aligned caption below the plot, wrapped without the hanging indent.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:27-0700",
-    "case": "look_labels",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "498344eede66",
-    "parts": {
-      "main": "498344eede66"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
   "look_labels/colour_by_group": {
     "agent_note": "Six lines, three per g colour, each labelled 'x2: 0/2/4' at the right in its line's colour; labels fit inside the widened panel.",
     "rejection_note": "",
@@ -1995,38 +1979,6 @@
     "fingerprint": "b9713623f67e",
     "parts": {
       "main": "b9713623f67e"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_labels/subtitle": {
-    "agent_note": "Iris species curves with ribbons; the subtitle's equation wraps at 6 inches with continuation lines hanging under the right-hand side, then 'held at: Sepal.Width = 3.057'. Clear of the panel.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:27-0700",
-    "case": "look_labels",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "00830b817db7",
-    "parts": {
-      "main": "00830b817db7"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_labels/subtitle_narrow": {
-    "agent_note": "wrap = 3.5 inches with a squeezed panel: the equation wraps term by term without an indent, full factor names kept. Fits the narrow space.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:27-0700",
-    "case": "look_labels",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "f4147c1f9390",
-    "parts": {
-      "main": "f4147c1f9390"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2139,6 +2091,198 @@
     "fingerprint": "51d5af2b583c",
     "parts": {
       "main": "51d5af2b583c"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/band": {
+    "agent_note": "Looked at the plot: a band per drv, with cyl on its own 'spanning from 4 to 8' line and only year under held at. New: the only subtitle plot with a band line; look_slicing's bands are about the drawing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "8464d264bf63",
+    "parts": {
+      "main": "8464d264bf63"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/brackets": {
+    "agent_note": "Looked at the plot: [f] and [r] on one line that had room for the full names. New: here the user chose the style; in look_wrapping/short_indent the names shorten for lack of room.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "bef584f8d4f4",
+    "parts": {
+      "main": "bef584f8d4f4"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/chosen_values": {
+    "agent_note": "Looked at the plot: two lines per drv, for cyl 4 and 8, and the held line reads 'cyl = 4, 8; year = 2008'. New: the only subtitle plot with chosen and multiple values; default has imputed ones.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "a422eca685f9",
+    "parts": {
+      "main": "a422eca685f9"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/default": {
+    "agent_note": "Looked at the plot: equation on line one, 'held at: cyl = 5.889; year = 2004' on line two; displ (the axis) and drv (the legend) aren't repeated. New: the baseline the other five vary; look_wrapping is about line breaks, not what the lines say.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "42d5721e04d8",
+    "parts": {
+      "main": "42d5721e04d8"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/no_equation": {
+    "agent_note": "Looked at the plot: the held-value line alone, with no gap where the equation was. New: the only plot with model = FALSE.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "efe9c58823d7",
+    "parts": {
+      "main": "efe9c58823d7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/prepend_append": {
+    "agent_note": "Looked at the plot: 'Fitted: ' opens line one and ' (mpg data)' ends line two. New: the only plot with added text.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "9e683d8ab679",
+    "parts": {
+      "main": "9e683d8ab679"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/caption": {
+    "agent_note": "Looked at the plot: the caption is below the panel, right-aligned, three lines, no indent, inside the panel's width. New: the only caption plot; full_indent is the same text as a subtitle.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "3bd3f8a3d6ea",
+    "parts": {
+      "main": "3bd3f8a3d6ea"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/full_flush": {
+    "agent_note": "Looked at the plot: the indent is gone, full names are back, and the widest line ends just inside the panel. New: shows full names returning on a narrower plot than short_indent, the least obvious step.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ce48ac3d1ffe",
+    "parts": {
+      "main": "ce48ac3d1ffe"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/full_indent": {
+    "agent_note": "Looked at the plot: four equation lines, each new one starting with + or - under the 1.67, full names, held value on its own line, all inside the panel's width. New: the only output that shows default wrapping on an ordinary plot as its main point; look_autoplot/iris_quick wraps too but is about autoplot().",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "dda0e1af2e46",
+    "parts": {
+      "main": "dda0e1af2e46"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/short_flush": {
+    "agent_note": "Looked at the plot: no indent and short names, all inside the panel. New: the last layout that fits; full_flush has room for full names.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "7b617bc805d0",
+    "parts": {
+      "main": "7b617bc805d0"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/short_indent": {
+    "agent_note": "Looked at the plot: [versicolor] and [virginica] replace the full names, the indent is kept, and every line ends inside the panel. New: the only plot where names shorten; full_indent has room for full names.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "1d223d73afbb",
+    "parts": {
+      "main": "1d223d73afbb"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/too_narrow": {
+    "agent_note": "Looked at the plot: full names without the indent, with the two interaction terms running past the panel, as documented. New: the only output where nothing fits.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "084c2397d857",
+    "parts": {
+      "main": "084c2397d857"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2257,38 +2401,6 @@
     "fingerprint": "9c649e04a75f",
     "parts": {
       "main": "9c649e04a75f"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
-  "text_subtitles/subtitles": {
-    "agent_note": "The two slice_2d() caption examples are gone: slice_2d() draws its caption rather than returning it, so they were only reachable through internal code. Their wording is still checked by a plain expectation in this case, and you see the caption on the slice_2d() plots. The seven subtitles are unchanged.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-17T09:20:51-0700",
-    "case": "text_subtitles",
-    "type": "returned_text",
-    "view": "text",
-    "states": "text",
-    "fingerprint": "cc76f41ac3d0",
-    "parts": {
-      "main": "cc76f41ac3d0"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
-  "text_wrapping/wrapped": {
-    "agent_note": "One long iris subtitle at fixed widths. 6 in: breaks between terms, continuation lines hang under the right-hand side. 3.5 in and with prepend: the short [level] form, keeping the indent, with prepend's indent still under the equation. 2 in: spelled-out names without the indent. KNOWN ISSUE at 1 in: 'held at: Sepal.Width' / '= 3.057' splits a single held value. The shared-level model never uses brackets (correct), but its held line breaks after 'a = \"Low\";', fine.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:29-0700",
-    "case": "text_wrapping",
-    "type": "returned_text",
-    "view": "text",
-    "states": "text",
-    "fingerprint": "a30ceee8e8a8",
-    "parts": {
-      "main": "a30ceee8e8a8"
     },
     "engine_version": "",
     "status": "Agent approved"

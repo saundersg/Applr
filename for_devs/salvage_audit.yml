@@ -94,13 +94,13 @@ additions:
     entries: [lm_equation.response-and-term-names]
     why: Equations of 1/y, sqrt(y), exp(y) and y^2 responses, and of x:z and I(x * z) terms, were never checked.
   - id: subtitle-equation-only
-    case: text_equation_shapes
-    tests: ["with nothing held the subtitle is the equation alone, with no empty held line"]
+    case: look_subtitles
+    tests: ["With nothing held, the equation stands alone, and without the equation either, no subtitle is added."]
     entries: [geom_slice_subtitle.held-line]
     why: The inventory says the held line is dropped when nothing is held, but no case checked it with the equation shown.
   - id: style-pinned
-    case: text_equation_shapes
-    tests: ["a pinned style keeps its names at a narrow width and says nothing about shortening"]
+    case: look_wrapping
+    tests: ["A style you name yourself is kept however narrow the plot, with no message about shortening."]
     entries: [geom_slice_subtitle.style-pinned]
     why: The escape hatch from the narrow-width brackets fallback was untested.
 
@@ -146,9 +146,9 @@ old:
   - {id: as_22_err_back_transform_extra_args, verdict: covered, by: [cond_validation], note: "check_back_transform() is shared by every engine."}
   - {id: as_23_interval_confidence, verdict: covered, by: [num_intervals, look_base], note: "Band edges equal predict(); the overlay shows a band."}
   # --- geom_slice_caption -------------------------------------------------------
-  - {id: cp_01_default_imputed, verdict: covered, by: [num_companions, look_labels], note: "The caption holds the subtitle's text."}
-  - {id: cp_02_band_and_held, verdict: covered, by: [text_subtitles, num_companions], note: "Band and held lines, the same text in the caption."}
-  - {id: cp_03_long_equation_wraps, verdict: covered, by: [look_labels, num_companions], note: "A wrapped caption, right-aligned, no indent."}
+  - {id: cp_01_default_imputed, verdict: covered, by: [look_subtitles, look_wrapping], note: "The caption holds the subtitle's text."}
+  - {id: cp_02_band_and_held, verdict: covered, by: [look_subtitles], note: "Band and held lines, the same text in the caption."}
+  - {id: cp_03_long_equation_wraps, verdict: covered, by: [look_wrapping], note: "A wrapped caption, right-aligned, no indent."}
   # --- geom_slice ---------------------------------------------------------------
   - {id: gs_01_single_predictor, verdict: covered, by: [single_predictor_line], note: "Line equals predict() on the grid."}
   - {id: gs_02_additive_default_held, verdict: covered, by: [num_imputation, condition_imputed_values], note: "Imputed at the mean."}
@@ -249,7 +249,7 @@ old:
   - {id: le_15_warn_bad_style, verdict: covered, by: [cond_misc, text_lm_equation_styles], note: "Unknown style warns; abbreviations resolve. lm_latex() shares check_equation_style()."}
   # --- slice_2d -----------------------------------------------------------------
   - {id: s2_01_single_predictor, verdict: covered, by: [base_slice_2d, cond_slice_2d], note: "Default plot and the x-axis message."}
-  - {id: s2_02_additive_default, verdict: covered, by: [cond_imputation, text_subtitles, look_base], note: "Imputed, shown in the caption."}
+  - {id: s2_02_additive_default, verdict: covered, by: [cond_imputation, look_base], note: "Imputed, shown in the caption."}
   - {id: s2_03_additive_x_axis_xpos, verdict: covered, by: [num_held_values], note: "A held predictor named x."}
   - {id: s2_04_multiplicative, verdict: covered, by: [cond_slice_2d, num_misc], note: "Default x-axis is the first raw variable."}
   - {id: s2_05_multiplicative_x_axis_xpos, verdict: covered, by: [num_misc], note: "A product term along one raw variable."}
@@ -275,25 +275,25 @@ old:
   - {id: s2_25_err_stale_data, verdict: covered, by: [cond_slice_2d], note: "data_changed."}
   - {id: s2_26_back_transform_string, verdict: covered, by: [num_back_transform, cond_validation], note: "Named overrides go through the shared check_back_transform()."}
   # --- geom_slice_subtitle ------------------------------------------------------
-  - {id: sb_01_default_imputed, verdict: covered, by: [text_subtitles], note: "imputed."}
-  - {id: sb_02_predict_vars, verdict: covered, by: [text_subtitles], note: "held_values."}
-  - {id: sb_03_text_labeled_excluded, verdict: covered, by: [num_companions], note: "Labelled variables left out."}
-  - {id: sb_04_model_off, verdict: covered, by: [text_subtitles], note: "no_equation."}
-  - {id: sb_05_prepend_append, verdict: covered, by: [text_subtitles], note: "prepend_append."}
-  - {id: sb_07_grouped_legend_excluded, verdict: covered, by: [num_companions], note: "Legend variables left out."}
+  - {id: sb_01_default_imputed, verdict: covered, by: [look_subtitles], note: "imputed."}
+  - {id: sb_02_predict_vars, verdict: covered, by: [look_subtitles], note: "held_values."}
+  - {id: sb_03_text_labeled_excluded, verdict: covered, by: [look_subtitles], note: "Labelled variables left out."}
+  - {id: sb_04_model_off, verdict: covered, by: [look_subtitles], note: "no_equation."}
+  - {id: sb_05_prepend_append, verdict: covered, by: [look_subtitles], note: "prepend_append."}
+  - {id: sb_07_grouped_legend_excluded, verdict: covered, by: [look_subtitles], note: "Legend variables left out."}
   - {id: sb_08_nothing_held, verdict: added, added: [subtitle-equation-only], note: "Equation alone, no empty held line."}
-  - {id: sb_09_multi_value_factor, verdict: covered, by: [text_subtitles], note: "Values joined with ', '; a factor quoted."}
+  - {id: sb_09_multi_value_factor, verdict: covered, by: [look_subtitles], note: "Values joined with ', '; a factor quoted."}
   - {id: sb_10_warn_no_slice_layer, verdict: covered, by: [cond_companions], note: "subtitle_no_slice."}
   - {id: sb_11_warn_multiple_models, verdict: covered, by: [cond_companions], note: "subtitle_two_models."}
-  - {id: sb_12_band_spanning, verdict: covered, by: [text_subtitles], note: "band."}
-  - {id: sb_13_band_and_held, verdict: covered, by: [text_subtitles], note: "band with a held value."}
-  - {id: sb_14_long_equation_wraps, verdict: covered, by: [text_wrapping, look_labels], note: "wide_6in; subtitle."}
-  - {id: sb_15_narrow_plot_wraps, verdict: covered, by: [text_wrapping, look_labels], note: "narrow_2in; subtitle_narrow."}
-  - {id: sb_16_ambiguous_levels_no_fallback, verdict: covered, by: [text_wrapping], note: "shared_level_1.5in."}
+  - {id: sb_12_band_spanning, verdict: covered, by: [look_subtitles], note: "band."}
+  - {id: sb_13_band_and_held, verdict: covered, by: [look_subtitles], note: "band with a held value."}
+  - {id: sb_14_long_equation_wraps, verdict: covered, by: [look_wrapping], note: "full_indent."}
+  - {id: sb_15_narrow_plot_wraps, verdict: covered, by: [look_wrapping], note: "The narrower plots."}
+  - {id: sb_16_ambiguous_levels_no_fallback, verdict: covered, by: [look_wrapping], note: "Ambiguous short names."}
   - {id: sb_17_style_pinned, verdict: added, added: [style-pinned], note: "A pinned style at a narrow width."}
   - {id: sb_18_warn_bad_style, verdict: covered, by: [cond_companions], note: "subtitle_bad_style."}
-  - {id: sb_19_brackets_keeps_indent, verdict: covered, by: [text_wrapping], note: "brackets_3.5in."}
-  - {id: sb_20_indent_lost_names_return, verdict: covered, by: [text_wrapping], note: "The ladder's widths, fixed in inches."}
+  - {id: sb_19_brackets_keeps_indent, verdict: covered, by: [look_wrapping], note: "short_indent."}
+  - {id: sb_20_indent_lost_names_return, verdict: covered, by: [look_wrapping], note: "full_flush; Layout order."}
   # --- old testthat tests -------------------------------------------------------
   - {id: "test-deprecated: geom_fit() is removed and points to geom_slice()", verdict: covered, by: [cond_misc], note: "geom_fit_defunct."}
   - {id: "test-deprecated: drawit() warns and still draws", verdict: covered, by: [cond_misc], note: "drawit_deprecated and drawit() draws what slice_2d() draws."}

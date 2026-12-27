@@ -6,7 +6,8 @@
 logged <- lm(log(mpg) ~ disp + hp, data = mtcars)
 
 covers("slice_2d.plot-labels", "slice_2d.ylim-covers-band", "slice_2d.graphical-params",
-       "add_slice_2d.adds-to-plot", "add_slice_2d.caption-off", "diagnose.three-panels")
+       "add_slice_2d.adds-to-plot", "add_slice_2d.caption-off", "diagnose.three-panels",
+       "slice_2d.caption", "slice_2d.caption-nothing-held")
 judged_output("slice_2d_default", function() slice_2d(logged), type = "base_graphics",
               title = "slice_2d() defaults",
               purpose = "slice_2d() with defaults on a log(mpg) model: points, back-transformed line, formula title and held-value caption.")
@@ -34,4 +35,12 @@ test_that("with an interval the y-axis covers the band", {
   usr <- graphics::par("usr")
   expect_lte(usr[3], min(prep$line$lwr))
   expect_gte(usr[4], max(prep$line$upr))
+})
+
+test_that("slice_2d()'s caption lists held values to 1 decimal, and is empty with none", {
+  model <- lm(hwy ~ displ * drv + cyl + year, data = mpg)
+  # Read from the prepare step: slice_2d() draws the caption and returns nothing
+  caption <- suppressMessages(prepare_slice_data(model, "displ", 10, TRUE, "none", list(drv = "f")))$caption_text
+  expect_equal(caption, "drv: f; cyl: 5.9; year: 2003.5")
+  expect_equal(prepare_slice_data(lm(hwy ~ displ, mpg), "displ", 10, TRUE, "none", list())$caption_text, "")
 })

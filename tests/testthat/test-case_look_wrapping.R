@@ -1,0 +1,134 @@
+# CASE: look_wrapping
+# How geom_slice_subtitle() and geom_slice_caption() fit a long equation to the
+# plot. The blank space on the right of a plot is a margin that narrows it.
+
+pdf(NULL, width = 8, height = 6)
+model <- lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, data = iris)
+iris_plot <- ggplot(iris, aes(Petal.Length, Sepal.Length, colour = Species)) +
+  geom_point() + geom_slice(model)
+
+full_indent <- iris_plot + geom_slice_subtitle()
+short_indent <- iris_plot + theme(plot.margin = margin(5, 200, 5, 5)) + geom_slice_subtitle()
+full_flush <- iris_plot + theme(plot.margin = margin(5, 240, 5, 5)) + geom_slice_subtitle()
+short_flush <- iris_plot + theme(plot.margin = margin(5, 280, 5, 5)) + geom_slice_subtitle()
+too_narrow <- iris_plot + theme(plot.margin = margin(5, 325, 5, 5)) + geom_slice_subtitle()
+caption <- iris_plot + geom_slice_caption()
+dev.off()
+
+covers("geom_slice_subtitle.readable", "geom_slice_caption.no-indent-right-aligned",
+       "shared.annotation-wrap.fits", "shared.annotation-wrap.between-terms",
+       "shared.annotation-wrap.hanging-indent", "shared.annotation-wrap.ladder",
+       "shared.annotation-wrap.width-or-off", "shared.annotation-wrap.prepend-equals",
+       "shared.annotation-wrap.overlong-term", "shared.annotation-wrap.ambiguous-brackets",
+       "shared.annotation-wrap.narrow-and-wide", "geom_slice_subtitle.style-pinned")
+
+judged_output("full_indent", full_indent,
+              title = "Wrapped with indent",
+              checks = "When the equation is too long for one line, it wraps with each + or - under the start of the right-hand side.")
+judged_output("short_indent", short_indent,
+              title = "Short names, indented",
+              checks = "When full names no longer fit with that indent, factor terms shorten: (Species=\"virginica\") becomes [virginica].")
+judged_output("full_flush", full_flush,
+              title = "Full names, flush left",
+              checks = "When short names don't fit with the indent either, the indent goes and full names return.")
+judged_output("short_flush", short_flush,
+              title = "Short names, flush left",
+              checks = "When full names don't fit even without the indent, short names return.")
+judged_output("too_narrow", too_narrow,
+              title = "Nothing fits",
+              checks = "When nothing fits, full names stay, without the indent, and long lines run past the panel.")
+judged_output("caption", caption,
+              title = "Wrapped caption",
+              checks = "A caption wraps the same way, but right-aligned and never indented.")
+
+lines_at <- function(..., plot = iris_plot) {
+  strsplit(subtitle_of(suppressMessages(plot + geom_slice_subtitle(...))), "\n", fixed = TRUE)[[1]]
+}
+# The spaces an indent is built from (pad_glyphs()).
+blank <- "^[ \u2002\u2009\u200a]+"
+
+test_that("Every line fits its space on PDF plots 4 to 12 inches wide (PNGs can run slightly over: a known issue).", {
+  # KNOWN ISSUE (for_devs/known_issues.Rmd): a Windows png() draws text wider
+  # than wrapping measures it, so a line can run slightly past its space there.
+  spare <- function(width, element, add) {
+    grDevices::pdf(NULL, width = width, height = 5)
+    on.exit(grDevices::dev.off())
+    g <- ggplotGrob(suppressMessages(iris_plot + add()))
+    inches <- function(u) grid::convertWidth(u, "in", valueOnly = TRUE)
+    # Both sit in the panel's column, the only one without a fixed width
+    fixed <- g$widths[grid::unitType(g$widths) != "null"]
+    text <- g$grobs[[which(g$layout$name == element)]]
+    width - inches(sum(fixed)) - inches(grid::grobWidth(text))
+  }
+  for (width in 4:12) {
+    expect_gte(spare(width, "subtitle", geom_slice_subtitle), -1e-6)
+    expect_gte(spare(width, "caption", geom_slice_caption), -1e-6)
+  }
+})
+
+test_that("As the space shrinks, the layouts come in the order of the plots.", {
+  layout <- vapply(seq(16, 1, by = -0.1), function(width) {
+    lines <- lines_at(wrap = width)
+    equation <- lines[seq_len(grep("^held at", lines) - 1)]
+    if (length(equation) == 1) return("one line")
+    paste(if (any(grepl("[", equation, fixed = TRUE))) "short" else "full",
+          if (grepl(blank, equation[2])) "indented" else "flush")
+  }, "")
+  expect_equal(rle(layout)$values,
+               c("one line", "full indented", "short indented", "full flush", "short flush", "full flush"))
+})
+
+test_that("Lines break only between terms, and nothing is lost or reordered.", {
+  for (width in c(10, 6, 4.5, 3.2, 1)) {
+    lines <- lines_at(wrap = width, style = "prettier")
+    equation <- lines[seq_len(grep("^held at", lines) - 1)]
+    expect_gt(length(equation), 1)
+    expect_equal(paste(sub(blank, "", equation), collapse = " "), lm_equation(model))
+    expect_false(any(grepl("[+-]$", equation)))
+  }
+})
+
+test_that("Text added with prepend doesn't move the indent away from the right-hand side.", {
+  inches <- function(s) with_measuring_device(annotation_width(s, annotation_style(iris_plot, "subtitle")$gp))
+  for (prepend in c("", "Fitted: ")) {
+    lines <- lines_at(wrap = 6, prepend = prepend)
+    expect_match(lines[1], paste0("^", prepend, "Sepal.Length = "))
+    indent <- regmatches(lines[2], regexpr(blank, lines[2]))
+    expect_equal(inches(indent), inches(paste0(prepend, "Sepal.Length = ")), tolerance = 0.03)
+  }
+})
+
+test_that("A style you name yourself is kept however narrow the plot, with no message about shortening.", {
+  r <- conditions_of(function() iris_plot + geom_slice_subtitle(wrap = 3.5, style = "prettier"))
+  expect_false(any(grepl("shortened", r$messages)))
+  subtitle <- subtitle_of(r$value$plot)
+  expect_false(grepl("[", subtitle, fixed = TRUE))
+  expect_match(subtitle, '(Species="virginica")', fixed = TRUE)
+})
+
+test_that("A wrapped caption has no indent on any line.", {
+  text <- suppressMessages(iris_plot + geom_slice_caption(wrap = 5))$labels$caption
+  lines <- strsplit(text, "\n", fixed = TRUE)[[1]]
+  expect_gt(length(lines), 2)
+  expect_false(any(grepl(blank, lines)))
+})
+
+test_that("Names never shorten when two factors would end up with the same label.", {
+  d <- data.frame(x = rep(1:6, 2), a = factor(rep(c("Low", "High"), 6), levels = c("Low", "High")),
+                  b = factor(rep(c("Mid", "Mid", "High"), 4), levels = c("Mid", "High")),
+                  y = c(2, 5, 4, 8, 6, 9, 3, 6, 5, 9, 7, 11))
+  shared_level <- ggplot(d, aes(x, y)) + geom_slice(lm(y ~ x + a + b, data = d))
+  for (width in c(3, 2, 1.5, 1)) {
+    expect_false(any(grepl("[High]", lines_at(wrap = width, plot = shared_level), fixed = TRUE)))
+  }
+})
+
+test_that("wrap = FALSE leaves each item on one line.", {
+  expect_equal(lines_at(wrap = FALSE), c(lm_equation(model), "held at: Sepal.Width = 3.057"))
+})
+
+test_that("Known issue: a single held value can split from its name on a very narrow plot.", {
+  # KNOWN ISSUE (for_devs/known_issues.Rmd): with one held value the line is
+  # broken at any space. When this fails, the pair stays together.
+  expect_equal(tail(lines_at(wrap = 1), 2), c("held at: Sepal.Width", "= 3.057"))
+})

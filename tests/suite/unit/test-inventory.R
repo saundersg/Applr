@@ -95,6 +95,26 @@ add_slice_2d(m)")
   expect_length(ex$sub$setup, 2)
 })
 
+test_that("a case's checks are its outputs' lines, then its tests' descriptions", {
+  f <- tempfile(fileext = ".R")
+  writeLines(c("test_that('one and one is two', stop('never run'))",
+               "judged_output('line', plot_of(mtcars), checks = 'It draws.')"), f)
+  found <- case_checks(f)
+  expect_equal(vapply(found, `[[`, "", "kind"), c("output", "test"))
+  expect_equal(vapply(found, `[[`, "", "text"), c("It draws.", "one and one is two"))
+  expect_equal(found[[1]]$output, "line")
+  expect_match(found[[2]]$code, "never run")
+  writeLines("judged_output('line', plot_of(mtcars), purpose = 'P.')\ntest_that('t', 1)", f)
+  expect_length(case_checks(f), 0)
+})
+
+test_that("a case using checks has a line for every one of its outputs", {
+  for (f in list.files(case_dir, pattern = "^test-case_.*[.]R$", full.names = TRUE)) {
+    lines <- vapply(case_outputs(f), `[[`, "", "checks")
+    if (any(nzchar(lines))) expect_true(all(nzchar(lines)), label = basename(f))
+  }
+})
+
 test_that("each case gets its family from the first function entry it cites, and unknown IDs are flagged", {
   inv <- read_inventory(write_yaml_lines(inventory_lines))
   dir <- tempfile("case"); dir.create(dir)

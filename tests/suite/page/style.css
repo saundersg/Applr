@@ -64,6 +64,8 @@ main > * + * { margin-top: 14px; }
 .progress div { height: 100%; background: var(--accent); transition: width .2s; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .expect { background: var(--soft); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 24px; }
+.checks h4 { margin: 8px 0 0; } .checks li.here { color: var(--accent); } .checks summary { cursor: pointer; }
 .expect ul { margin: 4px 0 0; padding-left: 18px; }
 .pills { display: flex; gap: 6px; }
 .purpose { margin: 4px 0 0; font-size: 15px; } .purpose.missing { color: var(--warn); font-size: 13px; }

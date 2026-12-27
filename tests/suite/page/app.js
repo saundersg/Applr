@@ -186,6 +186,25 @@ function whyBox(o) {
     <div class="clamp"><b>${o.new ? "Why it was made:" : "Why it changed:"}</b> ${esc(o.agent_note)}</div></div>`;
 }
 
+// What the case checks (inventory.R: case_checks). Plots link to their output,
+// automatic checks open to their code, and this output's own line stands out.
+function checksBox(o) {
+  const c = caseOf(o), all = arr(c.checks);
+  if (!all.length) return "";
+  const line = k => {
+    if (k.kind === "test") return `<li><details><summary>${esc(k.text)}</summary><div class="console">${esc(k.code)}</div></details></li>`;
+    const id = `${o.case}/${k.output}`;
+    return id === o.id ? `<li class="here"><b>${esc(k.text)}</b> <span class="muted small">(this one)</span></li>`
+      : `<li>${esc(k.text)} <a href="?output=${encodeURIComponent(id)}" data-pick="${esc(id)}">see it</a></li>`;
+  };
+  const group = (label, kind) => {
+    const list = all.filter(k => k.kind === kind);
+    return list.length ? `<div><h4>${label}</h4><ul>${list.map(line).join("")}</ul></div>` : "";
+  };
+  return `<div class="expect"><b>What this checks</b> <span class="muted">${esc(c.heading)}</span>
+    <div class="checks">${group("For you to judge", "output")}${group("Checked automatically", "test")}</div></div>`;
+}
+
 function notes(o) {
   const k = key(o), by = o.who === "human" ? "you" : o.who === "agent" ? "the agent" : o.who;
   return [
@@ -271,7 +290,8 @@ function caseView() {
   return `${prog}
     ${ui.error ? `<div class="error">${esc(ui.error)}</div>` : ""}
     <div class="title-row"><h2>${esc(titleOf(o))}</h2>${badge}${pill(key(o))}</div>
-    ${d?.purpose ? `<p class="behaviour">${esc(d.purpose)}</p>` : ""}
+    ${d?.purpose && !d.checks ? `<p class="behaviour">${esc(d.purpose)}</p>` : ""}
+    ${checksBox(o)}
     ${whyBox(o)}${notes(o)}
     ${body}
     <div class="chiprow">${chips}</div>
@@ -516,7 +536,10 @@ function render() {
     ui.draft = (ui.draft ? ui.draft.replace(/\s*$/, "") + " " : "") + b.dataset.chip + ". "; render();
   }));
   app.querySelectorAll("[data-group]").forEach(h => h.addEventListener("click", () => { ui.open[h.dataset.group] = !ui.open[h.dataset.group]; render(); }));
-  app.querySelectorAll("[data-pick]").forEach(d => d.addEventListener("click", () => go("case", d.dataset.pick)));
+  app.querySelectorAll("[data-pick]").forEach(d => d.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;  // a link still opens in a new tab
+    e.preventDefault(); go("case", d.dataset.pick);
+  }));
   app.querySelectorAll("[data-tip]").forEach(t => {
     t.addEventListener("mouseenter", () => showTip(t));
     t.addEventListener("mouseleave", () => { document.getElementById("tip").hidden = true; });

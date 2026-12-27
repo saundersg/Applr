@@ -62,7 +62,7 @@ case_covers <- function(file) {
 }
 
 # Each judged output a case file declares, read without running it, keyed by
-# name: its `title` and `purpose`, the top-level call that declares it
+# name: its `title`, `checks` and `purpose`, the top-level call that declares it
 # (`code`), and the top-level lines before that call it depends on (`setup`).
 # Those are the definitions of the names it uses, followed back, and the plain
 # calls (set.seed()) among them.
@@ -184,12 +184,13 @@ case_outputs <- function(file) {
     list(setup = setup_for(names_in(code), d), code = code)
   }
 
+  literal <- function(x) if (is.character(x)) x else ""
   out <- list()
   for (k in seq_along(exprs)) {
     e <- exprs[[k]]
     if (!head_of(e) %in% declaring || length(e) < 2 || !is.character(e[[2]])) next
-    out[[e[[2]]]] <- list(title = if (is.character(e$title)) e$title else "",
-                          purpose = if (is.character(e$purpose)) e$purpose else "",
+    out[[e[[2]]]] <- list(title = literal(e$title), checks = literal(e$checks),
+                          purpose = literal(e$purpose),
                           setup = setup_for(uses[[k]], k), code = src[k], user = user_view(k))
   }
   out
@@ -221,9 +222,21 @@ situation_list <- function(case_dir, pattern = "^test-case_num_.*\\.R$") {
   lapply(list.files(case_dir, pattern = pattern, full.names = TRUE), case_situations)
 }
 
+# What a case checks, for the list on the review page: the `checks` line of
+# each judged output, then the description of each test, with its code. Empty
+# for a case whose outputs still have a `purpose` instead.
+case_checks <- function(file) {
+  outputs <- Filter(function(o) nzchar(o$checks), case_outputs(file))
+  if (!length(outputs)) return(list())
+  c(unname(Map(function(name, o) list(kind = "output", text = o$checks, output = name),
+               names(outputs), outputs)),
+    lapply(case_situations(file)$tests,
+           function(t) list(kind = "test", text = t$sentence, code = t$code)))
+}
+
 # One record per case file: the IDs it cites, any the inventory doesn't
 # know, its family, taken from the first function entry it cites (else the
-# first shared one), and what case_outputs() reads of each output.
+# first shared one), its top comment and checks, and what case_outputs() reads of each output.
 case_index <- function(case_dir, inventory) {
   ids <- vapply(inventory$entries, `[[`, "", "id")
   shared <- vapply(inventory$entries, `[[`, TRUE, "shared")
@@ -236,6 +249,7 @@ case_index <- function(case_dir, inventory) {
     list(name = case_name(f), file = basename(f), covers = as.list(cites),
          unknown = as.list(setdiff(cites, ids)),
          family = if (is.na(first)) "not in the inventory" else family[first],
+         heading = case_situations(f)$heading, checks = case_checks(f),
          outputs = case_outputs(f))
   })
 }
