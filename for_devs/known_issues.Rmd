@@ -22,7 +22,7 @@ output: html_document
 - (noted 2026-11-10, ticket 1) **A predictor converted inside the formula is imputed as a mean.** In `lm(mpg ~ wt + factor(cyl), mtcars)`, the raw `cyl` is numeric, so `geom_slice()` imputes 6.1875 and `predict()` fails because that isn't a level of `factor(cyl)`. The fix is to impute a level for any predictor the formula turns into a factor. The test suite has a case that expects the current failure (inventory: `shared.imputation.factor-in-formula`); it will fail once this is fixed, and should then be rewritten to expect a level.
 
 - (noted 2026-11-11) **Found while writing the ticket 2 cases.** Each has a case that pins today's behaviour and says so in a `KNOWN BUG` comment, so it fails once the bug is fixed:
-  - `scatter_3d()` with a transformed response (`lm(log(mpg) ~ wt + hp)`) draws raw `mpg` points under a `log(mpg)` surface, so they don't line up (`test-case_num_scatter_3d.R`).
+  - `scatter_3d()` with a transformed response (`lm(log(mpg) ~ wt + hp)`) draws raw `mpg` points under a `log(mpg)` surface, so they don't line up (`test-case_widget_scatter_3d.R`).
   - A `box_cox(y, lambda)` response is inverted with `ifelse()` on a scalar condition, so only the first point of the line survives and the rest are `NA` (`get_inverse_function()`; `test-case_num_back_transform.R`).
   - A response wrapped in `I()`, such as `lm(I(1/mpg) ~ wt)`, isn't inverted: `get_inverse_function()` knows no inverse for `I`, so `geom_slice()` warns and draws raw predictions. Without `I()` it works.
   - `geom_slice_text()` opens a graphics device when none is open (`Rplots.pdf` under Rscript, the plot window in RStudio): `slice_text_probe()` calls `dev.size()`, which `with_measuring_device()` was written to avoid (`test-case_num_companions.R`).

@@ -100,7 +100,10 @@ case_outputs <- function(file) {
     e <- exprs[[i]]
     all.names(if (assigns[i] && is.name(e[[2]])) e[[3]] else e)
   })
-  plain <- !assigns & !vapply(exprs, head_of, "") %in% c(declaring, "covers", "test_that")
+  # Lines such as set.seed(); the graphics device a case opens for its own
+  # layout is not the user's code.
+  plain <- !assigns &
+    !vapply(exprs, head_of, "") %in% c(declaring, "covers", "test_that", "pdf", "dev.off")
 
   setup_for <- function(need, k) {
     keep <- logical(k - 1)

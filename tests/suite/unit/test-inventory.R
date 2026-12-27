@@ -95,6 +95,13 @@ add_slice_2d(m)")
   expect_length(ex$sub$setup, 2)
 })
 
+test_that("a graphics device the case opens isn't shown as the user's code", {
+  f <- tempfile(fileext = ".R")
+  writeLines(c("pdf(NULL, width = 8)", "set.seed(1)", "p <- plot_of(mtcars)", "dev.off()",
+               "judged_output('p', p + 1, checks = 'C.')"), f)
+  expect_equal(unlist(case_outputs(f)$p$user$setup), c("set.seed(1)", "p <- plot_of(mtcars)"))
+})
+
 test_that("a case's checks are its outputs' lines, then its tests' descriptions", {
   f <- tempfile(fileext = ".R")
   writeLines(c("test_that('one and one is two', stop('never run'))",

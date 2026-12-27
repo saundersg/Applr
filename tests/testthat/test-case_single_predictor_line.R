@@ -1,6 +1,5 @@
 # CASE: single_predictor_line
-# A one-predictor model: the plotted line is the model's prediction, and the
-# plot as a whole is judged.
+# geom_slice() at its simplest: one predictor, one line.
 
 set.seed(1)
 df <- data.frame(x = runif(50, -10, 10))
@@ -15,9 +14,9 @@ p <- ggplot(df, aes(x, y)) +
 covers("geom_slice.line-is-prediction", "geom_slice.user-theme")
 judged_output("plot", p,
               title = "Single predictor line",
-              purpose = "A one-predictor model's line runs through the points in the user's plot, title and default theme.")
+              checks = "The line runs through the points, and your plot keeps its own title and theme.")
 
-test_that("the plotted line equals the model's prediction on the expected grid", {
+test_that("The line is the model's prediction at 100 evenly spaced points across the data.", {
   d <- ggplot2::ggplot_build(p)$data[[2]]
   grid <- seq(min(df$x), max(df$x), length.out = 100)
   expect_equal(d$x, grid)

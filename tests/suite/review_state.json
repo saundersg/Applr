@@ -1631,34 +1631,18 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_autoplot/exact_composite": {
-    "agent_note": "The exact fit against its full linear predictor: every point on the skyblue line. Matches the README's second minimal plot.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:29-0700",
-    "case": "look_autoplot",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "a78629397e7e",
-    "parts": {
-      "main": "a78629397e7e"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
   "look_autoplot/iris_quick": {
-    "agent_note": "autoplot()'s iris quick look: points, curved slices with ribbons per Species, legend, and the equation wrapped with a hanging indent. No held line, since nothing is held. Matches the README.",
+    "agent_note": "Curves and ribbons for each species with the wrapped equation, all on the plot. Same plot as before, with its subtitle now wrapped for an 8 x 6 in device.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:28-0700",
+    "when": "2026-12-27T01:46:38-0700",
     "case": "look_autoplot",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "aec7433201b0",
+    "fingerprint": "307e2d8f222d",
     "parts": {
-      "main": "aec7433201b0"
+      "main": "307e2d8f222d"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1680,33 +1664,65 @@
     "status": "Agent approved"
   },
   "look_autoplot/other_axis": {
-    "agent_note": "cyl on the x-axis, colour by drv, bare lines: f and r lines nearly coincide (their coefficients differ by 0.15), r spanning only its 6 to 8 range. Subtitle holds displ at 3.472; title from labs(). Matches the README.",
+    "agent_note": "cyl on the x-axis, one bare line per drv, and displ listed as held. The f and r lines nearly overlap because their coefficients are 5.04 and 4.89. Same as before without its title.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:28-0700",
+    "when": "2026-12-27T01:46:38-0700",
     "case": "look_autoplot",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "1d0c7a71d115",
+    "fingerprint": "83bcdc67e868",
     "parts": {
-      "main": "1d0c7a71d115"
+      "main": "83bcdc67e868"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_autoplot/zigzag": {
-    "agent_note": "A composite x-axis whose predictions aren't a function of x * x2: the line zigzags through the data points (known_issues.Rmd calls this the honest picture). Judge whether it reads as intended or as a bug.",
+  "look_bands/band_inferred": {
+    "agent_note": "Each band runs from cyl 4 to cyl 8, the data's range, and both edges are labelled. Moved from look_slicing.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:29-0700",
-    "case": "look_autoplot",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_bands",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "8de724065bfd",
+    "fingerprint": "44ce50248486",
     "parts": {
-      "main": "8de724065bfd"
+      "main": "44ce50248486"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_bands/band_named": {
+    "agent_note": "Bands run from cyl 5 to 7, narrower than the inferred ones, with matching labels. Moved from look_slicing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_bands",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "1a5ae0feab89",
+    "parts": {
+      "main": "1a5ae0feab89"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_bands/exact_fit": {
+    "agent_note": "Every point sits in the band of its own colour, in both panels. Moved from look_slicing, now with a test of every point.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_bands",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "fcc1b1b653e6",
+    "parts": {
+      "main": "fcc1b1b653e6"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1723,22 +1739,6 @@
     "fingerprint": "0096a49a7b49",
     "parts": {
       "main": "0096a49a7b49"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_base/diagnose": {
-    "agent_note": "Three panels in a row: Residuals vs Fitted and the Q-Q plot (titled 'Q-Q Residuals' by plot.lm, not 'Normal Q-Q' as ?diagnose says), and Residuals vs Index with a dotted zero line, red lowess and the top three residuals (23, 35, 49) labelled. Matches the README.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:28-0700",
-    "case": "look_base",
-    "type": "base_graphics",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "a9c8fe5c9c2c",
-    "parts": {
-      "main": "a9c8fe5c9c2c"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1775,194 +1775,274 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_geom_slice/confidence": {
-    "agent_note": "Quadratic hwy~displ slice with a narrow skyblue confidence ribbon that widens at the sparse right end. Matches the README.",
+  "look_composite_x/exact_composite": {
+    "agent_note": "All points sit on one straight line. Moved from look_autoplot, without its title.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:24-0700",
-    "case": "look_geom_slice",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_composite_x",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "45d9055c6c54",
+    "fingerprint": "75209dc6aa25",
     "parts": {
-      "main": "45d9055c6c54"
+      "main": "75209dc6aa25"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_geom_slice/default": {
-    "agent_note": "Iris points with one straight skyblue slice through them, in the default grey theme; nothing else added. Matches ?geom_slice's basic example.",
+  "look_composite_x/zigzag": {
+    "agent_note": "The line jumps between neighbouring points, vertically where two rows share an x. Moved from look_autoplot, without its title.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:24-0700",
-    "case": "look_geom_slice",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_composite_x",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "979aa570155c",
+    "fingerprint": "92dc3566f5b7",
     "parts": {
-      "main": "979aa570155c"
+      "main": "92dc3566f5b7"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_geom_slice/fill_set": {
-    "agent_note": "fill = \"grey50\" turns every ribbon grey while the lines keep their colours; the legend keys follow.",
+  "look_diagnose/diagnose": {
+    "agent_note": "Three panels in a row, with rows 23, 35 and 49 labelled in each. Moved from look_base.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:24-0700",
-    "case": "look_geom_slice",
-    "type": "static_plot",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_diagnose",
+    "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "f07ade983e78",
+    "fingerprint": "a9c8fe5c9c2c",
     "parts": {
-      "main": "f07ade983e78"
+      "main": "a9c8fe5c9c2c"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_geom_slice/full_range": {
-    "agent_note": "The three drv curves now all span the panel's 1.6 to 7 range.",
+    "agent_note": "All three lines run from 1.6 to 7. Same check as before, now on the straight-line model group_ranges uses, so the two compare directly.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:25-0700",
+    "when": "2026-12-27T01:46:36-0700",
     "case": "look_geom_slice",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "0d6afff351a1",
+    "fingerprint": "a4cee4232ac0",
     "parts": {
-      "main": "0d6afff351a1"
+      "main": "a4cee4232ac0"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_geom_slice/prediction": {
-    "agent_note": "The same slice with a much wider prediction ribbon covering most points. Points under the ribbon look slightly dimmed by it; the ribbon is drawn over the points because geom_point comes first.",
+  "look_geom_slice/group_ranges": {
+    "agent_note": "Each line starts and stops with its own colour's points: r only from 3.8 to 7, f ending at 5.3. New: the pair to full_range, which stretches these same lines.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:24-0700",
+    "when": "2026-12-27T01:46:36-0700",
     "case": "look_geom_slice",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "8882b544e008",
+    "fingerprint": "0ae092b3593f",
     "parts": {
-      "main": "8882b544e008"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_geom_slice/ribbon_per_group": {
-    "agent_note": "Three drv curves, each with its ribbon in its own colour and stopping at its group's data range; the legend keys show line plus ribbon.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:24-0700",
-    "case": "look_geom_slice",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "47b9b3636067",
-    "parts": {
-      "main": "47b9b3636067"
+      "main": "0ae092b3593f"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_geom_slice/styled": {
-    "agent_note": "The same slice drawn thick, dashed and firebrick: colour, linewidth and linetype all reach the line.",
+    "agent_note": "Thick dashed firebrick line, as set, through the points. Same check as before on a one-predictor model, so nothing is held.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:24-0700",
+    "when": "2026-12-27T01:46:36-0700",
     "case": "look_geom_slice",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "1b61ba9a7f20",
+    "fingerprint": "f45cac6caac1",
     "parts": {
-      "main": "1b61ba9a7f20"
+      "main": "f45cac6caac1"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/colour": {
+    "agent_note": "Lines for 4, 6 and 8 cylinders in their own colours. 5 cylinders has points at only one displ, so it has no line. New: colour alone choosing the value; the others use facets.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "e3bf25be27dd",
+    "parts": {
+      "main": "e3bf25be27dd"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/facet_grid": {
+    "agent_note": "Lines and ribbons differ by row and column. Panels with no data are empty, and the two panels with points at one displ have no line. Moved from look_slicing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "caec78ef8940",
+    "parts": {
+      "main": "caec78ef8940"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/facet_wrap": {
+    "agent_note": "Each panel's line has its own height and slope. New: one facet predictor, simpler to read than facet_grid.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "b3627706bfea",
+    "parts": {
+      "main": "b3627706bfea"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/unused_facet": {
+    "agent_note": "The three lines lie along the same line, each cut to its panel's data. New: the only plot faceted by something outside the model.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "cada19cf8f7d",
+    "parts": {
+      "main": "cada19cf8f7d"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_labels/colour_by_group": {
-    "agent_note": "Six lines, three per g colour, each labelled 'x2: 0/2/4' at the right in its line's colour; labels fit inside the widened panel.",
+    "agent_note": "Labels show x2 in their line's colour. Now two x2 values instead of three, so lines are easier to tell apart.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:26-0700",
+    "when": "2026-12-27T01:46:39-0700",
     "case": "look_labels",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "7a8765b14eb5",
+    "fingerprint": "523905a21dff",
     "parts": {
-      "main": "7a8765b14eb5"
+      "main": "523905a21dff"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/default": {
+    "agent_note": "Four lines, each labelled with x2 and g at its right end, none cut off. New: the default style, which was judged only as text.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "b500c20ee1a7",
+    "parts": {
+      "main": "b500c20ee1a7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/facets": {
+    "agent_note": "Both panels label their own two lines, none cut off. New: labels in facets were seen only inside a band plot.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ce7baf8a0d63",
+    "parts": {
+      "main": "ce7baf8a0d63"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/group_names": {
+    "agent_note": "'g: A' and 'g: B' in their line's colours. New: colour is the only difference between lines; colour_by_group also varies x2.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "545c1b743e00",
+    "parts": {
+      "main": "545c1b743e00"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_labels/left_offset": {
-    "agent_note": "Labels at the left ends, right-justified, 15pt from the lines, in black; the panel widens on the left to fit them.",
+    "agent_note": "Black labels left of the lines with a clear gap, inside the panel. Rendered on an 8 x 6 in device; same code as before.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:26-0700",
+    "when": "2026-12-27T01:46:39-0700",
     "case": "look_labels",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "7b75712e44fe",
+    "fingerprint": "3ffb6040229f",
     "parts": {
-      "main": "7b75712e44fe"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_labels/legend_one_colour": {
-    "agent_note": "Two dark-green lines with bare labels and a dark-green key; key and labels match the fixed line colour.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:26-0700",
-    "case": "look_labels",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "f0dc828da81d",
-    "parts": {
-      "main": "f0dc828da81d"
+      "main": "3ffb6040229f"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_labels/legend_style": {
-    "agent_note": "Six skyblue lines labelled with bare values ('4, B'), and a 'labels: x2; g' key in the top-right corner, also skyblue; headroom keeps the key clear of the top label. The key uses the lines' shared colour, as designed.",
+    "agent_note": "Bare values on the lines, with 'labels: x2; g' above the top label and not touching it. Now four lines instead of six, to match the other styles.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:26-0700",
+    "when": "2026-12-27T01:46:39-0700",
     "case": "look_labels",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "1f9a2edc2e9e",
+    "fingerprint": "af120ff09404",
     "parts": {
-      "main": "1f9a2edc2e9e"
+      "main": "af120ff09404"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_labels/manual_hjust": {
-    "agent_note": "hjust = 0.5 turns the offset off: labels sit centred on the line ends and lifted by vjust = -0.5.",
+    "agent_note": "Labels centred just above the line ends. Rendered on an 8 x 6 in device; same code as before.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:27-0700",
+    "when": "2026-12-27T01:46:39-0700",
     "case": "look_labels",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "e4adaa261053",
+    "fingerprint": "4b4e9616449b",
     "parts": {
-      "main": "e4adaa261053"
+      "main": "4b4e9616449b"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1983,114 +2063,82 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_slicing/band_inferred": {
-    "agent_note": "band = TRUE finds cyl and spans 4 to 8: one translucent band per drv with both edges drawn and labelled cyl: 4 / cyl: 8 in the group colour. The green and red bands overlap in the middle, so the green 'cyl: 8' label sits over the red band; readable but busy. Matches the README.",
+  "look_labels/value_style": {
+    "agent_note": "The same labels without variable names, such as '4; B'. New: this style was judged only as text.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:25-0700",
-    "case": "look_slicing",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "803703f3c58a",
+    "fingerprint": "0115e124e3db",
     "parts": {
-      "main": "803703f3c58a"
+      "main": "0115e124e3db"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_slicing/band_named": {
-    "agent_note": "Bands spanning cyl 5 to 7, narrower than the inferred ones, each edge labelled. Matches the README.",
+  "look_ribbons/confidence": {
+    "agent_note": "Narrow through the middle, flaring past displ 6 where points are few. Moved from look_geom_slice, without its title.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:25-0700",
-    "case": "look_slicing",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_ribbons",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "b0b262db6180",
+    "fingerprint": "366c8926d3f9",
     "parts": {
-      "main": "b0b262db6180"
+      "main": "366c8926d3f9"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_slicing/exact_fit_clear": {
-    "agent_note": "The README's four-predictor exact fit: two facets by x4, one band per x3 colour spanning x2 0 to 10, every point inside its band, edges labelled, equation and band line in the subtitle. The x-axis runs to 12.5 for labels on data that ends at 10, a wider dead band than the labels need (they were sized for one 7-inch panel, not two facets).",
+  "look_ribbons/fill_set": {
+    "agent_note": "All ribbons and legend keys are grey while lines keep their colours. Moved from look_geom_slice, without its title.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:25-0700",
-    "case": "look_slicing",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_ribbons",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "c44f4690174f",
+    "fingerprint": "0a5875fcda19",
     "parts": {
-      "main": "c44f4690174f"
+      "main": "0a5875fcda19"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_slicing/facet_grid": {
-    "agent_note": "facet_grid(drv ~ cyl): each panel's line and ribbon are pinned to that panel's drv and cyl. Panels with one or two points at the same displ draw no visible line (zero range), and empty panels draw nothing. Reasonable; worth a look.",
+  "look_ribbons/prediction": {
+    "agent_note": "Same line as confidence, with a far wider ribbon holding nearly all points. Moved from look_geom_slice, without its title.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:25-0700",
-    "case": "look_slicing",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_ribbons",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "caec78ef8940",
+    "fingerprint": "c6c4e1b2bbc3",
     "parts": {
-      "main": "caec78ef8940"
+      "main": "c6c4e1b2bbc3"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_slicing/y_expression": {
-    "agent_note": "The same model on a log(mpg) axis: a straight line, as it should be on the model's own scale.",
+  "look_ribbons/ribbon_per_group": {
+    "agent_note": "Red, green and blue ribbons each match their line and legend key. Moved from look_geom_slice, without its title.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:26-0700",
-    "case": "look_slicing",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_ribbons",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "0157cfb34315",
+    "fingerprint": "c42155ff99d3",
     "parts": {
-      "main": "0157cfb34315"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_slicing/y_raw": {
-    "agent_note": "log(mpg) model back-transformed onto raw mpg: a gently curved line through the points.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:25-0700",
-    "case": "look_slicing",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "6a2c43d09deb",
-    "parts": {
-      "main": "6a2c43d09deb"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_slicing/y_scale": {
-    "agent_note": "The same model under scale_y_log10(): straight on the log axis, with mpg tick labels.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:26-0700",
-    "case": "look_slicing",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "51d5af2b583c",
-    "parts": {
-      "main": "51d5af2b583c"
+      "main": "c42155ff99d3"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2287,6 +2335,54 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
+  "look_y_axes/expression": {
+    "agent_note": "The same line, straight, on an axis labelled log(mpg). Moved from look_slicing, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_y_axes",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "b50dcee783d7",
+    "parts": {
+      "main": "b50dcee783d7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_y_axes/log_scale": {
+    "agent_note": "Straight line with ticks at 10, 20 and 30 mpg. Moved from look_slicing, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_y_axes",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ee1ed385b037",
+    "parts": {
+      "main": "ee1ed385b037"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_y_axes/raw": {
+    "agent_note": "A gentle curve on an mpg axis. Moved from look_slicing, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_y_axes",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "394731f6716c",
+    "parts": {
+      "main": "394731f6716c"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
   "scatter_3d_two_predictors/widget": {
     "agent_note": "Demo: mpg ~ wt + hp, a flat translucent plane through the points, axis titles wt, hp, mpg, readable from all three cameras. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
     "rejection_note": "",
@@ -2373,22 +2469,6 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "text_labels/labels": {
-    "agent_note": "Label strings: 'x2: 0; g: A' (variable), bare '0; A' (value and legend), the 'labels: x2; g' key, group labels 'g: A'. Values to 4 significant figures (2.123). Worth judging: with predict_vars holding one value plus a colour group, both lines read 'x2: 2', so the labels don't tell the lines apart (group_and_single_value); likewise group_and_values repeats 'x2: 0' and 'x2: 4' per group, relying on colour.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:29-0700",
-    "case": "text_labels",
-    "type": "returned_text",
-    "view": "text",
-    "states": "text",
-    "fingerprint": "42926fd7183c",
-    "parts": {
-      "main": "42926fd7183c"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
   "text_latex/simple": {
     "agent_note": "Read all three: Pred. mpg under the prediction and each variable's name under X_1i, X_2i in order. Judged as source text, not typeset. New: the only plain LaTeX output.",
     "rejection_note": "",
@@ -2469,28 +2549,6 @@
     "fingerprint": "d9ce10a86df1",
     "parts": {
       "figure": "02e2e057a8fa",
-      "presets": "4d0746003d0e",
-      "shell": "3634b05d2a92"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
-  "widget_scatter_3d/log_response": {
-    "agent_note": "KNOWN BUG, shown on purpose: log(mpg) model whose surface lies flat near 2 to 3.5 while the points sit at 10 to 34, so the surface is nowhere near the data. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
-    "case": "widget_scatter_3d",
-    "type": "plotly_3d",
-    "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
-    "fingerprint": "245dd007cf3f",
-    "parts": {
-      "figure": "1bac21472da5",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },

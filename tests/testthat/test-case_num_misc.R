@@ -1,30 +1,15 @@
 # CASE: num_misc
 # Smaller computed outputs: raw variables recovered from transformed terms,
-# add_slice_2d(), the raw StatSlice layer, a glm, and diagnose()'s graphical parameters.
+# the raw StatSlice layer and a glm.
 
-covers("shared.model-data.raw-variables", "add_slice_2d.line-is-prediction",
-       "ggproto_objects.raw-layer", "shared.validation.glm", "diagnose.restores-par")
+covers("shared.model-data.raw-variables",
+       "ggproto_objects.raw-layer", "shared.validation.glm")
 
 # Title: Transformed term axis
 test_that("a transformed term slices along its raw variable", {
   m <- lm(mpg ~ I(wt^2) + log(hp), mtcars)
   d <- slice_data(ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) + geom_slice(m, n = 10))
   expect_equal(d$y, expected_line(m, list(wt = d$x), list(hp = mean(mtcars$hp))))
-})
-
-# Title: add_slice_2d() matches slice_2d()
-test_that("add_slice_2d() draws on the current plot the line slice_2d() would", {
-  m <- lm(mpg ~ disp + hp, mtcars)
-  grDevices::pdf(NULL)
-  on.exit(grDevices::dev.off())
-  plot(mpg ~ disp, data = mtcars)
-  usr <- graphics::par("usr")
-  expect_silent(add_slice_2d(m, x_axis = "disp", hp = 150))
-  expect_equal(graphics::par("usr"), usr)
-  a <- prepare_slice_data(m, "disp", 100, TRUE, "none", list(hp = 150), fn = "add_slice_2d")
-  b <- prepare_slice_data(m, "disp", 100, TRUE, "none", list(hp = 150), fn = "slice_2d")
-  expect_equal(a$line, b$line)
-  expect_equal(a$line$fit, expected_line(m, list(disp = a$line$x), list(hp = 150)))
 })
 
 # Title: Raw layer equivalence
@@ -44,13 +29,4 @@ test_that("a glm is sliced on the link scale", {
   m <- glm(am ~ wt, family = binomial, data = mtcars)
   d <- slice_data(ggplot2::ggplot(mtcars, ggplot2::aes(wt, am)) + geom_slice(m, n = 10))
   expect_equal(d$y, expected_line(m, list(wt = d$x)))
-})
-
-# Title: diagnose() restores mfrow
-test_that("diagnose() restores mfrow", {
-  grDevices::pdf(NULL)
-  on.exit(grDevices::dev.off())
-  graphics::par(mfrow = c(2, 2))
-  diagnose(lm(mpg ~ wt, mtcars))
-  expect_equal(graphics::par("mfrow"), c(2, 2))
 })

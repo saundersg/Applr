@@ -1,7 +1,5 @@
 # CASE: scatter_3d_two_predictors
-# scatter_3d() on a two-predictor model: the surface is the model's
-# prediction over the predictor grid. The widget is judged from three
-# camera presets plus live use.
+# scatter_3d() at its simplest: a flat surface over two predictors.
 
 model <- lm(mpg ~ wt + hp, data = mtcars)
 widget <- scatter_3d(model, n = 20)
@@ -13,9 +11,9 @@ judged_output("widget", widget, states = list(
   side = list(eye = list(x = 2.5, y = 0, z = 0))
 ),
               title = "Two-predictor surface",
-              purpose = "scatter_3d() on a two-predictor model shows the prediction surface through the points, readable from every camera.")
+              checks = "The surface passes through the middle of the points, and both are readable from every angle.")
 
-test_that("the surface equals the model's prediction over the predictor grid", {
+test_that("The surface is the model's prediction at every pair of predictor values.", {
   built <- plotly::plotly_build(widget)$x$data
   surface <- Filter(function(t) identical(t$type, "surface"), built)[[1]]
   grid <- expand.grid(wt = surface$x, hp = surface$y)

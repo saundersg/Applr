@@ -1,51 +1,101 @@
 # CASE: look_autoplot
-# autoplot()'s finished figures, from the README: the iris quick look,
-# colour and facets chosen for it, a user mapping plus facet, a different
-# x-axis with bare lines, and a composite x-axis that shows an exact fit.
+# The plot autoplot() makes from a model, and what you can change about it.
 
+pdf(NULL, width = 8, height = 6)
 model <- lm(hwy ~ displ + drv + cyl, data = mpg)
-set.seed(123)
-n <- 80
-dat <- data.frame(x = runif(n, 0.1, 10), x2 = runif(n, 0.1, 10),
-                  x3 = sample(c(1, 20, 40), n, replace = TRUE), x4 = sample(c(1, 2), n, replace = TRUE))
-dat$y <- log(5 + dat$x + dat$x2 + dat$x3 + 1 / 5 * dat$x * dat$x3 + 80 * dat$x4)
-exact <- lm(exp(y) ~ x * x3 + x2 + x4, data = dat)
-zig <- data.frame(x = rep(1:10, 2), x2 = rep(c(1, 3), each = 10))
-zig$y <- zig$x + 2 * zig$x2 + c(0.3, -0.2)[(1:20 %% 2) + 1]
-zig_model <- lm(y ~ x + x2, data = zig)
 
 iris_quick <- autoplot(lm(Petal.Length ~ Sepal.Length + I(Sepal.Length^2):Species, iris), summary = FALSE)
 chosen <- autoplot(model, summary = FALSE)
 mapped <- autoplot(model, aes(colour = factor(cyl)), summary = FALSE) + facet_wrap(~drv)
-other_axis <- autoplot(model, aes(x = cyl, colour = factor(drv)), interval = "none", summary = FALSE) +
-  labs(title = "The Same Model From a Different Angle")
-exact_composite <- ggplot(dat, aes(x = log(5 + x + x2 + x3 + 1 / 5 * x * x3 + 80 * x4), y)) +
-  geom_point() + geom_slice(exact) + labs(title = "Same Model, Different X-Axis")
-zigzag <- ggplot(zig, aes(x * x2, y)) + geom_point() + geom_slice(zig_model) +
-  labs(title = "Predictions that aren't a function of x * x2")
+other_axis <- autoplot(model, aes(x = cyl, colour = factor(drv)), interval = "none", summary = FALSE)
+dev.off()
 
-covers("autoplot.looks-complete", "shared.composite-x.exact-fit", "shared.composite-x.zigzag")
+covers("autoplot.looks-complete", "autoplot.complete-plot", "autoplot.summary-first",
+       "autoplot.x-first-numeric", "autoplot.categorical-to-colour-facet",
+       "autoplot.mapping-any-column", "autoplot.dots-to-geom-slice",
+       "autoplot.facet-before-subtitle", "autoplot.user-facet-after")
+
 judged_output("iris_quick", iris_quick,
               title = "Iris quick look",
-              purpose = "The README's iris quick look: autoplot() alone gives curved slices with ribbons per species and the wrapped equation.")
+              checks = "On its own, autoplot() gives a finished plot: the data, the model's lines with confidence ribbons, and the equation.")
 judged_output("chosen", chosen,
               title = "Autoplot's own choices",
-              purpose = "autoplot() choosing colour by drv and facets by cyl itself gives a finished plot with lines pinned to each panel.")
+              checks = "It gives predictors with few values a colour, then facets, so each line is easy to place.")
 judged_output("mapped", mapped,
-              title = "User mapping wins",
-              purpose = "A user's colour mapping plus facet_wrap() replace autoplot()'s own choices, with each line pinned to its panel's drv.")
+              title = "Your colour and facets",
+              checks = "A colour or facet you choose replaces its own choice.")
 judged_output("other_axis", other_axis,
               title = "Another x-axis",
-              purpose = "autoplot() with a user-chosen x-axis, bare lines and a title shows the same model from another angle.")
-judged_output("exact_composite", exact_composite,
-              title = "Exact composite fit",
-              purpose = "An exact fit plotted against its full linear predictor puts every point on the line.")
-judged_output("zigzag", zigzag,
-              title = "Zigzag composite axis",
-              purpose = "A composite x-axis whose predictions aren't a function of it zigzags through the points, the honest picture rather than a bug.")
+              checks = "You can put a different predictor on the x-axis, and turn the ribbon off.")
 
-test_that("the exact fit's points lie on its composite-axis line", {
-  d <- slice_data(exact_composite)
-  expect_equal(d$y, (dat$y[order(log(5 + dat$x + dat$x2 + dat$x3 + dat$x * dat$x3 / 5 + 80 * dat$x4))]),
-               tolerance = 1e-6)
+quiet_autoplot <- function(...) suppressMessages(autoplot(..., summary = FALSE))
+expr_of <- function(p, aes) rlang::as_label(p$mapping[[aes]])
+
+test_that("The plot is the data, a line with a confidence ribbon and the equation, and you can add to it with +.", {
+  p <- quiet_autoplot(lm(mpg ~ wt + hp, mtcars))
+  expect_s3_class(p$layers[[1]]$geom, "GeomPoint")
+  expect_s3_class(p$layers[[2]]$stat, "StatSlice")
+  d <- slice_data(p)
+  ci <- expected_line(lm(mpg ~ wt + hp, mtcars), list(wt = d$x), list(hp = mean(mtcars$hp)),
+                      interval = "confidence")
+  expect_equal(d$ymin, ci$ymin)
+  expect_match(p$labels$subtitle, "^mpg = ")
+  expect_equal((p + labs(title = "T"))$labels$title, "T")
+})
+
+test_that("The model's summary() is printed too, unless summary = FALSE.", {
+  out <- capture.output(p <- suppressMessages(autoplot(lm(mpg ~ wt, mtcars))))
+  expect_true(any(grepl("Residual standard error", out)))
+  expect_length(capture.output(quiet_autoplot(lm(mpg ~ wt, mtcars))), 0)
+})
+
+test_that("The first numeric predictor goes on the x-axis unless you choose another.", {
+  expect_equal(expr_of(quiet_autoplot(lm(hwy ~ drv + displ, mpg)), "x"), "displ")
+  expect_equal(expr_of(quiet_autoplot(model, aes(x = cyl)), "x"), "cyl")
+  expect_equal(expr_of(quiet_autoplot(model), "y"), "hwy")
+})
+
+test_that("The first predictor with few values becomes the colour and the second the facets, unless you choose a colour.", {
+  p <- quiet_autoplot(model)
+  expect_equal(expr_of(p, "colour"), "drv")
+  expect_equal(names(p$facet$params$facets), "cyl")
+  p <- quiet_autoplot(lm(hwy ~ displ + cyl, mpg))
+  expect_equal(expr_of(p, "colour"), "factor(cyl)")
+  p <- quiet_autoplot(model, aes(colour = year))
+  expect_equal(expr_of(p, "colour"), "year")
+})
+
+test_that("You can map a column of the data the model doesn't use.", {
+  p <- quiet_autoplot(lm(mpg ~ wt, mtcars), aes(shape = factor(gear)))
+  expect_equal(nrow(layer_data(p, 1)), nrow(mtcars))
+  expect_equal(length(unique(layer_data(p, 1)$shape)), 3)
+})
+
+test_that("Other arguments go to geom_slice(), and asking for a band drops the ribbon.", {
+  d <- slice_data(quiet_autoplot(lm(mpg ~ wt + hp, mtcars), interval = "none",
+                                 predict_vars = list(hp = 100)))
+  expect_null(d$ymin)
+  expect_equal(d$y, expected_line(lm(mpg ~ wt + hp, mtcars), list(wt = d$x), list(hp = 100)))
+  d <- slice_data(quiet_autoplot(lm(mpg ~ wt + hp, mtcars), band = "hp"))
+  a <- expected_line(lm(mpg ~ wt + hp, mtcars), list(wt = d$x), list(hp = min(mtcars$hp)))
+  expect_equal(d$ymax, a)
+})
+
+test_that("The subtitle doesn't list the facet variable as held.", {
+  s <- quiet_autoplot(model)$labels$subtitle
+  expect_false(grepl("cyl =", s, fixed = TRUE))
+})
+
+test_that("With a facet added afterwards, each line is still the prediction at its panel's value.", {
+  m <- lm(hwy ~ displ + drv + cyl, data = mpg)
+  p <- suppressMessages(autoplot(m, aes(colour = factor(cyl)), summary = FALSE)) +
+    facet_wrap(~drv)
+  d <- slice_data(p)
+  lv <- levels(factor(mpg$drv))
+  cyls <- sort(unique(mpg$cyl))
+  for (k in seq_len(nrow(unique(d[c("PANEL", "group")])))) {
+    key <- unique(d[c("PANEL", "group")])[k, ]
+    line <- d[d$PANEL == key$PANEL & d$group == key$group, ]
+    expect_equal(line$y, expected_line(m, list(displ = line$x), list(drv = lv[as.integer(key$PANEL)], cyl = cyls[key$group])))
+  }
 })
