@@ -94,6 +94,11 @@ functions:
         source: "geom_slice()"
         options: ["Condition: both forms; wording judged."]
         test_type: condition
+      - id: geom_slice.color-per-group
+        principle: Several colors passed as `color` (a try at coloring each group) stop with a pointer to scale_color_manual().
+        source: "check_slice_color()"
+        options: ["Condition: geom_slice(model, color = c(...)); wording judged."]
+        test_type: condition
       - id: geom_slice.unmapped-axis
         principle: A plot with no `x` or `y` mapped (including inherit.aes = FALSE, since geom_slice() takes no mapping) stops at build time naming the fix.
         source: "build_slice_spec()"

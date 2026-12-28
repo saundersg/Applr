@@ -1,0 +1,3 @@
+error
+`color` must be a single color.
+    To choose each group's color, use 'aes(color = ...)' in the plot and add 'scale_color_manual(values = ...)'.

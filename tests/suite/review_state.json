@@ -1359,6 +1359,22 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_validation/color_per_group": {
+    "agent_note": "One error naming `color` as the user spelled it, pointing to aes() plus scale_color_manual(). It's here because a color vector used to draw nothing and warn that the grouping variable was not found. Closest is stray_aes, which is about where the mapping goes, not how to pick group colors.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-28T14:54:06-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bf2070210e3d",
+    "parts": {
+      "main": "bf2070210e3d"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "cond_validation/dollar_names": {
     "agent_note": "One error naming `cars$mpg`, with a refit example. Reads well.",
     "rejection_note": "",

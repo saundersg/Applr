@@ -1,6 +1,6 @@
 # CASE: cond_validation
 # Arguments checked before any plot is built: the model, n, interval,
-# back_transform, full_range, a stray aes(), predict_vars and band. Each
+# back_transform, full_range, color, a stray aes(), predict_vars and band. Each
 # call's conditions are judged as wording.
 
 model <- lm(mpg ~ wt + hp, data = mtcars)
@@ -9,7 +9,8 @@ on_plot <- function(...) function() ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg
 
 covers("shared.validation.model", "shared.validation.dollar-names", "shared.validation.n",
        "shared.validation.interval", "shared.validation.back-transform-arg",
-       "geom_slice.stray-aes", "geom_slice.full-range-twice", "shared.held-values.malformed",
+       "geom_slice.stray-aes", "geom_slice.full-range-twice", "geom_slice.color-per-group",
+       "shared.held-values.malformed",
        "shared.held-values.bad-level", "shared.band.with-interval", "geom_slice.model-name",
        "shared.conditions.two-part-format", "shared.conditions.severity")
 
@@ -39,6 +40,9 @@ raises("full_range_twice", function() geom_slice(model, full_range = TRUE, fullr
 raises("full_range_not_logical", function() geom_slice(model, full_range = "yes"), "error",
        "`full_range` must be TRUE or FALSE.",
        purpose = "A string for full_range stops, since it must be TRUE or FALSE.")
+raises("color_per_group", function() geom_slice(model, color = c("purple", "orange", "darkgreen")), "error",
+       "`color` must be a single color.",
+       purpose = "Several colors given to geom_slice() stop, pointing to a color scale, which is how each group gets its own.")
 raises("predict_vars_unnamed", function() geom_slice(model, predict_vars = list(100)), "error",
        "named list",
        purpose = "An unnamed predict_vars entry stops, since each value must name its variable.")
