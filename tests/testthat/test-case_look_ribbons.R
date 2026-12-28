@@ -8,6 +8,7 @@ coloured <- ggplot(mpg, aes(displ, hwy, colour = drv)) + geom_point()
 
 confidence <- base + geom_slice(model, interval = "confidence")
 prediction <- base + geom_slice(model, interval = "prediction")
+colour_set <- base + geom_slice(model, interval = "confidence", colour = "firebrick")
 ribbon_per_group <- coloured + geom_slice(grouped, interval = "confidence")
 fill_set <- coloured + geom_slice(grouped, interval = "confidence", fill = "grey50")
 
@@ -20,12 +21,12 @@ judged_output("confidence", confidence,
 judged_output("prediction", prediction,
               title = "Prediction ribbon",
               checks = "A prediction ribbon shows where new points should fall, so it's much wider and covers most of the data.")
+judged_output("colour_set", colour_set,
+              title = "Fixed ribbon colour",
+              checks = "Setting a colour changes the line and its ribbon together.")
 judged_output("ribbon_per_group", ribbon_per_group,
               title = "Ribbons per group",
               checks = "Each group's ribbon takes its own line's colour.")
-judged_output("fill_set", fill_set,
-              title = "Fixed ribbon fill",
-              checks = "A fill you set applies to every ribbon, and the lines keep their own colours.")
 
 test_that("The ribbon's edges are exactly the interval predict() gives.", {
   for (iv in c("confidence", "prediction")) {
@@ -59,5 +60,6 @@ test_that("Ribbons take the line's colour unless you set fill.", {
   # The swap happens as the ribbon is drawn
   d <- slice_data(ribbon_per_group)
   expect_equal(slice_ribbon_fill(d, GeomSlice$default_aes$fill), d$colour)
-  expect_equal(unique(slice_data(fill_set)$fill), "grey50")
+  d <- slice_data(fill_set)
+  expect_equal(unique(slice_ribbon_fill(d, GeomSlice$default_aes$fill)), "grey50")
 })

@@ -2079,6 +2079,22 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
+  "look_ribbons/colour_set": {
+    "agent_note": "The line is solid firebrick and its ribbon a translucent firebrick, not the default sky blue. It's here to catch a fixed colour that reaches the line but not the ribbon. Closest is ribbon_per_group, where the colours come from a mapped variable instead. Replaces fill_set.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-28T14:34:07-0700",
+    "case": "look_ribbons",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "7e12316b5f64",
+    "parts": {
+      "main": "7e12316b5f64"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
   "look_ribbons/confidence": {
     "agent_note": "Narrow through the middle, flaring past displ 6 where points are few. Moved from look_geom_slice, without its title.",
     "rejection_note": "",
@@ -2091,22 +2107,6 @@
     "fingerprint": "366c8926d3f9",
     "parts": {
       "main": "366c8926d3f9"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
-  "look_ribbons/fill_set": {
-    "agent_note": "All ribbons and legend keys are grey while lines keep their colours. Moved from look_geom_slice, without its title.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-12-27T01:46:37-0700",
-    "case": "look_ribbons",
-    "type": "static_plot",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "0a5875fcda19",
-    "parts": {
-      "main": "0a5875fcda19"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
