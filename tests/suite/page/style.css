@@ -2,12 +2,12 @@
    widgets keep a white background in both, since they're rendered on white. */
 :root { color-scheme: light; --bg:#f7f7f5; --panel:#fff; --field:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e2e1dc;
         --accent:#2f5bd3; --accentbg:#e6ecfb; --ok:#1f7a4a; --okbg:#e3f3ea; --warn:#a86400; --warnbg:#fdf0dc;
-        --bad:#b3261e; --badbg:#fbe4e2; --soft:#efeee9; --on-solid:#fff;
-        --t-approved:#cfe9da; --t-you:#f4b45c; --t-agent:#c9c8c2; --t-rejected:#e46c63; }
+        --bad:#b3261e; --badbg:#fbe4e2; --soft:#efeee9; --tray:#e6e5df; --on-solid:#fff;
+        --t-approved:#86c9a1; --t-you:#f4b45c; --t-agent:#c9c8c2; --t-rejected:#e46c63; }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --bg:#161615; --panel:#1f1f1d; --field:#191918; --ink:#ecebe7; --muted:#a3a29c; --line:#3a3936;
           --accent:#86a4f7; --accentbg:#26304a; --ok:#5cc28d; --okbg:#1b3326; --warn:#e3a54a; --warnbg:#3a2d17;
-          --bad:#f07a70; --badbg:#3d1f1d; --soft:#2a2a27; --on-solid:#111110;
+          --bad:#f07a70; --badbg:#3d1f1d; --soft:#2a2a27; --tray:#30302c; --on-solid:#111110;
           --t-approved:#2f5a43; --t-you:#c98a2e; --t-agent:#55544f; --t-rejected:#c4544b; }
 }
 * { box-sizing: border-box; }
@@ -62,6 +62,8 @@ main > * + * { margin-top: 14px; }
 .head h2 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
 .progress { height: 4px; background: var(--soft); border-radius: 2px; overflow: hidden; }
 .progress div { height: 100%; background: var(--accent); transition: width .2s; }
+.topbar { display: flex; align-items: center; gap: 14px; }
+.topbar > div { flex: 1; } .topbar button { white-space: nowrap; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .expect { background: var(--soft); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
 .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 24px; }
@@ -100,7 +102,8 @@ details > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 .legend span { margin-right: 12px; }
 .fam { display: grid; grid-template-columns: 190px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); align-items: start; }
 .fam b { font-size: 13px; } .fam .muted { display: block; font-size: 12px; }
-.tiles { display: flex; flex-wrap: wrap; gap: 3px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.case-tiles { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 7px; background: var(--tray); }
 .tile { width: 22px; height: 22px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; }
 .t-approved { background: var(--t-approved); } .t-you { background: var(--t-you); } .t-agent { background: var(--t-agent); } .t-rejected { background: var(--t-rejected); }
 .tile.dim { opacity: .15; } .tile:hover { border-color: var(--ink); }

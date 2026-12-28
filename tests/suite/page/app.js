@@ -16,12 +16,16 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 let DATA = null, OUT = {}, CASES = {}, ENTRIES = {}, GUIDE = {}, SALVAGE = null;
 const forms = {};
 const ui = { view: "case", sel: null, collapsed: false, compare: "swipe", filter: "", rejecting: false, draft: "", detail: {}, whyOpen: false,
-  open: { you: true, rejected: true, agent: true, approved: false }, sessionTotal: null, done: 0, error: null, busy: false };
+  open: { you: true, rejected: true, agent: true, approved: false }, sessionTotal: null, done: 0, skipped: store.get("applr.skipped", []), error: null, busy: false };
 
 const key = o => STATUS_KEY[o.status] || "agent";
 // Wording outputs are reviewed on the wording page, not in the inbox.
 const ids = () => Object.keys(OUT).filter(id => OUT[id].inbox !== false).sort();
-const yourQueue = () => ids().filter(id => key(OUT[id]) === "you");
+// Skipped outputs wait at the end, in the order they were skipped.
+const yourQueue = () => {
+  const q = ids().filter(id => key(OUT[id]) === "you");
+  return [...q.filter(id => !ui.skipped.includes(id)), ...ui.skipped.filter(id => q.includes(id))];
+};
 const caseOf = o => CASES[o.case] || { name: o.case, covers: [], unknown: [], family: "not in the inventory" };
 const pill = s => `<span class="pill s-${s}">${STATUS_LABEL[s]}</span>`;
 
@@ -54,6 +58,8 @@ async function loadForm(id) {
 }
 
 // ---- URL: ?output=<id>, ?case=<case> or ?view=<page> ----
+// Each page visited is a browser history entry holding { view, sel, depth,
+// scroll }; depth counts the entries behind it that Back can return to.
 function readUrl() {
   const p = new URLSearchParams(location.search);
   const view = p.get("view"), output = p.get("output"), cs = p.get("case");
@@ -67,7 +73,10 @@ function syncUrl() {
   const u = new URL(location); u.search = "";
   if (ui.view !== "case") u.searchParams.set("view", ui.view);
   else if (ui.sel) u.searchParams.set("output", ui.sel);
-  history.replaceState(null, "", u);
+  const now = history.state, depth = now?.depth || 0;
+  const moved = now && (now.view !== ui.view || (ui.view === "case" && now.sel !== ui.sel));
+  if (moved) history.replaceState({ ...now, scroll: document.querySelector("main")?.scrollTop || 0 }, "");
+  history[moved ? "pushState" : "replaceState"]({ view: ui.view, sel: ui.sel, depth: moved ? depth + 1 : depth }, "", u);
 }
 function go(view, sel) {
   if (sel !== undefined && sel !== ui.sel) ui.whyOpen = false;
@@ -76,6 +85,13 @@ function go(view, sel) {
   syncUrl(); render();
   document.querySelector("main")?.scrollTo(0, 0);
 }
+window.addEventListener("popstate", e => {
+  if (!DATA) return;
+  if (e.state) { ui.view = e.state.view; ui.sel = e.state.sel; } else readUrl();
+  ui.whyOpen = false; ui.rejecting = false; ui.draft = ""; ui.error = null;
+  render();
+  document.querySelector("main").scrollTop = e.state?.scroll || 0;
+});
 const firstOutputOf = cs => ids().find(id => OUT[id].case === cs);
 
 const wordingLeft = () => arr(DATA.wording?.sites).filter(r => r.mark !== "ok").length;
@@ -96,7 +112,7 @@ function sidebar() {
   const f = ui.filter.toLowerCase();
   const shown = ids().filter(id => id.toLowerCase().includes(f) || OUT[id].type.toLowerCase().includes(f));
   const groups = GROUP_ORDER.map(g => {
-    const gi = shown.filter(id => key(OUT[id]) === g);
+    const gi = g === "you" ? yourQueue().filter(id => shown.includes(id)) : shown.filter(id => key(OUT[id]) === g);
     if (!gi.length) return "";
     const open = ui.open[g] || ui.filter;
     return `<div class="group-h" data-group="${g}"><span>${STATUS_LABEL[g]} (${gi.length})</span><span>${open ? "−" : "+"}</span></div>` +
@@ -270,9 +286,12 @@ function caseView() {
   const total = Math.max(ui.sessionTotal, ui.done + q.length);
   const prog = total ? `<div class="small muted">Your queue: ${ui.done} of ${total} done${q.length ? "" : " ✓ nothing left for you"}</div>
     <div class="progress"><div style="width:${ui.done / total * 100}%"></div></div>` : "";
+  const top = `<div class="topbar"><button data-act="back" title="Back to the last page you were on" ${history.state?.depth ? "" : "disabled"}>← Back</button>
+    <div>${prog}</div>
+    ${q.includes(ui.sel) ? `<button data-act="skip" title="Move this one to the end of your queue and go to the next" ${q.length > 1 && !ui.busy ? "" : "disabled"}>Skip →</button>` : ""}</div>`;
   if (!o) {
     const n = ids().length;
-    return `${prog}<div class="empty"><h2>${q.length ? "Pick an output" : "Nothing needs you"}</h2>
+    return `${top}<div class="empty"><h2>${q.length ? "Pick an output" : "Nothing needs you"}</h2>
       <p class="muted">${n ? `${n} judged output${n > 1 ? "s" : ""} in the suite. Outputs reach you after an agent approves them.` : "No judged outputs yet."}</p>
       <button data-go="overview">Open the suite overview</button></div>`;
   }
@@ -287,7 +306,7 @@ function caseView() {
   const chips = Object.entries(DETAILS).map(([k, [label]]) =>
     `<button class="${ui.detail[k] ? "on" : ""}" data-detail="${k}">${ui.detail[k] ? "▾" : "▸"} ${label}</button>`).join("");
   const panels = Object.entries(DETAILS).filter(([k]) => ui.detail[k]).map(([, [label, f]]) => `<div class="panel"><h4>${label}</h4>${f(o)}</div>`).join("");
-  return `${prog}
+  return `${top}
     ${ui.error ? `<div class="error">${esc(ui.error)}</div>` : ""}
     <div class="title-row"><h2>${esc(titleOf(o))}</h2>${badge}${pill(key(o))}</div>
     ${d?.purpose && !d.checks ? `<p class="behaviour">${esc(d.purpose)}</p>` : ""}
@@ -305,12 +324,18 @@ function overview() {
   ids().forEach(id => (fams[caseOf(OUT[id]).family] ||= []).push(id));
   const count = s => ids().filter(id => key(OUT[id]) === s).length;
   const f = ui.filter.toLowerCase();
+  const tile = id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" aria-label="${esc(titleOf(OUT[id]))}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}" data-tip></div>`;
+  const blocks = list => {
+    const byCase = {};
+    list.forEach(id => (byCase[OUT[id].case] ||= []).push(id));
+    return Object.values(byCase).map(g => `<div class="case-tiles">${g.map(tile).join("")}</div>`).join("");
+  };
   const rows = Object.keys(fams).sort().map(fam => `<div class="fam"><div><b>${esc(fam)}</b><span class="muted">${fams[fam].length} output${fams[fam].length > 1 ? "s" : ""}</span></div>
-    <div class="tiles">${fams[fam].map(id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" aria-label="${esc(titleOf(OUT[id]))}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}" data-tip></div>`).join("")}</div></div>`).join("");
+    <div class="tiles">${blocks(fams[fam])}</div></div>`).join("");
   return `<div class="head"><h2>Suite overview</h2><button data-act="next" ${yourQueue().length ? "" : "disabled"}>Next needing me →</button></div>
     <div class="legend small muted">${GROUP_ORDER.map(s => `<span><i class="sw t-${s}"></i>${STATUS_LABEL[s]}: ${count(s)}</span>`).join("")}</div>
     <div>${rows || `<p class="muted">No judged outputs yet.</p>`}</div>
-    <p class="muted small">One tile per judged output, grouped by the family of the first function its case covers. Click a tile to open it; the sidebar search dims the rest.</p>
+    <p class="muted small">One tile per judged output, grouped by the family of the first function its case covers. Tiles from one case file share a background. Click a tile to open it; the sidebar search dims the rest.</p>
     <div id="tip" hidden></div>`;
 }
 
@@ -572,6 +597,7 @@ async function decide(decision, note) {
     if (!r.ok) { ui.error = j.error || "The server refused the decision."; return; }
     ui.done++; ui.rejecting = false; ui.draft = "";
     delete forms[o.id];
+    setSkipped(ui.skipped.filter(id => id !== o.id));
     await load();
     const next = yourQueue()[0];
     if (next) ui.sel = next;
@@ -583,12 +609,23 @@ async function decide(decision, note) {
   }
 }
 
+function setSkipped(list) { ui.skipped = list; store.set("applr.skipped", list); }
+
+function skip() {
+  const q = yourQueue(), id = ui.sel, next = q[(q.indexOf(id) + 1) % q.length];
+  if (ui.busy || next === id) return;
+  setSkipped([...ui.skipped.filter(x => x !== id), id]);
+  go("case", next);
+}
+
 function action(a) {
   const mine = ui.view === "case" && OUT[ui.sel] && key(OUT[ui.sel]) === "you";
   if (a === "toggle") { ui.collapsed = !ui.collapsed; render(); }
   if (a === "why") { ui.whyOpen = !ui.whyOpen; render(); }
   if (a === "case") go("case", ui.sel || yourQueue()[0] || null);
   if (a === "next") { const n = yourQueue()[0]; if (n) go("case", n); }
+  if (a === "back" && history.state?.depth) history.back();
+  if (a === "skip" && mine) skip();
   if (a === "approve" && mine) decide("approve", "");
   if (a === "reject" && mine) { ui.rejecting = true; render(); }
   if (a === "confirm-reject" && mine) decide("reject", ui.draft);

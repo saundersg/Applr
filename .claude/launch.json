@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "review-page",
+      "runtimeExecutable": "Rscript",
+      "runtimeArgs": ["tests/suite/review.R", "7699"],
+      "port": 7699
+    }
+  ]
+}

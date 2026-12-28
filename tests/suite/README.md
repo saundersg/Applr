@@ -112,8 +112,8 @@ session, `source("tests/suite/review.R")` leaves it running in the background
 until `stop_review_server()`. The page re-reads the review state on every
 load, so a re-run or an agent decision shows on refresh.
 
-- The suite overview (tiles by family, coloured by status; hover one for its
-  title) is the default view, unless the link names an output. The sidebar
+- The suite overview (tiles by family, coloured by status, with a shared background for those from
+  one case file; hover one for its title) is the default view, unless the link names an output. The sidebar
   groups every output by status, with search; "your turn" is the inbox of
   Agent approved outputs.
   The page follows the system's light or dark setting.
@@ -125,6 +125,9 @@ load, so a re-run or an agent decision shows on refresh.
   `inventory.R` reads all of that from the case file without running it, so
   cases build judged outputs as a user would (see *Writing cases*). Code
   details, fingerprint, serialised form and who/when sit behind buttons.
+- *Skip* moves an item to the end of your queue (kept for the browser tab's
+  session) and opens the next. *Back* returns to the last page visited, as the
+  browser's own back button does.
 - Approve, or send back with a note (starter phrases offered). Keys: `j`/`k`
   next/previous in the queue, `a` approve, `r` send back, `Ctrl+Enter` send
   the note, `Esc` cancel, `s` swipe/side by side, `o` overview, `[` sidebar.
