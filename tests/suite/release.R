@@ -2,7 +2,7 @@
 # approvals were made on. From the package root:
 #   Rscript tests/suite/release.R
 # Fails while any inbox output is Unreviewed, Rejected or Agent approved, or
-# its fingerprint here differs from the recorded one (run suite.R run first),
+# its fingerprint here differs from the recorded one (run suite.R run all first),
 # or while any message on the wording page isn't ticked as reading well.
 # Then runs the release audit: every state is rendered again and compared
 # with the view kept at its human approval. Needs chromote with Chrome for
@@ -18,7 +18,7 @@ bad <- Filter(function(r) release_verdict(r$status_here, r$case_failed, r$inbox)
 for (r in bad) {
   cat(sprintf("  %-45s %s\n", r$id,
               if (r$case_failed) "case expectations fail"
-              else if (!r$match) "fingerprint differs from the recorded one; run suite.R run"
+              else if (!r$match) "fingerprint differs from the recorded one; run suite.R run all"
               else r$status_here))
 }
 

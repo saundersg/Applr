@@ -1,4 +1,4 @@
-# The behaviour inventory (spec: "Write, then salvage") and which cases cover
+# The behaviour inventory (spec: "Behaviour inventory") and which cases cover
 # it. The format is described in tests/suite/README.md, "Behaviour inventory".
 # Cases cite entries with covers("<id>", ...), read here from the case file
 # without running it.

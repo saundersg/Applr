@@ -1,5 +1,5 @@
 # CASE: num_model_shapes
-# Model shapes and plot set-ups from the salvage audit: exp and power
+# Less common model shapes and plot set-ups: exp and power
 # responses in both engines, an x-axis expression of one predictor, a factor
 # made inside the formula, `y ~ .`, two grouping aesthetics, a numeric facet,
 # prediction past the data, autoplot() on transformed and locally fitted

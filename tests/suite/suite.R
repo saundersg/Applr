@@ -1,5 +1,6 @@
 # Agent command line for the judged-output suite. Run from the package root:
-#   Rscript tests/suite/suite.R run
+#   Rscript tests/suite/suite.R run <case> ...
+#   Rscript tests/suite/suite.R run all
 #   Rscript tests/suite/suite.R list     Unreviewed, then Rejected with notes
 #   Rscript tests/suite/suite.R diff <id>
 #   Rscript tests/suite/suite.R approve <id> "<note>"
@@ -17,9 +18,17 @@ args <- commandArgs(trailingOnly = TRUE)
 cmd <- if (length(args)) args[[1]] else "list"
 switch(cmd,
   run = {
-    r <- run_suite()
+    cases <- args[-1]
+    if (!length(cases)) {
+      stop("Name the cases that cover your change: suite.R run <case> ...\n",
+           "`run all` runs every case, which takes about 90 seconds.", call. = FALSE)
+    }
+    r <- run_suite(cases = if (!identical(cases, "all")) cases)
     for (id in names(r)) cat(sprintf("%-40s %s\n", id, r[[id]]))
+    nxt <- run_next_steps(r)
+    if (length(nxt$lines)) cat("", nxt$lines, sep = "\n")
     cat("\nReview page:", review_url(), "\n")
+    if (nxt$failed) quit(status = 1)
   },
   list = {
     ids <- list_unreviewed()

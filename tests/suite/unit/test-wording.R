@@ -71,7 +71,7 @@ test_that("every message in the package is read, each with a unique key", {
 
 test_that("the numeric cases give a titled situation list", {
   groups <- situation_list(case_dir)
-  expect_gt(length(groups), 10)
+  expect_length(groups, length(list.files(case_dir, "^test-case_num_.*\\.R$")))
   tests <- unlist(lapply(groups, `[[`, "tests"), recursive = FALSE)
   expect_true(all(nzchar(vapply(tests, `[[`, "", "title"))))
   expect_true(all(nzchar(vapply(groups, `[[`, "", "heading"))))

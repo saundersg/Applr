@@ -2,7 +2,7 @@
 
 **Status (2026-11-17):** Built on `test-suite-revision`, waiting for the maintainer to look through it, and then for a review by a fresh session. Not part of the numbered tickets: it came out of a design conversation on 2026-11-16 about why the first draft of the inbox was harder to review than the old suite.
 
-Read first: the spec's *What the maintainer reviews*, *Review page* and *The core* sections (`for_devs/test_suite_spec.md`), and `tests/suite/README.md` (*Writing cases*, *The review page*).
+Read first: the spec's *What the maintainer reviews*, *Review page* and *The core* sections (`for_devs/test_suite_spec.md`), `tests/testthat/README.md` and `tests/suite/README.md` (*The review page*).
 
 ## Why
 
@@ -61,6 +61,6 @@ Review `git diff 80d0f12..HEAD`. Things worth checking:
 2. **The wording template.** `wording_sites()` keys and templates; `paste()` and `sprintf()`-built messages show up as one `{…}` placeholder.
 3. **Example matching.** The regex in `pages.js` `wordingRows()` that finds each message's real example in the condition forms.
 4. **`inbox = FALSE` everywhere.** That nothing in `ci.R`, `release.R`, `suite.R list` or the page still treats wording as an inbox item.
-5. **Docs.** That the spec, `tests/suite/README.md` and `page/guide.html` agree.
+5. **Docs.** That the spec, the three docs under `tests/` and `page/guide.html` agree.
 
 Don't write the wording ticks or human decisions files: only the review server does, and the hook blocks it. A shell command that merely names either file is blocked too, so use the Edit tool for docs that mention them. Run the mutation check on Actions (`gh workflow run mutation-check.yaml --ref test-suite-revision`), not locally, unless the maintainer agrees.

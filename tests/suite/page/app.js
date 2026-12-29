@@ -129,7 +129,7 @@ function sidebar() {
       ${nav("health", "♥ Suite health")}
       ${SALVAGE ? nav("salvage", `⚖ Salvage audit${salvageLeft() ? ` <span class="pill s-you">${salvageLeft()} to review</span>` : ""}`) : ""}
       <div style="margin:10px 0 0"><input type="search" id="find" placeholder="Find an output…" value="${esc(ui.filter)}"></div>
-      ${groups || `<p class="muted small">No judged outputs${ui.filter ? " match" : " yet: run <code>suite.R run</code>"}.</p>`}
+      ${groups || `<p class="muted small">No judged outputs${ui.filter ? " match" : " yet: run <code>suite.R run all</code>"}.</p>`}
       <p class="muted small" style="margin-top:16px"><kbd>j</kbd>/<kbd>k</kbd> next/prev in your queue · <kbd>a</kbd> approve · <kbd>r</kbd> send back with note · <kbd>s</kbd> swipe/side by side · <kbd>o</kbd> overview · <kbd>[</kbd> sidebar</p>
     </div>
     <div class="side-foot"><div class="nav-h">Guide</div>${nav("principles", "Principles")}${nav("structure", "Structure")}</div></aside>`;
@@ -137,7 +137,7 @@ function sidebar() {
 
 // ---- case detail ----
 function stateView(url, alt) {
-  if (!url) return `<div class="noview">No view rendered. Views are rendered while an output is Unreviewed; run <code>suite.R run</code>.</div>`;
+  if (!url) return `<div class="noview">No view rendered. Views are rendered while an output is Unreviewed; run <code>suite.R run &lt;case&gt;</code>.</div>`;
   return /\.html?$/i.test(url) ? `<iframe class="state-frame" src="${esc(url)}" title="${esc(alt)}"></iframe>` : `<img src="${esc(url)}" alt="${esc(alt)}">`;
 }
 

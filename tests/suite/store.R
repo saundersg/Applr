@@ -92,10 +92,25 @@ run_case_file <- function(file) {
 }
 
 
-# Runs every case file in `dir` and applies each to the review state.
-run_suite <- function(dir = "tests/testthat", paths = suite_paths(), pattern = "^test-case_.*\\.R$") {
+# The case files in `dir`, or just the named ones. An unknown name stops before
+# anything runs.
+case_files <- function(dir, cases = NULL) {
+  files <- list.files(dir, pattern = "^test-case_.*\\.R$", full.names = TRUE)
+  if (is.null(cases)) return(files)
+  known <- case_name(files)
+  unknown <- setdiff(cases, known)
+  if (length(unknown)) {
+    stop("No such case: ", paste(unknown, collapse = ", "),
+         "\nCases: ", paste(known, collapse = ", "), call. = FALSE)
+  }
+  files[known %in% cases]
+}
+
+# Runs the cases in `dir` (all, or the named ones) and applies each to the
+# review state.
+run_suite <- function(dir = "tests/testthat", paths = suite_paths(), cases = NULL) {
   report <- list()
-  for (file in list.files(dir, pattern = pattern, full.names = TRUE)) {
+  for (file in case_files(dir, cases)) {
     report <- c(report, apply_case(run_case_file(file), paths))
   }
   invisible(report)
@@ -106,7 +121,10 @@ run_suite <- function(dir = "tests/testthat", paths = suite_paths(), pattern = "
 # their fingerprint is new or their views are missing.
 apply_case <- function(r, paths) {
   if (!r$passed) {
-    return(stats::setNames(list("FAIL (expectations; review state untouched)"), r$case))
+    why <- if (length(r$failures)) r$failures else "the case has no expectations"
+    lines <- c("FAIL (expectations; review state untouched)",
+               paste0("    ", unlist(strsplit(why, "\n", fixed = TRUE))))
+    return(stats::setNames(list(paste(lines, collapse = "\n")), r$case))
   }
   # Serialise the whole case before touching state, then write it, so an
   # error in one case never loses or half-applies another's results.
@@ -114,6 +132,7 @@ apply_case <- function(r, paths) {
   if (inherits(outs, "error")) {
     return(stats::setNames(list(paste("ERROR serialising:", conditionMessage(outs))), r$case))
   }
+  if (!length(outs)) return(stats::setNames(list("passed"), r$case))
   report <- list()
   state <- read_state(paths)
   for (id in names(outs)) {
@@ -149,6 +168,20 @@ apply_case <- function(r, paths) {
   }
   write_state(state, paths)
   report
+}
+
+# What to do after a run: the files to look at for each Unreviewed output it
+# left, and whether any case failed.
+run_next_steps <- function(report, paths = suite_paths()) {
+  look <- intersect(names(report), list_unreviewed(paths))
+  files <- lapply(look, function(id) {
+    c(paste0("  ", id), paste0("    ", list.files(view_dir(id, paths), full.names = TRUE)))
+  })
+  list(failed = any(grepl("^(FAIL|ERROR)", unlist(report))),
+       lines = if (length(look)) {
+         c("Look at each of these, then `suite.R approve <id> \"why it's right\"` or fix it and rerun:",
+           unlist(files))
+       })
 }
 
 # Inbox outputs only: wording is reviewed on its own page by the maintainer.

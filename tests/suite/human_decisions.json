@@ -5,5 +5,96 @@
     "decision": "approve",
     "note": "",
     "when": "2026-12-27T01:34:31-0700"
+  },
+  {
+    "id": "look_autoplot/iris_quick",
+    "fingerprint": "307e2d8f222d",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:11:37-0700"
+  },
+  {
+    "id": "look_autoplot/chosen",
+    "fingerprint": "d4024c9af907",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:12:05-0700"
+  },
+  {
+    "id": "look_autoplot/other_axis",
+    "fingerprint": "83bcdc67e868",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:17:26-0700"
+  },
+  {
+    "id": "look_autoplot/mapped",
+    "fingerprint": "4128a1e046ac",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:17:40-0700"
+  },
+  {
+    "id": "look_diagnose/diagnose",
+    "fingerprint": "a9c8fe5c9c2c",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:18:40-0700"
+  },
+  {
+    "id": "look_ribbons/confidence",
+    "fingerprint": "366c8926d3f9",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:20:56-0700"
+  },
+  {
+    "id": "look_ribbons/ribbon_per_group",
+    "fingerprint": "c42155ff99d3",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:25:26-0700"
+  },
+  {
+    "id": "look_ribbons/prediction",
+    "fingerprint": "c6c4e1b2bbc3",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:29:39-0700"
+  },
+  {
+    "id": "look_y_axes/expression",
+    "fingerprint": "b50dcee783d7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:43:47-0700"
+  },
+  {
+    "id": "look_y_axes/raw",
+    "fingerprint": "394731f6716c",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:44:47-0700"
+  },
+  {
+    "id": "look_y_axes/log_scale",
+    "fingerprint": "ee1ed385b037",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:45:07-0700"
+  },
+  {
+    "id": "base_slice_2d/plot",
+    "fingerprint": "a0a963d29981",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:48:42-0700"
+  },
+  {
+    "id": "look_bands/band_inferred",
+    "fingerprint": "44ce50248486",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:49:24-0700"
   }
 ]

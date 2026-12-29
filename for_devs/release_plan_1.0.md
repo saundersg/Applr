@@ -74,10 +74,6 @@ wrap plotly/interactive ones in `if (interactive())`.
       NAMESPACE/man regenerated, package loads warning-free, smoke test OK.
       `geom_fit`/`drawit` Rd pages exist as internal-keyword stubs;
       `get_inverse_function` has no Rd (`@noRd`), as intended.
-- [x] Thin testthat shim (2026-07-12): `tests/testthat/test-suite.R` re-runs
-      `Rscript tests/run.R` and turns `_results.csv` into expectations —
-      `devtools::test()`/CI cover the real suite without duplicating logic;
-      skips inside R CMD check on the tarball (tests/ is buildignored).
 - [x] pkgdown + CI (2026-07-12, pulled forward from post-1.0): `_pkgdown.yml`
       with grouped reference index (validated clean); GitHub Actions
       `pkgdown.yaml` (deploys to gh-pages — enable Pages on the repo) and

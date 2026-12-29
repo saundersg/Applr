@@ -20,6 +20,17 @@ test_that("running records Unreviewed, unchanged re-runs keep status, changes re
   expect_equal(read_state(paths)[[id]]$agent_note, "")
 })
 
+test_that("only the named cases run, and an unknown name runs nothing", {
+  paths <- temp_paths()
+  dir <- case_copy(c("single_predictor_line", "base_slice_2d"))
+  run_suite(dir, paths, cases = "base_slice_2d")
+  expect_equal(names(read_state(paths)), "base_slice_2d/plot")
+
+  paths <- temp_paths()
+  expect_error(run_suite(dir, paths, cases = c("base_slice_2d", "nope")), "No such case: nope")
+  expect_equal(read_state(paths), list())
+})
+
 test_that("views are rendered for Unreviewed outputs only", {
   paths <- temp_paths()
   dir <- case_copy()
@@ -32,6 +43,17 @@ test_that("views are rendered for Unreviewed outputs only", {
   unlink(view_file(paths))
   run_suite(dir, paths)
   expect_false(file.exists(view_file(paths)))
+})
+
+test_that("a run names the files to look at for Unreviewed outputs only", {
+  paths <- temp_paths()
+  dir <- case_copy()
+  nxt <- run_next_steps(run_suite(dir, paths), paths)
+  expect_false(nxt$failed)
+  expect_true(any(grepl(basename(view_file(paths)), nxt$lines, fixed = TRUE)))
+
+  agent_decide(id, "approve", "ok", paths)
+  expect_null(run_next_steps(run_suite(dir, paths), paths)$lines)
 })
 
 test_that("list and diff work; approval requires a note and rejection stores it", {
@@ -70,7 +92,8 @@ test_that("breaking the line fails the expectation and leaves review state untou
 
   broken <- case_copy(edit = c("geom_slice(model)", "ggplot2::geom_line(ggplot2::aes(y = 0 * x))"))
   report <- run_suite(broken, paths)
-  expect_match(report[["single_predictor_line"]], "^FAIL")
+  expect_match(report[["single_predictor_line"]], "^FAIL.*\n    .*not equal|^FAIL.*\n    .*[Ee]xpected")
+  expect_true(run_next_steps(report, paths)$failed)
   expect_equal(read_state(paths), before)
 })
 

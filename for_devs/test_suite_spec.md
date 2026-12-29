@@ -3,11 +3,11 @@
 Status: ready-for-agent
 Vocabulary: see `GLOSSARY.md` (Case, Expectation, Judged output, State, Fingerprint, Serialised form, Compute step, Shell, Payload, Review status, Agent approved, Human approved, Rejected, Rejection note, Platform variant).
 
-> When you change a principle or the structure here, update the review page's suite guide pages to match. They are the maintainer's plain-language version of this spec and `tests/suite/README.md`.
+> When you change a principle or the structure here, update the review page's suite guide pages to match. They are the maintainer's plain-language version of this spec, `tests/README.md`, `tests/testthat/README.md` and `tests/suite/README.md`.
 
 ## Problem Statement
 
-The current suite runs 181 cases and reports "OK" when a case runs and its console output matches a snapshot. Nothing requires anyone to look at the plots, so a visual regression can pass forever unnoticed. There is no difference between what a script verified, what an agent looked at, and what a human approved. Cases are split into "console" and "visual" types, even though most behaviour is both (a warning case that produces no plot should fail). Reviewing means scrolling one long report to find the one case that matters, and the same plots must be re-checked every run whether or not they changed. Correctness of plotted lines is judged by eye against reference images, when it could be computed. The suite can't handle the outputs Applr is about to produce: JavaScript sliders, interactive plotly 3D charts and animations. It is also excluded from the built package, so CRAN effectively tests almost nothing.
+A test that only compares output with a snapshot can pass forever without anyone having looked at the plot. A script's check, an agent's look and a human's approval are different levels of trust, so each has to be recorded separately. Most behaviour is both console output and a plot (a warning case that produces no plot should fail), so one case has to check both. Reviewing has to lead straight to what changed, without re-checking plots that didn't. Whether a plotted line is right should be computed, not judged by eye. The suite also has to handle the outputs Applr is about to produce (JavaScript sliders, interactive plotly 3D charts and animations), and CRAN has to run the checks that establish correctness.
 
 ## Solution
 
@@ -20,7 +20,7 @@ A fingerprint never decides correctness. It only decides whether an output keeps
 
 Agents take the first pass on every Unreviewed output (static plots, wording, and sampled states of interactive outputs and animations). Every judged output states what it checks in its case file. Every agent approval carries a note and moves the output to the human queue; for a new output the note also says why it exists and how it differs from the outputs already there. Only a person can grant Human approved, through a local review page: an inbox of queued cases, swipe or side-by-side comparison against the last approved render, live interactive widgets, a whole-suite overview, deep links to any one case, and rejection with a note for the agent.
 
-How CI (GitHub Actions) treats each review status, and whether fingerprints can match across operating systems, are decided by a cross-platform experiment that comes first. The new cases are written from scratch, not migrated: write first, then salvage. A temporary, principle-based behaviour inventory of what each function must do and which edge cases come up is written from the docs and the source, without reading the old suite. New cases are written from that inventory, organised by test type rather than by function. The old suite is deleted from the branch before writing starts and kept only in a tag. Once the new cases are written, a salvage audit reads it from that tag, looking for the kinds of situation it tested that the new suite misses.
+How CI (GitHub Actions) treats each review status, and whether fingerprints can match across operating systems, are decided by a cross-platform experiment that comes first. A temporary, principle-based behaviour inventory of what each function must do and which edge cases come up is written from the docs and the source. Cases are written from that inventory, organised by test type rather than by function.
 
 ## User Stories
 
@@ -53,25 +53,22 @@ How CI (GitHub Actions) treats each review status, and whether fingerprints can 
 27. As the maintainer, I want expectations to ship in the built package, so that CRAN actually tests correctness.
 28. As the maintainer, I want slow outputs (browser screenshots, animations) rendered only when something is Unreviewed, so that they never slow the quick checks.
 29. As the maintainer, I want a release check that blocks a CRAN submission until everything is Human approved, so that nothing I haven't seen ships.
-30. As the maintainer, I want the new cases written from scratch, from a principle-based inventory of what each function must do, written from the docs and source rather than the old suite, so that the old suite's wording and structure don't carry over.
-31. As the maintainer, I want the old suite audited only after the new one is written, for the kinds of situation it tested that the new suite misses, so that hard-won coverage isn't lost and the new suite isn't shaped by the old one.
-32. As the maintainer, I want the old suite deleted from the branch before new cases are written, kept only in a tag for the audit, so that it can't shape the new suite.
-33. As the maintainer, I want new cases organised by test type (numeric, condition, static appearance, interactive), so that one behaviour shared by several functions is tested once, consistently.
-34. As the maintainer, I want a clear guide for adding a new feature or output type to the suite, so that future agents extend it consistently.
-35. As a coding agent, I want to run only the expectations for the code I touched, so that my loop is fast.
-36. As a coding agent, I want a list of exactly which judged outputs are Unreviewed, so that I review only what changed.
-37. As a coding agent, I want to see a text diff of an output against its last approved version, so that I can say precisely what changed.
-38. As a coding agent, I want to record an approval or rejection with a required note, so that the human understands my reasoning.
-39. As a coding agent, I want to read the human's rejection note on a case, so that I know what to fix.
-40. As a coding agent, I want sampled states of interactive outputs and animations rendered as images, so that I can take a first pass on outputs I can't operate.
-41. As a coding agent, I want to declare a new output type's fingerprint inputs and review states in one place, so that fingerprinting, screenshots and review all follow.
-42. As a coding agent, I want expectations to read computed data at the highest available seam (built layer data, prepared slice data, built plotly traces, computed slider payloads), so that tests don't depend on drawing.
-43. As a future contributor, I want terms like fingerprint and review status defined in a glossary, so that the vocabulary is unambiguous.
-44. As the maintainer, I want the GitHub runs on the test-suite branch kept separate from `main`, so that the experiment doesn't disturb anything else.
+30. As the maintainer, I want new cases organised by test type (numeric, condition, static appearance, interactive), so that one behaviour shared by several functions is tested once, consistently.
+31. As the maintainer, I want a clear guide for adding a new feature or output type to the suite, so that future agents extend it consistently.
+32. As a coding agent, I want to run only the expectations for the code I touched, so that my loop is fast.
+33. As a coding agent, I want a list of exactly which judged outputs are Unreviewed, so that I review only what changed.
+34. As a coding agent, I want to see a text diff of an output against its last approved version, so that I can say precisely what changed.
+35. As a coding agent, I want to record an approval or rejection with a required note, so that the human understands my reasoning.
+36. As a coding agent, I want to read the human's rejection note on a case, so that I know what to fix.
+37. As a coding agent, I want sampled states of interactive outputs and animations rendered as images, so that I can take a first pass on outputs I can't operate.
+38. As a coding agent, I want to declare a new output type's fingerprint inputs and review states in one place, so that fingerprinting, screenshots and review all follow.
+39. As a coding agent, I want expectations to read computed data at the highest available seam (built layer data, prepared slice data, built plotly traces, computed slider payloads), so that tests don't depend on drawing.
+40. As a future contributor, I want terms like fingerprint and review status defined in a glossary, so that the vocabulary is unambiguous.
+41. As the maintainer, I want the GitHub runs on the test-suite branch kept separate from `main`, so that the experiment doesn't disturb anything else.
 
 ## Implementation Decisions
 
-**Two halves of a case.** A case is one readable file per scenario. It declares expectations (testthat `expect_*()` statements) and judged outputs (named outputs with their states). The old console/visual case types are removed.
+**Two halves of a case.** A case is one readable file per scenario. It declares expectations (testthat `expect_*()` statements) and judged outputs (named outputs with their states). There are no separate console and visual case types.
 
 **Engine.** Expectations run under testthat and ship with the package. Fingerprinting, review state and the review queue live in a separate dev-only module outside the built package, because testthat has no concept of review status. Snapshot-style expectations that testthat skips on CRAN are not relied on for correctness.
 
@@ -104,7 +101,7 @@ How CI (GitHub Actions) treats each review status, and whether fingerprints can 
 
 For a static plot that point is the SVG, since whatever displays it is outside Applr. For a widget it is the data the page is built from plus Applr's own JS: the browser turns those into every reachable state, so hashing them covers every state, not a sample, and costs one build however many states there are. States are therefore never fingerprinted one by one. They are views, rendered only for Unreviewed outputs so an agent can review what it can't operate (see Screenshots).
 
-The fingerprint is a SHA-256 hash (via `digest`), shortened to 12 hex characters, of the output's serialised form encoded as UTF-8. The serialised form is a list of named **parts** (such as `payload`, `background` and `shell`), each normalised on its own and joined in a fixed order, each under a `--- <name>` header line. A single-part output (a static plot, condition text) has no header. The serialised form is stored next to the review state, so an agent can diff it against the last approved version and see which part changed (story 37). PNGs and screenshots are never fingerprinted; they exist only for viewing.
+The fingerprint is a SHA-256 hash (via `digest`), shortened to 12 hex characters, of the output's serialised form encoded as UTF-8. The serialised form is a list of named **parts** (such as `payload`, `background` and `shell`), each normalised on its own and joined in a fixed order, each under a `--- <name>` header line. A single-part output (a static plot, condition text) has no header. The serialised form is stored next to the review state, so an agent can diff it against the last approved version and see which part changed (story 34). PNGs and screenshots are never fingerprinted; they exist only for viewing.
 
 Every part comes from a compute step in R. For a static plot, that step is just building the plot. No browser, screenshot or GIF encoder is involved. Compute steps run under pinned options: `options(useFancyQuotes = FALSE, cli.unicode = FALSE, digits = 7, OutDec = ".", width = 80)`, plus the case's own `set.seed()`. The text they produce then goes through the **common normalisation** before it counts as the serialised form:
 
@@ -155,9 +152,9 @@ Deliberately not taken from vdiffr: testthat snapshot storage and `snapshot_revi
 **Open risks for cross-platform matching.** These are hypotheses for the cross-platform experiment to confirm or refute, per output type.
 - **H1, engine:** with identical R, ggplot2, plotly and vdiffr versions, a static ggplot or base graphics SVG is byte-identical on Windows, macOS and Linux.
 - **H2, floating point:** different BLAS, LAPACK or libm builds give last-bit differences in `lm()` and `predict()`. Rounding to two decimals (SVG) or 6 significant figures (JSON) hides these, except when a value sits on a rounding boundary. Expect rare single-coordinate mismatches, and record how often they happen.
-- **H3, negative zero:** `-0.00` against `0.00` is the main source of H2 boundary cases. It caused the old suite's "near-zero rounding" Linux fix, and the common normalisation covers it.
+- **H3, negative zero:** `-0.00` against `0.00` is the main source of H2 boundary cases. The common normalisation covers it.
 - **H4, text:** `geom_slice_subtitle()` measures its wrap width from a `ggplotGrob`. Under vdiffr's fixed metrics the wrap should be identical. Under any other device it is not.
-- **H5, condition wording:** quote style and cli's bullet symbols (`ℹ`, `✖`) depend on locale and UTF-8 support, which caused the old suite's curly-quote Linux fix. Pinned options plus the curly-to-straight rule should make wording identical.
+- **H5, condition wording:** quote style and cli's bullet symbols (`ℹ`, `✖`) depend on locale and UTF-8 support. Pinned options plus the curly-to-straight rule should make wording identical.
 - **H6, JSON:** canonical JSON (plotly figures, slider payloads, animation frames and every shell) matches across platforms. The only risk is H2 at 6 significant figures.
 - **H7, versions not platforms:** most real mismatches will come from different package versions rather than operating systems. The experiment pins versions and records `sessionInfo()`, so each mismatch can be blamed on one or the other.
 
@@ -249,33 +246,14 @@ What this says about the hypotheses:
 
 **Built** (ticket 3): the workflow `judged-outputs` runs `tests/suite/ci.R` on all three platforms with the versions in `tests/suite/pins/versions.csv`. A variant's approval is stored in `review_state.json` under the output's `variants.<platform>`, with the variant's fingerprint and the original fingerprint it was approved against, so it lapses when the original changes. The release check, `tests/suite/release.R`, runs on the maintainer's machine, because the release audit compares with screenshots kept there.
 
-**Write, then salvage.** The new suite is a reinvention, not a migration. The old suite was deleted from the test suite branch before any new cases were written, and is kept only in the `old-suite` tag (the last `main` commit before the rewrite). It is read once, at the end, to check the new one, and is never used as a starting point. The work happens in four phases.
+**Behaviour inventory.** A temporary **behaviour inventory** next to this spec records what each function must do, written from the docs (roxygen, vignettes, README, glossary), the dev docs and the source, where every condition raised and every branch on the kind of input is a candidate edge case. It uses a file format the review page reads, with a stable ID per behaviour. Cases cite the IDs they cover, so the page can show coverage, deferrals and each case's expected behaviour. For each function it records:
+- **what the function must do**: its behaviours, stated as principles;
+- **the edge cases that come up**: each with the principle at stake, where it comes from, and workable options for testing it;
+- **shared behaviours** that cut across functions (input validation, back-transforms, imputation, facet/group slicing), so each is tested once.
 
-1. **Inventory.** A temporary **behaviour inventory** next to this spec records what each function must do, written from what the package says and does:
-   - the roxygen docs, vignettes, README and glossary, for what each function is for and the plots that show it;
-   - the dev docs, for decisions and known edge cases;
-   - the source, where every condition raised and every branch on the kind of input is a candidate edge case.
+Cases are split by test type, not by function: **numeric** expectations, **condition** expectations with message wording as judged outputs, **static appearance** judged outputs, and **interactive** states. Tickets: `for_devs/tickets/README.md`.
 
-   The `old-suite` tag is not read. The inventory uses a file format the review page reads, with a stable ID per behaviour. Cases cite the IDs they cover, so the page can show coverage, deferrals and each case's expected behaviour. For each function the inventory records:
-   - **what the function must do**: its behaviours, stated as principles;
-   - **the edge cases that come up**: each with the principle at stake, where it comes from, and workable options for testing it;
-   - **shared behaviours** that cut across functions (input validation, back-transforms, imputation, facet/group slicing), so each is tested once.
-
-2. **Write by test type.** New cases are written from scratch from the inventory, split by test type, not by function:
-   - **numeric** expectations;
-   - **condition** expectations, with message wording as judged outputs;
-   - **static appearance** judged outputs;
-   - **interactive** states.
-
-   Each test type is written across every function the inventory lists, and nothing written in this phase reads the old suite.
-
-3. **Salvage audit.** With the new suite written, one session reads the `old-suite` tag (without restoring it to the branch) and goes through every old case and asks what kind of situation it put the function in: model shapes, argument forms, plot contexts, numeric boundaries, text and layout, conditions from dependencies, and platform fixes, plus the real student models in the archive. Each old case is logged as covered (by a named new case), added, or discarded with a reason. Old infrastructure, reference-image details and old wording are discarded by default. A gap goes into the inventory as a principle first and is then written as a new case by its test type's rules. No old code or wording is copied.
-
-4. **Clean up.** The inventory and the audit log are deleted, and the maintainer decides whether to keep the tag.
-
-The backend and the review page come before all four phases, so the maintainer reads the inventory and the cases in the review page. Tickets: `for_devs/tickets/README.md`.
-
-**Documentation.** The tests README is rewritten as the guide for adding features and output types to the suite. The test-suite iteration loop in `CLAUDE.md` is replaced by a short pointer to that guide. It may become a skill later.
+**Documentation.** Kept light, so routine work doesn't load the suite's details. `CLAUDE.md` points to `tests/README.md`, which covers running tests and acting on the results. `tests/testthat/README.md` covers adding and changing cases. `tests/suite/README.md` is for changing the suite itself, output types included. Each assumes the one before it.
 
 ## Testing Decisions
 
@@ -288,7 +266,6 @@ The backend and the review page come before all four phases, so the maintainer r
 
 ## Out of Scope
 
-- Migrating old cases one-for-one, or preserving any old `# EXPECT:` wording.
 - Vignette figures as judged outputs (later ticket).
 - Turning the guide into a skill.
 - Building the slider, plotly-preset and animation features themselves; only prototype outputs of them are used by the experiment. Their cases are added once the features exist, each by registering an output type.
@@ -297,5 +274,5 @@ The backend and the review page come before all four phases, so the maintainer r
 ## Further Notes
 
 - Prototype: `for_devs/prototypes/review_page_v2.html`, the accepted review page layout. The superseded logic-ladder prototype was not kept.
-- Decided locations: this spec, the temporary behaviour inventory and the salvage audit log live in `for_devs/`; tickets live in `for_devs/tickets/`, because issues are disabled on the repository.
+- Decided locations: this spec and the temporary behaviour inventory live in `for_devs/`; tickets live in `for_devs/tickets/`, because issues are disabled on the repository.
 - The work happens on a dedicated branch. Until ticket 2 lands, R CMD check on it covers little, so package code changes belong on `main`.

@@ -1,12 +1,12 @@
 # 4: Salvage audit, clean-up and guide
 
-**What to build:** With the new suite written, go through the old suite once to find what it caught that the new one doesn't, and add what's missing. Then remove everything temporary, and turn the tests README into the guide for extending the suite.
+**What to build:** With the new suite written, go through the old suite once to find what it caught that the new one doesn't, and add what's missing. Then remove everything temporary, and finish the guides for extending the suite.
 
 **Done when:**
 - every old case and old testthat test is accounted for in the audit log;
 - each gap is a new case, and the maintainer has reviewed the additions and the discards;
 - nothing temporary or old-suite-related is left in the working tree;
-- someone new can add a case or an output type by following the tests README alone;
+- someone new can add a case or an output type by following `tests/README.md`, `tests/testthat/README.md` and `tests/suite/README.md` alone;
 - the full suite and R CMD check pass on the branch.
 
 **Blocked by:** 2 (the audit), 3 (the clean-up)
@@ -68,15 +68,16 @@ Discard by default, and say so in the log:
 - [ ] Remove the temporary behaviour inventory and the audit log. If the review page's inventory view still needs a source, keep only what it reads, and drop the "temporary" banner.
 - [ ] The dev docs (including `testing_revisions.md`) and `CLAUDE.md` have no references left to old case IDs or old suite paths, other than the `old-suite` tag. A repository search for `gs_`, `as_`, `ap_`, `s2_`, `sb_`, `gt_`, `le_`, `la_`, `cp_` and `tests/run.R` finds nothing.
   The review page prototype in `for_devs/prototypes/` mentions old case IDs, so it is exempt from this search.
+- [ ] Remove the temporary Salvage audit page (`?view=salvage`): `tests/suite/salvage.R` and its entry in `load.R`, the `/api/salvage` routes in `server.R`, the view in `page/app.js`, `unit/test-salvage.R`, and the saved verdicts with their protection in the hook, `.claude/settings.json` and `unit/test-hook.R`.
 - [ ] Ask the maintainer whether to keep or delete the `old-suite` tag, and the prototype.
 
 ## Guide
 
-- [ ] `tests/suite/README.md` becomes the guide for extending the suite. It covers:
+- [ ] `tests/README.md` (running), `tests/testthat/README.md` (adding and changing cases) and `tests/suite/README.md` (changing the suite) between them cover:
   - writing a case: expectations, judged outputs and the inventory IDs it cites;
   - choosing the highest seam;
   - adding an output type through the contract: its renderer's inputs, serialised parts, states, view kind and trust-test mutations, with an animation worked through on paper as the example;
   - running the suite, agent review, the review page, the mutation check and the human-authority hook.
-- [ ] It uses the glossary vocabulary consistently, and notes that it may become a skill later.
-- [ ] `CLAUDE.md`'s testing section just points to it.
+- [ ] They use the glossary vocabulary consistently.
+- [ ] `CLAUDE.md`'s testing section stays a few lines: which commands to run, and when.
 - [ ] The full suite and R CMD check pass on the branch.

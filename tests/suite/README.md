@@ -1,66 +1,53 @@
-# Judged-output suite (dev-only)
+# Changing the suite itself
 
-Not shipped in the package (`.Rbuildignore`). Needs `vdiffr`, `digest`,
-`processx`, `httpuv` and `yaml`, `png` for the release audit, and, for
-screenshots of interactive states, `chromote` with Chrome. Vocabulary: `GLOSSARY.md`; design:
-`for_devs/test_suite_spec.md`.
+Assumes `tests/README.md` and `tests/testthat/README.md`. Covers the code in this
+folder, the core, CI and the hook. Paths are relative to this folder unless
+they start with a top-level one. The full design and its reasons are
+in `for_devs/test_suite_spec.md`.
 
-> When you change this file, update the review page's suite guide pages
-> (principles and structure) to match. They are the maintainer's plain-language
-> version of it.
+## What must stay true
 
-A case is `tests/testthat/test-case_<name>.R`: ordinary testthat expectations
-(shipped, run by CRAN) plus `judged_output()` calls that declare what a
-reviewer judges. Numeric expectations compare what Applr drew with
-`expected_line()` in `tests/testthat/helper-core.R`, the one place the rule
-for a correct line is written down (spec: *The core*). From the package root:
+- **The core is what Applr promises.** See *The core* below.
+- **Missing a visible change is the failure that matters.** An unneeded reset
+  to Unreviewed only costs a look. So fingerprint everything Applr controls
+  that reaches the viewer, and draw views from the same object that was hashed.
+- **Only the review server records human decisions.** No agent command may
+  produce Human approved.
+- **The rest of the suite never names an output type.** New kinds of output
+  plug in through one contract. Sliders and animations are coming, and each
+  should need only a new type, not special cases elsewhere.
+- **Slow or hard-to-judge outputs never hold up quick, easy ones.** Any case
+  runs alone, and each output is reviewed on its own.
+- **Slow work happens only on change.** Fingerprinting draws a plot once as
+  SVG text; PNGs and browser screenshots are made only for Unreviewed outputs.
+- **None of it ships.** Only the cases and their helpers go to CRAN.
+
+## After a change
 
 ```sh
-Rscript tests/suite/suite.R run                 # run cases, fingerprint outputs
-Rscript tests/suite/suite.R list                # Unreviewed outputs, then Rejected ones with notes
-Rscript tests/suite/suite.R diff <id>           # text diff vs last human-approved version
-Rscript tests/suite/suite.R approve <id> "note" # agent approval (note required)
-Rscript tests/suite/suite.R reject  <id> "note"
-Rscript tests/suite/suite.R variant <bundle> <id> "what differs"  # platform variant, from CI
-Rscript tests/suite/review.R [port]             # the review page, for the maintainer
-Rscript tests/suite/test.R                      # unit tests for this module
-Rscript tests/suite/mutate.R [workers] [--full] # mutation check of those tests
-Rscript tests/suite/ci.R [out_dir]              # the CI check, without writing state
-Rscript tests/suite/release.R                   # the release check, before CRAN
+Rscript tests/suite/test.R    # the suite's own unit tests, about 2 min
 ```
 
-## Writing and approving judged outputs (agents)
+Then run the mutation check on Actions, not locally (*Testing the tests*).
 
-Every judged output says what it **checks**: one line, a string literal in the
-declaring call, giving the rule the output shows. It stays in the case file
-for good and the review page shows it above the output, in a list with the
-rest of its case. Cases not converted yet have a `purpose` line instead, and
-`raises()` keeps `purpose`, since wording is reviewed on its own page.
+Development needs `vdiffr`, `digest`, `processx`, `httpuv` and `yaml`, `png`
+for the release audit, and, for screenshots of interactive states, `chromote`
+with Chrome.
 
-```r
-judged_output("band_named", band_named,
-              checks = "When you pin a band's two levels, each line is labelled by its level.")
-raises("no_inverse", call, "warning", "no inverse", purpose = "A response transform with no known inverse warns and plots on the transformed scale.")
-```
+## The core
 
-When you approve, the note says why the output is right: what you looked at
-and what it shows. When the output is **new** (never Human approved; the page
-marks it), the note also says why it exists: what it catches that no other
-output in its case or family already does, naming the closest one and how
-this differs. If you can't say that, it doesn't earn its place: change it so
-it does, or remove it, rather than approve it. Give every output you add a
-`checks` line.
+`expected_line()` in `tests/testthat/helper-core.R` states, once and in plain
+words, what every line Applr draws must be: `predict()` with the x-axis
+variable at each point and every other predictor held. Every numeric
+expectation compares with it, so the maintainer trusts the numbers by reading
+that one file instead of every test.
 
-`suite.R list` also lists every Rejected output with who rejected it and the
-note. A human rejection note is the maintainer's instruction: change the case
-as it asks (the data, the call, the `checks` line, or removing the output) and run
-again. A Rejected output stays Rejected until its fingerprint changes, so a
-fix that only rewrites the `checks` line doesn't send it back for review; say
-so to the maintainer instead.
-
-`review_state.json`, `human_decisions.json`, `forms/`, `test_report.json` and
-`mutation_report.json` are committed. Views (PNGs, HTML, screenshots, live
-widget pages) go to the gitignored `tests/output/` and are for viewing only.
+- Changing it changes what the package promises. Take it to the maintainer
+  with the reason; never adjust it to make a test pass.
+- It must stay independent of Applr's code, or it would only prove that Applr
+  agrees with itself.
+- It doesn't yet promise anything between data points when the x-axis combines
+  several variables. Its comment says why.
 
 ## Review status and human decisions
 
@@ -81,29 +68,6 @@ A human approval also keeps that version's form (`forms/approved/`) and views
 taken against, so both always show what changed since the maintainer last
 signed off. An agent approval keeps nothing.
 
-## Writing cases
-
-Judged outputs are built the way a user would type them, because the review
-page shows that code beside the output: plain `ggplot()` calls (ggplot2 is
-attached in `helper-judged.R`), no case-local helper functions, no
-`suppressMessages()`. Base graphics are wrapped in `function() { ... }`,
-which the page drops. Give each `judged_output()` a `title` of about three
-words and a one-sentence `checks`. Returned text with several examples is
-`c(name = <user code>, ...)`, wrapping plot code in a reader such as
-`subtitle_of()` when the text lives on a plot. Each numeric test gets a
-`# Title:` line directly above its `test_that()`, whose description is the
-sentence the numeric tests page shows; numeric expectations compare with
-`expected_line()` (`helper-core.R`).
-
-Keep a case to one topic, because the review page lists everything it checks
-as one box, "What this checks": its top comment, then each output's `checks`
-line, then each test's `test_that()` description. So write both as rules a
-user would recognise ("When full names no longer fit, factor terms shorten"),
-not as today's numbers, and order the outputs so the list reads well.
-`test-case_look_subtitles.R` and `test-case_look_wrapping.R` are the models.
-Once one output in a case has a `checks` line, all of them need one (a unit
-test requires it).
-
 ## The review page
 
 `Rscript tests/suite/review.R` starts a local server (httpuv, on
@@ -123,7 +87,7 @@ load, so a re-run or an agent decision shows on refresh.
   diff, or sampled states plus the live widget) and beside it the code a
   user would type, with only the setup it needs. `case_outputs()` in
   `inventory.R` reads all of that from the case file without running it, so
-  cases build judged outputs as a user would (see *Writing cases*). Code
+  cases build judged outputs as a user would. Code
   details, fingerprint, serialised form and who/when sit behind buttons.
 - *Skip* moves an item to the end of your queue (kept for the browser tab's
   session) and opens the next. *Back* returns to the last page visited, as the
@@ -144,12 +108,7 @@ load, so a re-run or an agent decision shows on refresh.
   health (latest `test.R` and `mutate.R` runs, with date and commit, and
   whether the mutation report is up to date with the suite's code), and, at
   the bottom, the guide (principles, structure) in `page/guide.html`.
-- Temporary, for ticket 4: a Salvage audit page (`?view=salvage`) shows
-  `for_devs/salvage_audit.yml` with each added test's code. The maintainer
-  agrees or disagrees with each line (`POST /api/salvage`, same rules as
-  decisions), and the server appends it to `salvage_review.json`, which the
-  hook protects like `human_decisions.json`. All of it goes at the clean-up.
-- Deep links: `?output=<id>`, `?case=<case>`, `?view=overview|inventory|health|principles|structure|salvage`.
+- Deep links: `?output=<id>`, `?case=<case>`, `?view=overview|inventory|health|principles|structure`.
   `suite.R` prints the link for each output it names.
 
 `server.R` accepts a decision only as JSON from the page's own origin
@@ -157,8 +116,8 @@ load, so a re-run or an agent decision shows on refresh.
 with `review_transition()`, and appends it to `human_decisions.json`. It serves
 files only from `page/` and the view folder.
 
-> The guide pages (`page/guide.html`) restate this README and the spec in
-> plain language. Update them when either changes.
+> The guide pages (`page/guide.html`) restate `tests/README.md`,
+> `tests/testthat/README.md`, this file and the spec in plain language. Update them when any of those changes.
 
 ## The human-authority hook
 

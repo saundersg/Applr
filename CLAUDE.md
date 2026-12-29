@@ -1,7 +1,7 @@
 # CLAUDE.md — Developer Guide for Claude Code
 
-When you write code comments, make sure they stand in context of the whole file and aren't overly verbose - they let the code speak for itself.
+Live by `PRINCIPLES.md`. Read `GLOSSARY.md` and use its terms exactly. "Expectation", "judged output" and "Agent approved" each mean one specific thing here.
 
-## Running Tests
+## Testing
 
-The test suite is being rebuilt on this branch; see `tests/suite/README.md` for how to run it and `for_devs/test_suite_spec.md` for the design. The old suite has been deleted. Don't recreate it or borrow from it: only ticket 4 reads it, from the `old-suite` tag. Tickets: `for_devs/tickets/README.md`.
+Before you run any test, read `tests/README.md`. It says which cases to run, what the results mean and what to do next. Run only the cases your change can affect, with `Rscript tests/suite/suite.R run <case> ...`, not `devtools::test()`.
