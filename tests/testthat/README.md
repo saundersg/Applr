@@ -20,8 +20,7 @@ Assumes `tests/README.md`. Changing how the suite itself works, or
 
 The maintainer doesn't read case files. They see the code a user would type and
 what it produces, and judge the case from that. So give every case enough to
-represent what it tests. Several judged outputs are welcome when each shows
-something different. A `num_` case has nothing to look at, so its titles and
+represent what it tests. A `num_` case has nothing to look at, so its titles and
 descriptions do that job.
 
 ## What kind of test?
