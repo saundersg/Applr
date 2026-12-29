@@ -17,7 +17,7 @@ cycle.
   `geom_slice_subtitle()` in one call, with model summary printed to console
   for easy exploration and iteration.
 * `lm_equation()` / `lm_latex()` — plain-text and LaTeX model equations,
-  with clearer factor formatting.
+  with clearer factor formatting and without `I()`.
 
 ## Deprecations
 

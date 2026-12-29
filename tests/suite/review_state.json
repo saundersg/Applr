@@ -1648,17 +1648,17 @@
     "status": "Agent approved"
   },
   "look_autoplot/iris_quick": {
-    "agent_note": "Curves and ribbons for each species with the wrapped equation, all on the plot. Same plot as before, with its subtitle now wrapped for an 8 x 6 in device.",
+    "agent_note": "You approved this plot before; only the subtitle changed. Each Sepal.Length^2 term has lost its I(), as you asked, and the lines, ribbons and wrapping are the same.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-27T01:46:38-0700",
+    "when": "2026-12-28T21:52:42-0700",
     "case": "look_autoplot",
     "type": "static_plot",
     "view": "image",
     "states": "plot",
-    "fingerprint": "307e2d8f222d",
+    "fingerprint": "66dc5230888d",
     "parts": {
-      "main": "307e2d8f222d"
+      "main": "66dc5230888d"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2454,17 +2454,17 @@
     "status": "Agent approved"
   },
   "text_equations/transformed": {
-    "agent_note": "Read all three: log(mpg), I(wt^2), log(hp) and wt:hp appear as the formula has them. New: the only output on transformed names; simple has bare variables.",
+    "agent_note": "I(wt^2) now reads wt^2, as you asked. log(mpg), log(hp) and wt:hp are still named as the formula writes them.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-27T01:24:11-0700",
+    "when": "2026-12-28T21:52:46-0700",
     "case": "text_equations",
     "type": "returned_text",
     "view": "text",
     "states": "text",
-    "fingerprint": "bdf2d86115a0",
+    "fingerprint": "e815c1cd9d41",
     "parts": {
-      "main": "bdf2d86115a0"
+      "main": "e815c1cd9d41"
     },
     "engine_version": "",
     "status": "Agent approved"
@@ -2486,17 +2486,17 @@
     "status": "Agent approved"
   },
   "text_latex/simple": {
-    "agent_note": "Read all three: Pred. mpg under the prediction and each variable's name under X_1i, X_2i in order. Judged as source text, not typeset. New: the only plain LaTeX output.",
+    "agent_note": "Checked typeset on the review page: the squared term's label is wt with a superscript 2, with no I(), and all three equations are valid LaTeX. The other two haven't changed.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-27T01:24:11-0700",
+    "when": "2026-12-28T21:53:06-0700",
     "case": "text_latex",
     "type": "returned_text",
     "view": "text",
     "states": "text",
-    "fingerprint": "0168f69b77ec",
+    "fingerprint": "b6af6591deea",
     "parts": {
-      "main": "0168f69b77ec"
+      "main": "b6af6591deea"
     },
     "engine_version": "",
     "status": "Agent approved"
@@ -2557,7 +2557,11 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "d9ce10a86df1",
     "parts": {
       "figure": "02e2e057a8fa",
@@ -2575,7 +2579,11 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "ce0725f6ae52",
     "parts": {
       "figure": "ca1c298ff9e6",

@@ -12,7 +12,7 @@ lm_latex(model, style = c("prettier", "brackets", "raw"))
 \item{style}{How factor terms are labelled. \code{"prettier"} (the default)
 spells out the factor name and level (e.g. \code{(Species="setosa")}),
 \code{"brackets"} shows the level alone (e.g. \verb{[setosa]}), and \code{"raw"} keeps
-the design-matrix names (e.g. \code{Speciessetosa}).}
+the design-matrix names (e.g. \code{Speciessetosa}), \code{I()} included.}
 }
 \value{
 A character string of length 1 containing the display-math LaTeX
@@ -25,7 +25,9 @@ equation suitable for inclusion in R Markdown documents, academic papers,
 or presentations. The output includes underbrace notation to clearly label
 predicted values and predictor variables, making it ideal for educational
 or presentation purposes. Coefficients are rounded to 3 significant
-figures.
+figures. Terms are named as in \code{\link[=lm_equation]{lm_equation()}}, with powers typeset as
+superscripts, and characters LaTeX treats specially, such as \verb{_}, are
+escaped.
 }
 \details{
 Use it when a model needs to appear as typeset math — in an R Markdown

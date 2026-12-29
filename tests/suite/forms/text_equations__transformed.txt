@@ -1,5 +1,5 @@
 [log_response]
-log(mpg) = 4.13 - 0.464*wt + 0.028*I(wt^2)
+log(mpg) = 4.13 - 0.464*wt + 0.028*wt^2
 
 [square_root]
 sqrt(mpg) = 10.2 - 1.19*log(hp)

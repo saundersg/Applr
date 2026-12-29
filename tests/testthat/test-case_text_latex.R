@@ -10,7 +10,7 @@ judged_output("simple", c(
   transformed = lm_latex(lm(log(mpg) ~ wt + I(wt^2), mtcars))
 ), type = "returned_text",
               title = "Basic LaTeX equations",
-              checks = "The prediction and each numbered X have a brace underneath with the variable's name.")
+              checks = "The prediction and each numbered X have a brace underneath with the variable's name, and powers are superscripts.")
 judged_output("styles", c(
   prettier = lm_latex(lm(Sepal.Length ~ Sepal.Width * Species, iris)),
   brackets = lm_latex(lm(Sepal.Length ~ Sepal.Width * Species, iris), style = "brackets"),
@@ -22,9 +22,10 @@ judged_output("styles", c(
 test_that("With the LaTeX markup taken off, it is exactly lm_equation()'s equation, in every style.", {
   plain <- function(latex) {
     x <- gsub("$$", "", latex, fixed = TRUE)
+    x <- gsub("\\textasciicircum{}", "^", x, fixed = TRUE)
     x <- sub("\\underbrace{\\hat{Y_i}}_{\\text{Pred. ", "\\text{", x, fixed = TRUE)
     x <- gsub("\\\\underbrace\\{X_\\{[0-9]+i\\}\\}_\\{", "*", x)
-    gsub("\\\\text\\{(.*?)\\}\\}", "\\1", x, perl = TRUE)
+    gsub("\\\\text\\{|\\}", "", x)
   }
   models <- list(lm(mpg ~ wt, mtcars), lm(mpg ~ disp + hp, mtcars), lm(log(mpg) ~ wt + I(wt^2), mtcars),
                  lm(mpg ~ 0 + wt, mtcars), lm(mpg ~ wt + I(2 * wt), mtcars),
@@ -46,9 +47,21 @@ test_that("The equation is printed, and also returned without printing twice.", 
   expect_equal(out, v$value)
 })
 
-test_that("Known issue: a name with an underscore isn't escaped, so it breaks when typeset.", {
-  # KNOWN ISSUE (for_devs/known_issues.Rmd): LaTeX needs \_ inside \text{}.
-  # When this fails, the name is escaped: expect \\_ instead.
-  capture.output(latex <- lm_latex(lm(mpg ~ wt_lb, transform(mtcars, wt_lb = wt * 1000))))
-  expect_match(latex, "\\text{wt_lb}", fixed = TRUE)
+test_that("A power is typeset as a superscript, in terms, interactions and the response.", {
+  latex <- function(f, ...) { capture.output(x <- lm_latex(lm(f, mtcars), ...)); x }
+  expect_match(latex(mpg ~ wt + I(wt^2)), "_{\\text{wt}^2}$$", fixed = TRUE)
+  expect_match(latex(mpg ~ I(wt^2):hp), "_{\\text{wt}^2\\text{:hp}}$$", fixed = TRUE)
+  expect_match(latex(mpg ~ I(wt^0.5)), "_{\\text{wt}^{0.5}}$$", fixed = TRUE)
+  expect_match(latex(mpg ~ I(wt^(1 / 3))), "_{\\text{wt}^{1/3}}$$", fixed = TRUE)
+  expect_match(latex(mpg ~ I(wt^2^2)), "_{\\text{wt}^2{}^2}$$", fixed = TRUE)
+  expect_match(latex(mpg^2 ~ wt), "_{\\text{Pred. mpg}^2}", fixed = TRUE)
+})
+
+test_that("Characters LaTeX treats specially are escaped, so they print as themselves.", {
+  d <- transform(mtcars, wt_lb = wt * 1000, g = rep(c("a", "b^2", "c%"), length.out = 32))
+  latex <- function(f, ...) { capture.output(x <- lm_latex(lm(f, d), ...)); x }
+  expect_match(latex(mpg ~ wt_lb), "\\text{wt\\_lb}", fixed = TRUE)
+  expect_match(latex(mpg ~ g), "\\text{(g=\"b\\textasciicircum{}2\")}", fixed = TRUE)
+  expect_match(latex(mpg ~ g, style = "brackets"), "\\text{[c\\%]}", fixed = TRUE)
+  expect_match(latex(mpg ~ I(wt^2), style = "raw"), "\\text{I(wt\\textasciicircum{}2)}", fixed = TRUE)
 })

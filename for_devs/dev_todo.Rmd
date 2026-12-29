@@ -34,7 +34,6 @@ date: "2026-07-11"
 
 ## lm_equation/lm_latex
 
-- [ ] Remove "I()" when prettier=TRUE
 - [ ] Add "threshold" or "round" that sets very small numbers to 0; has a default, but can be specified or set to FALSE
 - [ ] Can this display in a report without copy/paste?
 - [ ] Additional styles

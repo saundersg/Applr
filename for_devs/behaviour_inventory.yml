@@ -507,7 +507,7 @@ functions:
         source: "?lm_equation"
         test_type: text
       - id: lm_equation.terms-from-coefficients
-        principle: Terms are named from the fitted coefficients, so a factor gives one term per non-reference level, interactions are rewritten per piece, and I() terms are left as written.
+        principle: Terms are named from the fitted coefficients, so a factor gives one term per non-reference level, interactions are rewritten per piece, and I() is dropped, keeping its parentheses only where the maths needs them.
         source: "?lm_equation; lm_equation_parts()"
         test_type: text
       - id: lm_equation.style
@@ -534,7 +534,7 @@ functions:
         options: ["Numeric: lm_equation(lm(mpg ~ 1, mtcars))."]
         test_type: text
       - id: lm_equation.response-and-term-names
-        principle: The response (1/y, sqrt(y), y^2) and terms (x:z, I(x * z), factor(cyl), as.factor(am)) are named as the formula writes them.
+        principle: The response (1/y, sqrt(y), y^2) and terms (x:z, factor(cyl), as.factor(am)) are named as the formula writes them, without I() except in raw.
         source: "equations of transformed responses, products and factors made in the formula. lm_equation_parts()"
         test_type: text
 
@@ -554,9 +554,9 @@ functions:
         test_type: numeric
     edge_cases:
       - id: lm_latex.special-characters
-        principle: Variable names with LaTeX special characters (`_`, `%`, `&`) go inside \text{} unescaped and would break the typeset equation.
-        source: "lm_latex() (no escaping)"
-        options: ["Numeric: lm(y ~ my_var) output contains an escaped \\_ (fails today)."]
+        principle: Variable names with LaTeX special characters (`_`, `%`, `&`) are escaped inside \text{}, and powers are superscripts outside it.
+        source: "latex_name(); escape_latex()"
+        options: ["Numeric: lm(y ~ my_var) output contains an escaped \\_."]
         test_type: text
       - id: lm_latex.factor-styles
         principle: Factor terms are labelled under their underbraces in each style as lm_equation() labels them, and style abbreviations resolve.

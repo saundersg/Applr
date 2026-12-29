@@ -17,7 +17,7 @@ judged_output("transformed", c(
   interaction = lm_equation(lm(mpg ~ wt * hp, mtcars))
 ), type = "returned_text",
               title = "Transformed terms",
-              checks = "Transformed variables and interactions are named as R writes them, such as log(mpg), I(wt^2) and wt:hp.")
+              checks = "Transformed variables and interactions are named as the formula writes them, such as log(mpg) and wt:hp, but without I(): I(wt^2) reads wt^2.")
 judged_output("unusual_models", c(
   no_intercept = lm_equation(lm(mpg ~ 0 + wt, mtcars)),
   repeated_term = lm_equation(lm(mpg ~ wt + I(2 * wt), mtcars)),
@@ -39,9 +39,21 @@ test_that("The response and terms keep the names the formula gives them.", {
   expect_equal(response(sqrt(mpg) ~ wt), "sqrt(mpg)")
   expect_equal(response(exp(mpg / 10) ~ wt), "exp(mpg/10)")
   expect_equal(response(mpg^2 ~ wt), "mpg^2")
-  expect_match(lm_equation(lm(log(mpg) ~ wt + I(wt^2), mtcars)), "^log\\(mpg\\) = .*\\*I\\(wt\\^2\\)$")
+  expect_match(lm_equation(lm(log(mpg) ~ wt + I(wt^2), mtcars)), "^log\\(mpg\\) = .*\\*wt\\^2$")
   expect_match(lm_equation(lm(mpg ~ wt:hp, mtcars)), "\\*wt:hp$")
-  expect_match(lm_equation(lm(mpg ~ I(wt * hp), mtcars)), "\\*I\\(wt \\* hp\\)$")
+  expect_match(lm_equation(lm(mpg ~ I(wt * hp), mtcars)), "\\*wt \\* hp$")
+})
+
+test_that("I() is left out, keeping its parentheses only where the equation would be wrong without them.", {
+  equation <- function(f, ...) lm_equation(lm(f, mtcars), ...)
+  expect_match(equation(mpg ~ I(wt + hp)), "[0-9]\\*\\(wt \\+ hp\\)$")
+  expect_match(equation(mpg ~ I((wt - 3)^2)), "[0-9]\\*\\(wt - 3\\)\\^2$")
+  expect_match(equation(mpg ~ I(wt^2):hp), "[0-9]\\*wt\\^2:hp$")
+  expect_match(equation(mpg ~ I(wt * qsec):hp), "[0-9]\\*\\(wt \\* qsec\\):hp$")
+  expect_match(equation(mpg ~ I(wt > 3)), "[0-9]\\*\\(wt > 3\\)TRUE$")
+  expect_match(equation(I(mpg + hp) ~ wt), "^mpg \\+ hp = ")
+  expect_match(equation(mpg ~ I(wt^2), style = "brackets"), "[0-9]\\*wt\\^2$")
+  expect_match(equation(mpg ~ I(wt^2), style = "raw"), "[0-9]\\*I\\(wt\\^2\\)$")
 })
 
 test_that("A model without an intercept shows none, terms R couldn't estimate are dropped, and rounding residue shows as 0.", {
