@@ -1,12 +1,13 @@
 # Running tests
 
 Read `GLOSSARY.md` first: the statuses and terms below are defined there.
-Adding or changing a test? Read `testthat/README.md` next.
+Adding or changing a test? Read `testthat/README.md` next. Modifying the test 
+suite itself? Read `suite/README.md`.
 
 ## Why it works this way
 
-Most suites only ask "does it pass?" This one also has to answer "does it look
-right?", which creates three problems:
+Most suites only ask "does it pass?" As a graphing package, this one also has to 
+answer "does it look right?", which creates three problems:
 
 - **Agents need to iterate freely**, but drawing plots is slow and working
   through interactive ones is slower. So run few cases, and don't wait for the
@@ -36,7 +37,7 @@ search `tests/testthat/` for the function you changed, and use the prefixes.
 | `num_` | numbers: lines, intervals, held values |
 | `cond_` | errors, warnings and messages |
 | `text_` | equations and LaTeX |
-| `look_` | how plots look. These draw every plot, even unchanged ones, so they're the slowest |
+| `look_` | how plots look. These draw every plot, even unchanged ones, so they're the slowest, but most important when relevant |
 | `widget_` | interactive 3D plots |
 
 The few without a prefix (such as `single_predictor_line`) are each the
@@ -47,8 +48,8 @@ Rscript tests/suite/suite.R run <case> ...   # tests/testthat/test-case_<case>.R
 Rscript tests/suite/suite.R run all          # about 90 seconds: only before pushing a broad change
 ```
 
-`devtools::test()` runs the same cases without the judged outputs, so don't
-run both.
+`devtools::test()` runs the same cases without the judged outputs, made for GitHub 
+CI and CRAN approval; not for local development.
 
 ## Reading the result
 

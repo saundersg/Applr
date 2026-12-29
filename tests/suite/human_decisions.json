@@ -96,5 +96,12 @@
     "decision": "approve",
     "note": "",
     "when": "2026-12-28T14:49:24-0700"
+  },
+  {
+    "id": "single_predictor_line/plot",
+    "fingerprint": "cda9191215fe",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T21:36:34-0700"
   }
 ]
