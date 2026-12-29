@@ -205,7 +205,9 @@ Registered: `static_plot`, `base_graphics`, `conditions`, `returned_text` and
 `scatter_3d_two_predictors`. `returned_text` is for strings a function
 returns (an equation, a subtitle, a label), judged for wording like
 condition text; a named vector shows several examples under `[name]`
-headers.
+headers. The review page typesets any example that is a `$$...$$` equation
+under its source, with the KaTeX that R ships for its help pages, and shows
+the error when it isn't valid LaTeX.
 
 Views are rendered only for Unreviewed outputs, when the fingerprint is new
 or the views are missing. A human approval keeps a copy of them under

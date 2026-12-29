@@ -34,6 +34,15 @@ test_that("the page, its data and the views are served", {
   expect_null(form$diff)
 })
 
+test_that("R's own KaTeX is served for typesetting LaTeX, and nothing beside it", {
+  skip_if_not(file.exists(file.path(katex_dir(), "katex.js")), "R ships no KaTeX here")
+  app <- test_app(temp_paths(), case_copy())
+  for (f in c("katex.js", "katex.css", "fonts/KaTeX_Main-Regular.woff2")) {
+    expect_equal(call_app(app, paste0("/katex/", f))$status, 200L)
+  }
+  expect_equal(call_app(app, "/katex/../R.css")$status, 404L)
+})
+
 test_that("a decision from the page is checked and written to the decisions file", {
   s <- served()
   res <- call_app(s$app, "/api/decide", method = "POST", body = decide_body(decision = "approve", fingerprint = s$fp),

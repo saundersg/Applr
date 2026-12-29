@@ -158,6 +158,10 @@ pre.code, .codebox { font: 12.5px/1.5 ui-monospace, Consolas, monospace; backgro
 .situation .arrow { text-align: center; color: var(--muted); }
 .textout { font: 12.5px/1.45 ui-monospace, Consolas, monospace; background: #fff; color: #111; border: 1px solid var(--line);
   border-radius: 8px; padding: 12px 14px; margin: 0; white-space: pre; overflow: auto; }
+.mathout { position: relative; background: #fff; color: #111; border: 1px solid var(--line); border-radius: 8px; padding: 0 14px; overflow-x: auto; overflow-y: hidden; }
+/* Long equations wrap, source and typeset, so both can be read without scrolling. */
+.textout:has(~ .mathout) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mathout .katex-display > .katex { white-space: normal; }
 .chiprow { display: flex; gap: 6px; flex-wrap: wrap; }
 .chiprow button { font-size: 12px; padding: 3px 10px; border-radius: 999px; }
 .panel { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--panel); }

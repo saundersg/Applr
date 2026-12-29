@@ -138,6 +138,10 @@ serve_file <- function(file, root) {
   respond(200, mime_type(f), readBin(f, "raw", file.info(f)$size))
 }
 
+# The KaTeX that R (4.2 or later) ships for its own help pages. The page
+# typesets LaTeX with it, so it needs no download and no copy in the repo.
+katex_dir <- function() file.path(R.home("doc"), "html", "katex")
+
 parse_query <- function(q) {
   q <- sub("^\\?", "", q %||% "")
   if (!nzchar(q)) return(list())
@@ -224,6 +228,9 @@ review_app <- function(paths = suite_paths(), page_dir = "tests/suite/page",
     if (get && path %in% c("/", "/index.html")) return(serve_file(file.path(page_dir, "index.html"), page_dir))
     if (get && startsWith(path, "/page/")) {
       return(serve_file(file.path(page_dir, httpuv::decodeURIComponent(substring(path, 7))), page_dir))
+    }
+    if (get && startsWith(path, "/katex/")) {
+      return(serve_file(file.path(katex_dir(), httpuv::decodeURIComponent(substring(path, 8))), katex_dir()))
     }
     if (get && startsWith(path, "/views/")) {
       return(serve_file(file.path(paths$views, httpuv::decodeURIComponent(substring(path, 8))), paths$views))

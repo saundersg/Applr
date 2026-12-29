@@ -257,6 +257,17 @@ function textBlocks(o) {
   return out;
 }
 
+// Returned text that is a $$...$$ equation, typeset under its source, or the
+// error when it isn't valid LaTeX.
+function mathView(text) {
+  const m = (text || "").trim().match(/^\$\$(.+)\$\$$/);
+  if (!m) return "";
+  const box = html => `<div class="arrow">↓ <span class="small muted">typeset</span></div>${html}`;
+  if (!window.katex) return box(`<div class="noview">Can't typeset this: KaTeX didn't load. It comes with R 4.2 or later.</div>`);
+  try { return box(`<div class="mathout">${katex.renderToString(m[1], { displayMode: true })}</div>`); }
+  catch (e) { return box(`<div class="error small"><b>Not valid LaTeX:</b> ${esc(e.message)}</div>`); }
+}
+
 function exampleGrid(o, examples) {
   const blocks = textBlocks(o), list = Object.entries(examples);
   const setup = [...new Set(list.flatMap(([, e]) => arr(e.setup)))];
@@ -264,7 +275,8 @@ function exampleGrid(o, examples) {
     <div class="sit-grid">${list.map(([name, e], n) => `<div class="situation"><h4>${n + 1}. ${esc(name.replace(/_/g, " "))}</h4>
       ${codeBox([], e.code)}
       <div class="arrow">↓${e.reader ? ` <span class="small muted">its ${esc(e.reader.replace(/_of$/, "").replace(/_/g, " "))}</span>` : ""}</div>
-      <pre class="textout">${blocks ? esc(blocks[name] ?? "(not in the form)") : "Loading…"}</pre></div>`).join("")}</div>`;
+      <pre class="textout">${blocks ? esc(blocks[name] ?? "(not in the form)") : "Loading…"}</pre>
+      ${blocks ? mathView(blocks[name]) : ""}</div>`).join("")}</div>`;
 }
 
 const DETAILS = {
