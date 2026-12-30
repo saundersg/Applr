@@ -516,5 +516,26 @@
     "decision": "reject",
     "note": "Test is great, presents a potential problem in the code, let's talk through solutions.",
     "when": "2026-12-30T13:32:05-0700"
+  },
+  {
+    "id": "look_wrapping/full_indent",
+    "fingerprint": "dda0e1af2e46",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T15:16:56-0700"
+  },
+  {
+    "id": "look_wrapping/narrow_caption",
+    "fingerprint": "ad2d91111add",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T15:17:03-0700"
+  },
+  {
+    "id": "look_wrapping/short_caption",
+    "fingerprint": "eb6990eaca0c",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T15:17:25-0700"
   }
 ]
