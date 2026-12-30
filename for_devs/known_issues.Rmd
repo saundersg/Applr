@@ -43,7 +43,7 @@ output: html_document
 
 - (noted 2026-12-30) **Wrapping goes wrong for fonts it can't measure or doesn't see.** Two ways, both in `wrap_annotation_text()`:
   - A font R's `pdf()` doesn't know, such as `theme(text = element_text(family = "Georgia"))`, is measured with the wrong character widths, so the indent and line breaks are wrong, and R warns "font family 'Georgia' not found in PostScript font database" dozens of times. From 2026-10-13 until `pad_run()` was simplified it was an error, "argument is of length zero" (`test-case_look_wrapping.R`).
-  - A font or text size set *after* `geom_slice_subtitle()` or `geom_slice_caption()` isn't seen, because the text is wrapped when it is added.
+  - A font or text size set *after* `geom_slice_subtitle()` or `geom_slice_caption()` isn't seen, because the text is wrapped when it is added. ggplot2 gives no simple point to warn from, so the `geom_slice_subtitle()` help page says to set the theme first.
 
 ## Resolved
 

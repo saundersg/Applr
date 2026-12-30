@@ -218,6 +218,12 @@ ggplot_add.slice_subtitle_spec <- function(object, plot, ...) {
 #' treated the same — both are unlabeled held values. When nothing is held,
 #' the line is dropped entirely.
 #'
+#' Set the theme *before* adding the subtitle if you change its font or text
+#' size, or anything that alters the plot's width, such as the legend's
+#' position. The text is wrapped and indented when it is added, so a theme that
+#' comes later can leave it misaligned or running off the plot:
+#' `... + theme(text = element_text(family = "mono")) + geom_slice_subtitle()`.
+#'
 #' @param model If `TRUE` (default), the subtitle's first line is the model
 #'   equation; `FALSE` drops it, leaving only the held-values line.
 #' @param prepend,append Plain strings pasted before the first line and after
