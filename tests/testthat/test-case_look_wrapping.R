@@ -47,8 +47,8 @@ lines_at <- function(..., plot = iris_plot) {
   added <- suppressWarnings(suppressMessages(plot + geom_slice_subtitle(...)))
   strsplit(subtitle_of(added), "\n", fixed = TRUE)[[1]]
 }
-# The spaces an indent is built from (pad_glyphs()).
-blank <- "^[ \u2002\u2009\u200a]+"
+# An indent is ordinary spaces only: pdf() can't draw narrower ones (pad_run()).
+blank <- "^ +"
 
 test_that("Every line fits its space on PDF plots 4 to 12 inches wide (PNGs can run slightly over: a known issue).", {
   # KNOWN ISSUE (for_devs/known_issues.Rmd): a Windows png() draws text wider

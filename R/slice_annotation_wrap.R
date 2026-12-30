@@ -16,8 +16,7 @@
 #      is not there. Lines break between terms only (annotation_line_parts()).
 #   3. Continuation lines have to hang under the right-hand side of the equal
 #      sign, or the equation stops reading as an equation. The indent is a
-#      measured width, and the run of spaces that produces it is assembled to
-#      match that width rather than counted out (pad_run()).
+#      measured width, matched to the nearest whole space (pad_run()).
 #   4. Some equations do not fit however they are broken: a single interaction
 #      term like `0.286*Sepal.Width:(Species="virginica")` can be wider than
 #      the whole subtitle, and the indent of point 3 makes that worse by
@@ -122,43 +121,15 @@ annotation_avail_width <- function(plot, element) {
 }
 
 
-# Space glyphs to build an indent from, widest first, keeping only those the
-# device draws at a width of their own. A regular space is coarse — a whole
-# space of slop at the end of an indent is visible next to an equal sign — and
-# the thin and hair spaces land much closer. Fonts that have no separate
-# glyphs for them report the width of a plain space instead; those are dropped
-# here, so the indent quietly degrades to whole spaces rather than emitting
-# characters the device would draw as a missing-glyph box. So are glyphs the
-# device cannot encode at all: pdf() in a single-byte encoding errors on them
-# (Linux, macOS) where Windows substitutes a plain space.
-pad_glyphs <- function(gp) {
-  candidates <- c(" ", "\u2002", "\u2009", "\u200a")
-  w <- vapply(candidates, function(s) {
-    tryCatch(annotation_width(s, gp), warning = function(w) NA_real_,
-             error = function(e) NA_real_)
-  }, numeric(1), USE.NAMES = FALSE)
-  keep <- !is.na(w) & w > 0 & !duplicated(round(w, 4))
-  list(glyph = candidates[keep], width = w[keep])
-}
-
-# A run of spaces as close to `target` inches wide as those glyphs allow:
-# greedy, widest first, then one more of the finest glyph when that lands
-# nearer than stopping short.
+# The run of ordinary spaces closest to `target` inches wide. It can miss by up
+# to half a space (about 1.5pt in the default 11pt subtitle).
+#
+# Narrower Unicode spaces (en, thin, hair) look like a way to close that gap,
+# but don't add them: R's default pdf() can't draw them. Windows draws each one
+# as wide as an ordinary space, so an indent that is exact in a PNG overshoots
+# in a PDF, and Linux and macOS raise an error.
 pad_run <- function(target, gp) {
-  g <- pad_glyphs(gp)
-  ord <- order(g$width, decreasing = TRUE)
-  out <- character(0)
-  left <- target
-  for (k in ord) {
-    n <- floor(left / g$width[k])
-    if (n > 0) {
-      out <- c(out, strrep(g$glyph[k], n))
-      left <- left - n * g$width[k]
-    }
-  }
-  finest <- g$width[ord[length(ord)]]
-  if (left > finest / 2) out <- c(out, g$glyph[ord[length(ord)]])
-  paste(out, collapse = "")
+  strrep(" ", round(target / annotation_width(" ", gp)))
 }
 
 
