@@ -118,3 +118,24 @@ test_that("an error while serialising one case leaves the others' results intact
   expect_equal(report[[id]], "Unreviewed (new fingerprint)")
   expect_named(read_state(paths), id)
 })
+
+test_that("the console text has what each step prints, in order, with warnings and errors", {
+  expect_equal(console_text(list("x <- 2"), "message('one')\nx\nwarning('three')"),
+               "one\n[1] 2\nWarning message:\nthree")
+  expect_equal(console_text(list(), "x <- 1"), "")
+  expect_equal(console_text(list(), "stop('no')"), "Error: no")
+})
+
+test_that("a run records the console text without touching the fingerprint, even once approved", {
+  paths <- temp_paths()
+  run_suite(case_copy(), paths)
+  before <- read_state(paths)[[id]]$fingerprint
+  expect_false(is.null(review_page_data(paths)[[id]]$console))
+  agent_decide(id, "approve", "ok", paths)
+
+  unlink(console_file(id, paths))
+  run_suite(case_copy(), paths)
+  expect_false(is.null(read_console(id, paths)))
+  expect_equal(read_state(paths)[[id]][c("fingerprint", "status")],
+               list(fingerprint = before, status = "Agent approved"))
+})

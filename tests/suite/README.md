@@ -89,7 +89,10 @@ change (`memo.R`), because parsing them all takes many seconds.
   diff, or sampled states plus the live widget) and beside it the code a
   user would type, with only the setup it needs. `case_outputs()` in
   `inventory.R` reads all of that from the case file without running it, so
-  cases build judged outputs as a user would. Code
+  cases build judged outputs as a user would. Below a plot or widget, *Console
+  output* (open by default) shows the messages, warnings and printed text that
+  code gives. Each run records it by running the code again (`console.R`); it's
+  for viewing only and never fingerprinted. Code
   details, fingerprint, serialised form and who/when sit behind buttons.
 - *Skip* moves an item to the end of your queue (kept for the browser tab's
   session) and opens the next. *Back* returns to the last page visited, as the

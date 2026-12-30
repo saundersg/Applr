@@ -111,7 +111,11 @@ case_files <- function(dir, cases = NULL) {
 run_suite <- function(dir = "tests/testthat", paths = suite_paths(), cases = NULL) {
   report <- list()
   for (file in case_files(dir, cases)) {
-    report <- c(report, apply_case(run_case_file(file), paths))
+    applied <- apply_case(run_case_file(file), paths)
+    # After the views, whose folder rendering clears. Kept up to date for every
+    # output, since a message can change while the plot stays the same.
+    save_consoles(file, names(applied), paths)
+    report <- c(report, applied)
   }
   invisible(report)
 }
@@ -275,6 +279,7 @@ review_page_data <- function(paths = suite_paths(), ids = NULL) {
       states = data.frame(name = unlist(rec$states), file = files(FALSE),
                           approved_file = files(TRUE)),
       live = if (file.exists(live)) live else NA_character_,
+      console = read_console(id, paths),
       form = file.path(paths$forms, paste0(file_id(id), ".txt")),
       approved_form = approved_form,
       new = !file.exists(approved_form)

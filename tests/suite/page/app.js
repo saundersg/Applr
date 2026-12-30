@@ -15,7 +15,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 
 let DATA = null, OUT = {}, CASES = {}, ENTRIES = {}, GUIDE = {}, SALVAGE = null;
 const forms = {};
-const ui = { view: "case", sel: null, collapsed: false, compare: "swipe", filter: "", rejecting: false, draft: "", detail: {}, whyOpen: false,
+const ui = { view: "case", sel: null, collapsed: false, compare: "swipe", filter: "", rejecting: false, draft: "", detail: { console: true }, whyOpen: false,
   open: { you: true, rejected: true, agent: true, approved: false }, sessionTotal: null, done: 0, skipped: store.get("applr.skipped", []), error: null, busy: false };
 
 const key = o => STATUS_KEY[o.status] || "agent";
@@ -281,6 +281,8 @@ function exampleGrid(o, examples) {
 }
 
 const DETAILS = {
+  console: ["Console output", o => o.console == null ? `<p class="muted small">Not recorded yet. Running the case records it.</p>`
+    : o.console ? `<div class="console">${esc(o.console)}</div>` : `<p class="muted small">This code prints nothing.</p>`],
   code: ["Code details", o => {
     const d = declared(o), c = caseOf(o);
     if (!d) return `<p class="muted small">Couldn't find the call that declares this output in ${esc(c.file || "its case file")}.</p>`;
@@ -316,9 +318,11 @@ function caseView() {
     : `<div class="stage"><div>${visual}</div><div class="side"><h4>What the user typed</h4>
         ${u?.code ? codeBox(u.setup, u.code) : `<div class="codebox muted">The case file doesn't build this output as a user would; see Code details.</div>`}
         ${decisionBar(o)}</div></div>`;
-  const chips = Object.entries(DETAILS).map(([k, [label]]) =>
+  // Returned text is its own console output.
+  const details = Object.entries(DETAILS).filter(([k]) => k !== "console" || !u?.examples);
+  const chips = details.map(([k, [label]]) =>
     `<button class="${ui.detail[k] ? "on" : ""}" data-detail="${k}">${ui.detail[k] ? "▾" : "▸"} ${label}</button>`).join("");
-  const panels = Object.entries(DETAILS).filter(([k]) => ui.detail[k]).map(([, [label, f]]) => `<div class="panel"><h4>${label}</h4>${f(o)}</div>`).join("");
+  const panels = details.filter(([k]) => ui.detail[k]).map(([, [label, f]]) => `<div class="panel"><h4>${label}</h4>${f(o)}</div>`).join("");
   return `${top}
     ${ui.error ? `<div class="error">${esc(ui.error)}</div>` : ""}
     <div class="title-row"><h2>${esc(titleOf(o))}</h2>${badge}${pill(key(o))}</div>
