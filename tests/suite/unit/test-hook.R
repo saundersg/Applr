@@ -44,6 +44,19 @@ test_that("the wording ticks are protected the same way", {
   expect_equal(run_hook("Bash", list(command = "echo '{}' > tests/suite/wording_review.json")), 2)
 })
 
+test_that("a shell command that only reads the decisions file is allowed", {
+  allowed <- function(command) run_hook("Bash", list(command = command)) == 0
+  expect_true(allowed("git diff --stat; git diff tests/suite/human_decisions.json | head -400"))
+  expect_true(allowed("grep -n 'approve\\|\"reject' tests/suite/human_decisions.json 2>/dev/null | wc -l"))
+  expect_false(allowed("cat new.json > tests/suite/human_decisions.json"))
+  expect_false(allowed("cat new.json | tee tests/suite/human_decisions.json"))
+  expect_false(allowed("cat x; rm tests/suite/human_decisions.json"))
+  expect_false(allowed("cat x\nrm tests/suite/human_decisions.json"))
+  expect_false(allowed("cat \"$(rm tests/suite/human_decisions.json)\""))
+  expect_false(allowed("git diff --output=tests/suite/human_decisions.json"))
+  expect_false(allowed("sed -i s/reject/approve/ tests/suite/human_decisions.json"))
+})
+
 test_that("the agent commands, and files that only mention the decisions file, are allowed", {
   expect_equal(run_hook("Bash", list(command = "Rscript tests/suite/suite.R approve single_predictor_line/plot \"ok\"")), 0)
   expect_equal(run_hook("Write", list(file_path = file.path(root, "tests", "suite", "store.R"),
