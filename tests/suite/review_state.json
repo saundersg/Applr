@@ -2604,49 +2604,49 @@
     "status": "Agent approved"
   },
   "text_latex/styles": {
-    "agent_note": "Read all three: the labels under the braces match lm_equation()'s in each style, interactions included. New: the only LaTeX output with factor terms.",
+    "agent_note": "Now four snippets: the default, then prettier, brackets and raw by name. Default and prettier are identical.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-27T01:24:11-0700",
+    "when": "2026-12-30T13:02:40-0700",
     "case": "text_latex",
     "type": "returned_text",
     "view": "text",
     "states": "text",
-    "fingerprint": "e3aaae045b02",
+    "fingerprint": "6b72e9a17d0a",
     "parts": {
-      "main": "e3aaae045b02"
+      "main": "6b72e9a17d0a"
     },
     "engine_version": "",
     "status": "Agent approved"
   },
   "text_lm_equation_styles/equations": {
-    "agent_note": "One interaction model in the three styles: spelled out, [level] brackets, and raw design-matrix names. All three read as intended; prettier is long but unambiguous.",
+    "agent_note": "Now four snippets: the default, then prettier, brackets and raw by name. Default and prettier are identical.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:29-0700",
+    "when": "2026-12-30T13:02:42-0700",
     "case": "text_lm_equation_styles",
     "type": "returned_text",
     "view": "text",
     "states": "text",
-    "fingerprint": "9c649e04a75f",
+    "fingerprint": "622eff431561",
     "parts": {
-      "main": "9c649e04a75f"
+      "main": "622eff431561"
     },
     "engine_version": "",
     "status": "Agent approved"
   },
   "text_lm_equation_styles/factor_in_formula": {
-    "agent_note": "Read both: (factor(cyl)=\"6\") and wt:(as.factor(am)=\"1\"). The two cyl coefficients really are both 4.79 when rounded (4.786 and 4.792). New: the equations output has a factor column, not one made in the formula.",
+    "agent_note": "The code changed: factor() and as.factor() are dropped except in raw, so factor(cyl) reads (cyl=\"6\"). Shows all three styles, plus as.factor() inside an interaction.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-27T01:24:11-0700",
+    "when": "2026-12-30T13:02:45-0700",
     "case": "text_lm_equation_styles",
     "type": "returned_text",
     "view": "text",
     "states": "text",
-    "fingerprint": "f36328aea07b",
+    "fingerprint": "323d5a92a249",
     "parts": {
-      "main": "f36328aea07b"
+      "main": "323d5a92a249"
     },
     "engine_version": "",
     "status": "Agent approved"

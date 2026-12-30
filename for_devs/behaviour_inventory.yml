@@ -534,7 +534,7 @@ functions:
         options: ["Numeric: lm_equation(lm(mpg ~ 1, mtcars))."]
         test_type: text
       - id: lm_equation.response-and-term-names
-        principle: The response (1/y, sqrt(y), y^2) and terms (x:z, factor(cyl), as.factor(am)) are named as the formula writes them, without I() except in raw.
+        principle: The response (1/y, sqrt(y), y^2) and terms (x:z, factor(cyl), as.factor(am)) are named as the formula writes them, without I(), factor() or as.factor() except in raw.
         source: "equations of transformed responses, products and factors made in the formula. lm_equation_parts()"
         test_type: text
 

@@ -43,7 +43,8 @@ lm_equation_parts <- function(model, style = c("prettier", "brackets", "raw")) {
 # Rewrite dummy-coefficient names using the factor levels the model was fit
 # with: gB -> (g="B") for "prettier", or the shorter gB -> [B] for "brackets".
 # Interaction terms are handled per ":"-separated piece, so x:gB ->
-# x:(g="B"). I(...) terms lose their I(), and other pieces are left untouched.
+# x:(g="B"). factor(...) and I(...) lose the call, and other pieces are left
+# untouched.
 pretty_coef_names <- function(coef_names, model, style = "prettier") {
   xlevels <- model$xlevels
   rewrite_piece <- function(piece, within) {
@@ -53,7 +54,7 @@ pretty_coef_names <- function(coef_names, model, style = "prettier") {
           return(if (style == "brackets") {
             paste0("[", lev, "]")
           } else {
-            paste0("(", var, "=\"", lev, "\")")
+            paste0("(", drop_factor_call(var), "=\"", lev, "\")")
           })
         }
       }
@@ -65,6 +66,22 @@ pretty_coef_names <- function(coef_names, model, style = "prettier") {
     within <- if (length(pieces) == 1) "term" else "interaction"
     paste(vapply(pieces, rewrite_piece, character(1), within = within), collapse = ":")
   }, character(1), USE.NAMES = FALSE)
+}
+
+# factor(cyl) -> cyl, and the same for as.factor(). The call only tells lm() to
+# treat a variable as levels, which (cyl="6") already shows. An expression
+# inside keeps parentheses: factor(wt > 3) -> (wt > 3).
+drop_factor_call <- function(var) {
+  call <- tryCatch(str2lang(var), error = function(e) NULL)
+  if (!is.call(call) || !(identical(call[[1]], quote(factor)) || identical(call[[1]], quote(as.factor)))) {
+    return(var)
+  }
+  definition <- if (identical(call[[1]], quote(factor))) base::factor else base::as.factor
+  inner <- tryCatch(match.call(definition, call)$x, error = function(e) NULL)
+  if (is.null(inner)) return(var)
+  text <- paste(deparse(inner, width.cutoff = 500L, backtick = TRUE), collapse = " ")
+  operator <- if (is.call(inner)) as.character(inner[[1]])[1] else ""
+  if (operator %in% c("", "(") || make.names(operator) == operator) text else paste0("(", text, ")")
 }
 
 # I(wt^2) -> wt^2. I() only tells the formula parser to do arithmetic, so it
@@ -157,7 +174,8 @@ brackets_example <- function(model) {
 #' are named as in the fitted coefficients, so factor predictors show one term
 #' per dummy level (e.g. `2.1*gB`) and models without an intercept print no
 #' intercept. `I()` is left out, so `I(wt^2)` reads `wt^2`; its parentheses
-#' stay only where the equation needs them, as in `2.1*(wt + hp)`.
+#' stay only where the equation needs them, as in `2.1*(wt + hp)`. `factor()`
+#' and `as.factor()` are left out too, so `factor(cyl)` reads `(cyl="6")`.
 #'
 #' Use it when you want to report or sanity-check a fitted model as an
 #' equation rather than a coefficient table — for example when writing up
@@ -167,7 +185,8 @@ brackets_example <- function(model) {
 #' @param style How factor terms are named. `"prettier"` (the default)
 #'   spells out the factor name and level (e.g. `4.09*(Species="setosa")`),
 #'   `"brackets"` shows the level alone (e.g. `4.09*[setosa]`), and `"raw"`
-#'   keeps the design-matrix names (e.g. `4.09*Speciessetosa`), `I()` included.
+#'   keeps the design-matrix names (e.g. `4.09*Speciessetosa`), `I()` and
+#'   `factor()` included.
 #'
 #' @return A character string of length 1 containing the fitted equation,
 #'   e.g. `"mpg = 30.7 - 0.0248*disp - 0.0245*hp"`.
@@ -221,7 +240,8 @@ lm_equation <- function(model, style = c("prettier", "brackets", "raw")){
 #' @param style How factor terms are labelled. `"prettier"` (the default)
 #'   spells out the factor name and level (e.g. `(Species="setosa")`),
 #'   `"brackets"` shows the level alone (e.g. `[setosa]`), and `"raw"` keeps
-#'   the design-matrix names (e.g. `Speciessetosa`), `I()` included.
+#'   the design-matrix names (e.g. `Speciessetosa`), `I()` and `factor()`
+#'   included.
 #'
 #' @return A character string of length 1 containing the display-math LaTeX
 #'   equation (wrapped in `$$...$$`), printed to the console with `cat()` and

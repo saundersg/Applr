@@ -12,12 +12,13 @@ judged_output("simple", c(
               title = "Basic LaTeX equations",
               checks = "The prediction and each numbered X have a brace underneath with the variable's name, and powers are superscripts.")
 judged_output("styles", c(
-  prettier = lm_latex(lm(Sepal.Length ~ Sepal.Width * Species, iris)),
+  default = lm_latex(lm(Sepal.Length ~ Sepal.Width * Species, iris)),
+  prettier = lm_latex(lm(Sepal.Length ~ Sepal.Width * Species, iris), style = "prettier"),
   brackets = lm_latex(lm(Sepal.Length ~ Sepal.Width * Species, iris), style = "brackets"),
   raw = lm_latex(lm(Sepal.Length ~ Sepal.Width * Species, iris), style = "raw")
 ), type = "returned_text",
               title = "LaTeX factor styles",
-              checks = "Factor terms are labelled under their braces in the same three styles as lm_equation().")
+              checks = "Factor terms are labelled under their braces in the same three styles as lm_equation(), and \"prettier\" is the default.")
 
 test_that("With the LaTeX markup taken off, it is exactly lm_equation()'s equation, in every style.", {
   plain <- function(latex) {

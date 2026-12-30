@@ -1,3 +1,6 @@
+[default]
+Sepal.Length = 2.64 + 0.69*Sepal.Width + 0.901*(Species="versicolor") + 1.27*(Species="virginica") + 0.175*Sepal.Width:(Species="versicolor") + 0.211*Sepal.Width:(Species="virginica")
+
 [prettier]
 Sepal.Length = 2.64 + 0.69*Sepal.Width + 0.901*(Species="versicolor") + 1.27*(Species="virginica") + 0.175*Sepal.Width:(Species="versicolor") + 0.211*Sepal.Width:(Species="virginica")
 

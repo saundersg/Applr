@@ -12,7 +12,8 @@ lm_latex(model, style = c("prettier", "brackets", "raw"))
 \item{style}{How factor terms are labelled. \code{"prettier"} (the default)
 spells out the factor name and level (e.g. \code{(Species="setosa")}),
 \code{"brackets"} shows the level alone (e.g. \verb{[setosa]}), and \code{"raw"} keeps
-the design-matrix names (e.g. \code{Speciessetosa}), \code{I()} included.}
+the design-matrix names (e.g. \code{Speciessetosa}), \code{I()} and \code{factor()}
+included.}
 }
 \value{
 A character string of length 1 containing the display-math LaTeX
