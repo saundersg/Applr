@@ -108,3 +108,35 @@ test_that("a case file is parsed again only when its contents change", {
   expect_equal(once_per_version("test", file, read), "x <- 2")
   expect_equal(reads, 2)
 })
+
+test_that("a decision in the sandbox leaves the real review state alone", {
+  s <- served()
+  before <- readLines(s$paths$state)
+  copy <- sandbox_paths(s$paths)
+  expect_true(file.exists(view_file(copy)))
+  human_decide(id, "approve", "", read_state(copy)[[id]]$fingerprint, copy)
+  expect_equal(review_records(copy)[[id]]$status, "Human approved")
+  expect_false(file.exists(s$paths$decisions))
+  expect_equal(readLines(s$paths$state), before)
+  expect_false(file.exists(file.path(s$paths$approved, "single_predictor_line__plot.txt")))
+})
+
+test_that("reloading picks up new suite code, and keeps the old when it doesn't load", {
+  dir <- tempfile("suite")
+  dir.create(dir)
+  file.copy(list.files(suite_dir, "\\.R$", full.names = TRUE), dir)
+  file.copy(file.path(suite_dir, "types"), dir, recursive = TRUE)
+  on.exit(reload_suite(suite_dir))
+  status <- file.path(dir, "status.R")
+  version <- suite_version(dir)
+
+  cat("review_port <- function() 1L\n", file = file.path(dir, "check.R"), append = TRUE)
+  expect_false(identical(suite_version(dir), version))
+  expect_null(reload_suite(dir))
+  expect_equal(get("review_port", globalenv())(), 1L)
+
+  cat("review_port <- function() 2L\nreview_transition <- function(\n", file = status, append = TRUE)
+  expect_match(reload_suite(dir), "unexpected end of input")
+  expect_equal(get("review_port", globalenv())(), 1L)
+  expect_true(exists("static_plot", envir = get("output_types", globalenv())))
+})

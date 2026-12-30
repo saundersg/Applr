@@ -229,7 +229,12 @@ function notes(o) {
   ].join("");
 }
 
+// The buttons, with any refusal right above them, where the click was.
 function decisionBar(o) {
+  return (ui.error ? `<div class="error" role="alert">${esc(ui.error)}</div>` : "") + decisionButtons(o);
+}
+
+function decisionButtons(o) {
   const k = key(o);
   if (k === "agent") return `<p class="muted small">Waiting for an agent pass. Outputs come to you once an agent approves them.</p>`;
   if (k === "rejected") return `<div class="decide"><button class="approve" data-act="approve" ${ui.busy ? "disabled" : ""}>Approve <kbd class="on-solid">a</kbd></button></div>`;
@@ -324,7 +329,6 @@ function caseView() {
     `<button class="${ui.detail[k] ? "on" : ""}" data-detail="${k}">${ui.detail[k] ? "▾" : "▸"} ${label}</button>`).join("");
   const panels = details.filter(([k]) => ui.detail[k]).map(([, [label, f]]) => `<div class="panel"><h4>${label}</h4>${f(o)}</div>`).join("");
   return `${top}
-    ${ui.error ? `<div class="error">${esc(ui.error)}</div>` : ""}
     <div class="title-row"><h2>${esc(titleOf(o))}</h2>${badge}${pill(key(o))}</div>
     ${d?.purpose && !d.checks ? `<p class="behaviour">${esc(d.purpose)}</p>` : ""}
     ${checksBox(o)}
@@ -626,6 +630,7 @@ async function decide(decision, note) {
     ui.error = "Couldn't reach the review server: " + e.message;
   } finally {
     ui.busy = false; render();
+    if (ui.error) document.querySelector(".error")?.scrollIntoView({ block: "nearest" });  // `a` works from anywhere on the page
   }
 }
 

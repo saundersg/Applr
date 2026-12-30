@@ -258,6 +258,19 @@ review_app <- function(paths = suite_paths(), page_dir = "tests/suite/page",
   })
 }
 
+# A throwaway copy of the review state for trying the page out: decisions made
+# there never reach the project. It starts with no human decisions, so every
+# output an agent has approved is in the inbox.
+sandbox_paths <- function(paths = suite_paths()) {
+  root <- tempfile("sandbox")
+  copy <- suite_paths(root, file.path(root, "views"))
+  dir.create(copy$views, recursive = TRUE)
+  file.copy(paths$state, root)
+  file.copy(paths$forms, root, recursive = TRUE)
+  file.copy(list.files(paths$views, full.names = TRUE), copy$views, recursive = TRUE)
+  copy
+}
+
 review_server <- new.env()
 
 # Starts the server in the background of this R session (httpuv runs it

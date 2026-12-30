@@ -73,10 +73,15 @@ signed off. An agent approval keeps nothing.
 `Rscript tests/suite/review.R` starts a local server (httpuv, on
 `127.0.0.1:7654`; pass a port to change it) and opens the page. From an R
 session, `source("tests/suite/review.R")` leaves it running in the background
-until `stop_review_server()`. The page re-reads the review state on every
+until `stop_review_server()`. Under `Rscript`, the server loads changes to the suite's
+code by itself, keeping the old code if the new doesn't load. The page re-reads the review state on every
 load, so a re-run or an agent decision shows on refresh. A decision updates only
 the output it's about. Case files and `R/` are parsed again only when their contents
 change (`memo.R`), because parsing them all takes many seconds.
+
+To check a change to the page, run `Rscript tests/suite/review.R --sandbox` in
+the background and open `http://127.0.0.1:7655`. It serves a throwaway copy of
+the review state, so you can approve and send back freely.
 
 - The suite overview (tiles by family, coloured by status, with a shared background for those from
   one case file; hover one for its title) is the default view, unless the link names an output. The sidebar
