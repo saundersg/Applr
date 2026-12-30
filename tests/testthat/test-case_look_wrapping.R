@@ -101,6 +101,14 @@ test_that("Text added with prepend doesn't move the indent away from the right-h
   }
 })
 
+test_that("A font that R's pdf() doesn't know still wraps with an indent, instead of stopping with an error.", {
+  # KNOWN ISSUE (for_devs/known_issues.Rmd): the indent is the wrong width for
+  # such a font, and R warns about the font once per measurement.
+  styled <- iris_plot + theme(text = element_text(family = "not a pdf font"))
+  subtitle <- suppressWarnings(suppressMessages(styled + geom_slice_subtitle(wrap = 6)))$labels$subtitle
+  expect_match(strsplit(subtitle, "\n", fixed = TRUE)[[1]][2], blank)
+})
+
 test_that("A style you name yourself is kept however narrow the plot, with no message about shortening.", {
   r <- conditions_of(function() iris_plot + geom_slice_subtitle(wrap = 3.5, style = "prettier"))
   expect_false(any(grepl("shortened", r$messages)))

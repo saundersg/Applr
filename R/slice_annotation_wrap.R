@@ -122,12 +122,13 @@ annotation_avail_width <- function(plot, element) {
 
 
 # The run of ordinary spaces closest to `target` inches wide. It can miss by up
-# to half a space (about 1.5pt in the default 11pt subtitle).
+# to half a space (about 1.5pt in the default 11pt subtitle), and by more on a
+# device whose text widths differ from pdf()'s, such as Windows' png().
 #
-# Narrower Unicode spaces (en, thin, hair) look like a way to close that gap,
-# but don't add them: R's default pdf() can't draw them. Windows draws each one
-# as wide as an ordinary space, so an indent that is exact in a PNG overshoots
-# in a PDF, and Linux and macOS raise an error.
+# Unicode spaces of other widths (en, thin, hair) could close that gap, but were
+# tried and left out. R's default pdf() can't draw them: on Windows each comes
+# out as wide as an ordinary space, and the encoding used elsewhere gives
+# conversion warnings. See for_devs/known_issues.Rmd.
 pad_run <- function(target, gp) {
   strrep(" ", round(target / annotation_width(" ", gp)))
 }
