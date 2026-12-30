@@ -1,10 +1,10 @@
 {
-  "when": "2026-12-30T13:15:03-0700",
-  "commit": "7f500c6 + uncommitted changes",
-  "tests": 103,
+  "when": "2026-12-30T15:29:26-0700",
+  "commit": "3ace034 + uncommitted changes",
+  "tests": 108,
   "failed": 0,
   "skipped": 0,
-  "seconds": 153.1,
+  "seconds": 126.4,
   "results": [
     {
       "file": "test-check.R",
@@ -12,7 +12,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 5.23
+      "seconds": 2.54
     },
     {
       "file": "test-check.R",
@@ -20,7 +20,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.67
+      "seconds": 0.72
     },
     {
       "file": "test-check.R",
@@ -28,7 +28,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.21
+      "seconds": 0.14
     },
     {
       "file": "test-check.R",
@@ -36,7 +36,7 @@
       "expectations": 2,
       "passed": true,
       "skipped": false,
-      "seconds": 0.46
+      "seconds": 0.29
     },
     {
       "file": "test-check.R",
@@ -44,7 +44,7 @@
       "expectations": 7,
       "passed": true,
       "skipped": false,
-      "seconds": 0.1
+      "seconds": 0.06
     },
     {
       "file": "test-check.R",
@@ -52,7 +52,7 @@
       "expectations": 12,
       "passed": true,
       "skipped": false,
-      "seconds": 0.15
+      "seconds": 0.1
     },
     {
       "file": "test-check.R",
@@ -60,7 +60,7 @@
       "expectations": 7,
       "passed": true,
       "skipped": false,
-      "seconds": 0.09
+      "seconds": 0.06
     },
     {
       "file": "test-check.R",
@@ -68,7 +68,7 @@
       "expectations": 7,
       "passed": true,
       "skipped": false,
-      "seconds": 0.1
+      "seconds": 0.06
     },
     {
       "file": "test-check.R",
@@ -76,7 +76,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 2.02
+      "seconds": 0.75
     },
     {
       "file": "test-check.R",
@@ -84,7 +84,7 @@
       "expectations": 2,
       "passed": true,
       "skipped": false,
-      "seconds": 2.17
+      "seconds": 1.92
     },
     {
       "file": "test-check.R",
@@ -92,7 +92,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 3.41
+      "seconds": 2.31
     },
     {
       "file": "test-contract.R",
@@ -100,7 +100,7 @@
       "expectations": 11,
       "passed": true,
       "skipped": false,
-      "seconds": 4.33
+      "seconds": 0.64
     },
     {
       "file": "test-contract.R",
@@ -108,7 +108,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 0.39
+      "seconds": 0.28
     },
     {
       "file": "test-contract.R",
@@ -116,7 +116,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 11.53
+      "seconds": 6.58
     },
     {
       "file": "test-contract.R",
@@ -124,7 +124,7 @@
       "expectations": 11,
       "passed": true,
       "skipped": false,
-      "seconds": 3.41
+      "seconds": 2.11
     },
     {
       "file": "test-contract.R",
@@ -132,7 +132,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 0.64
+      "seconds": 0.5
     },
     {
       "file": "test-contract.R",
@@ -140,7 +140,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 11.68
+      "seconds": 7.54
     },
     {
       "file": "test-contract.R",
@@ -148,7 +148,7 @@
       "expectations": 17,
       "passed": true,
       "skipped": false,
-      "seconds": 18.27
+      "seconds": 20.13
     },
     {
       "file": "test-contract.R",
@@ -156,7 +156,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.67
+      "seconds": 0.39
     },
     {
       "file": "test-contract.R",
@@ -164,7 +164,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 7.06
+      "seconds": 6.69
     },
     {
       "file": "test-contract.R",
@@ -172,7 +172,7 @@
       "expectations": 11,
       "passed": true,
       "skipped": false,
-      "seconds": 0.45
+      "seconds": 0.44
     },
     {
       "file": "test-contract.R",
@@ -180,7 +180,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.26
+      "seconds": 0.27
     },
     {
       "file": "test-contract.R",
@@ -188,7 +188,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 6.34
+      "seconds": 6.9
     },
     {
       "file": "test-contract.R",
@@ -196,7 +196,7 @@
       "expectations": 11,
       "passed": true,
       "skipped": false,
-      "seconds": 2.71
+      "seconds": 2.14
     },
     {
       "file": "test-contract.R",
@@ -204,7 +204,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.98
+      "seconds": 0.94
     },
     {
       "file": "test-contract.R",
@@ -212,7 +212,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 6.73
+      "seconds": 7.11
     },
     {
       "file": "test-contract.R",
@@ -220,7 +220,7 @@
       "expectations": 10,
       "passed": true,
       "skipped": false,
-      "seconds": 0.08
+      "seconds": 0.04
     },
     {
       "file": "test-decisions.R",
@@ -228,7 +228,7 @@
       "expectations": 7,
       "passed": true,
       "skipped": false,
-      "seconds": 1.99
+      "seconds": 1.19
     },
     {
       "file": "test-decisions.R",
@@ -236,7 +236,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 1.38
+      "seconds": 1.31
     },
     {
       "file": "test-decisions.R",
@@ -244,7 +244,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.73
+      "seconds": 0.71
     },
     {
       "file": "test-decisions.R",
@@ -252,7 +252,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.94
+      "seconds": 0.69
     },
     {
       "file": "test-decisions.R",
@@ -260,7 +260,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.66
+      "seconds": 0.65
     },
     {
       "file": "test-decisions.R",
@@ -268,7 +268,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 1.47
+      "seconds": 1.75
     },
     {
       "file": "test-decisions.R",
@@ -276,7 +276,7 @@
       "expectations": 6,
       "passed": true,
       "skipped": false,
-      "seconds": 1.78
+      "seconds": 2.45
     },
     {
       "file": "test-decisions.R",
@@ -284,7 +284,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.67
+      "seconds": 0.65
     },
     {
       "file": "test-decisions.R",
@@ -292,7 +292,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 1.36
+      "seconds": 1.27
     },
     {
       "file": "test-fake-type.R",
@@ -300,7 +300,7 @@
       "expectations": 20,
       "passed": true,
       "skipped": false,
-      "seconds": 5.61
+      "seconds": 1.69
     },
     {
       "file": "test-fake-type.R",
@@ -308,7 +308,7 @@
       "expectations": 26,
       "passed": true,
       "skipped": false,
-      "seconds": 10.31
+      "seconds": 7.22
     },
     {
       "file": "test-hook.R",
@@ -316,7 +316,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.11
+      "seconds": 0.01
     },
     {
       "file": "test-hook.R",
@@ -324,7 +324,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 1.4
+      "seconds": 1.11
     },
     {
       "file": "test-hook.R",
@@ -332,7 +332,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.66
+      "seconds": 0.59
     },
     {
       "file": "test-hook.R",
@@ -340,7 +340,15 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.67
+      "seconds": 0.66
+    },
+    {
+      "file": "test-hook.R",
+      "test": "a shell command that only reads the decisions file is allowed",
+      "expectations": 9,
+      "passed": true,
+      "skipped": false,
+      "seconds": 3.47
     },
     {
       "file": "test-hook.R",
@@ -348,7 +356,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 1
+      "seconds": 0.86
     },
     {
       "file": "test-inventory.R",
@@ -356,7 +364,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.16
+      "seconds": 0.07
     },
     {
       "file": "test-inventory.R",
@@ -364,7 +372,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.06
+      "seconds": 0.04
     },
     {
       "file": "test-inventory.R",
@@ -372,7 +380,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.05
+      "seconds": 0.03
     },
     {
       "file": "test-inventory.R",
@@ -380,7 +388,7 @@
       "expectations": 6,
       "passed": true,
       "skipped": false,
-      "seconds": 0.22
+      "seconds": 0.06
     },
     {
       "file": "test-inventory.R",
@@ -388,7 +396,7 @@
       "expectations": 8,
       "passed": true,
       "skipped": false,
-      "seconds": 0.17
+      "seconds": 0.08
     },
     {
       "file": "test-inventory.R",
@@ -396,7 +404,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.05
+      "seconds": 0.04
     },
     {
       "file": "test-inventory.R",
@@ -404,7 +412,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.23
+      "seconds": 0.07
     },
     {
       "file": "test-inventory.R",
@@ -412,7 +420,7 @@
       "expectations": 20,
       "passed": true,
       "skipped": false,
-      "seconds": 1.4
+      "seconds": 0.91
     },
     {
       "file": "test-inventory.R",
@@ -420,7 +428,7 @@
       "expectations": 2,
       "passed": true,
       "skipped": false,
-      "seconds": 0.14
+      "seconds": 0.04
     },
     {
       "file": "test-inventory.R",
@@ -428,7 +436,7 @@
       "expectations": 39,
       "passed": true,
       "skipped": false,
-      "seconds": 2
+      "seconds": 0.93
     },
     {
       "file": "test-normalise.R",
@@ -444,7 +452,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.01
+      "seconds": 0.02
     },
     {
       "file": "test-normalise.R",
@@ -452,7 +460,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.01
+      "seconds": 0.02
     },
     {
       "file": "test-normalise.R",
@@ -476,7 +484,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.06
+      "seconds": 0.03
     },
     {
       "file": "test-normalise.R",
@@ -484,7 +492,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.11
+      "seconds": 0.03
     },
     {
       "file": "test-normalise.R",
@@ -492,7 +500,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.1
+      "seconds": 0.03
     },
     {
       "file": "test-normalise.R",
@@ -500,7 +508,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.03
+      "seconds": 0
     },
     {
       "file": "test-runner.R",
@@ -508,7 +516,7 @@
       "expectations": 8,
       "passed": true,
       "skipped": false,
-      "seconds": 1.92
+      "seconds": 2.14
     },
     {
       "file": "test-runner.R",
@@ -516,7 +524,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.48
+      "seconds": 0.2
     },
     {
       "file": "test-runner.R",
@@ -524,7 +532,7 @@
       "expectations": 2,
       "passed": true,
       "skipped": false,
-      "seconds": 2.61
+      "seconds": 2.2
     },
     {
       "file": "test-runner.R",
@@ -532,7 +540,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 1.75
+      "seconds": 1.98
     },
     {
       "file": "test-runner.R",
@@ -540,7 +548,7 @@
       "expectations": 7,
       "passed": true,
       "skipped": false,
-      "seconds": 2.86
+      "seconds": 1.59
     },
     {
       "file": "test-runner.R",
@@ -548,7 +556,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.84
+      "seconds": 0.89
     },
     {
       "file": "test-runner.R",
@@ -556,7 +564,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 1.31
+      "seconds": 0.82
     },
     {
       "file": "test-runner.R",
@@ -572,7 +580,23 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 1.04
+      "seconds": 0.81
+    },
+    {
+      "file": "test-runner.R",
+      "test": "the console text has what each step prints, in order, with warnings and errors",
+      "expectations": 3,
+      "passed": true,
+      "skipped": false,
+      "seconds": 0.03
+    },
+    {
+      "file": "test-runner.R",
+      "test": "a run records the console text without touching the fingerprint, even once approved",
+      "expectations": 3,
+      "passed": true,
+      "skipped": false,
+      "seconds": 1.24
     },
     {
       "file": "test-salvage.R",
@@ -580,7 +604,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.14
+      "seconds": 0.09
     },
     {
       "file": "test-salvage.R",
@@ -588,7 +612,7 @@
       "expectations": 6,
       "passed": true,
       "skipped": false,
-      "seconds": 0.08
+      "seconds": 0.05
     },
     {
       "file": "test-salvage.R",
@@ -604,7 +628,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.04
+      "seconds": 0.03
     },
     {
       "file": "test-server.R",
@@ -612,7 +636,7 @@
       "expectations": 11,
       "passed": true,
       "skipped": false,
-      "seconds": 1.72
+      "seconds": 1.43
     },
     {
       "file": "test-server.R",
@@ -620,7 +644,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 0.08
+      "seconds": 0.15
     },
     {
       "file": "test-server.R",
@@ -628,7 +652,7 @@
       "expectations": 6,
       "passed": true,
       "skipped": false,
-      "seconds": 1.59
+      "seconds": 1.38
     },
     {
       "file": "test-server.R",
@@ -636,7 +660,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 0.71
+      "seconds": 0.8
     },
     {
       "file": "test-server.R",
@@ -644,7 +668,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.72
+      "seconds": 0.71
     },
     {
       "file": "test-server.R",
@@ -652,7 +676,7 @@
       "expectations": 5,
       "passed": true,
       "skipped": false,
-      "seconds": 0.84
+      "seconds": 0.78
     },
     {
       "file": "test-server.R",
@@ -660,7 +684,7 @@
       "expectations": 2,
       "passed": true,
       "skipped": false,
-      "seconds": 0.01
+      "seconds": 0.04
     },
     {
       "file": "test-server.R",
@@ -671,12 +695,28 @@
       "seconds": 0.06
     },
     {
+      "file": "test-server.R",
+      "test": "a decision in the sandbox leaves the real review state alone",
+      "expectations": 5,
+      "passed": true,
+      "skipped": false,
+      "seconds": 0.83
+    },
+    {
+      "file": "test-server.R",
+      "test": "reloading picks up new suite code, and keeps the old when it doesn't load",
+      "expectations": 6,
+      "passed": true,
+      "skipped": false,
+      "seconds": 0.25
+    },
+    {
       "file": "test-stamp.R",
       "test": "adding or editing a case the unit tests don't read leaves the hash alone",
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.89
+      "seconds": 1.06
     },
     {
       "file": "test-stamp.R",
@@ -684,7 +724,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 3.36
+      "seconds": 3.5
     },
     {
       "file": "test-stamp.R",
@@ -692,7 +732,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.83
+      "seconds": 0.77
     },
     {
       "file": "test-status.R",
@@ -700,7 +740,7 @@
       "expectations": 46,
       "passed": true,
       "skipped": false,
-      "seconds": 0.57
+      "seconds": 0.33
     },
     {
       "file": "test-status.R",
@@ -716,7 +756,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.64
+      "seconds": 0.19
     },
     {
       "file": "test-type-conditions.R",
@@ -724,7 +764,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.05
+      "seconds": 0.01
     },
     {
       "file": "test-type-conditions.R",
@@ -740,7 +780,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.05
+      "seconds": 0.03
     },
     {
       "file": "test-type-returned-text.R",
@@ -748,7 +788,7 @@
       "expectations": 1,
       "passed": true,
       "skipped": false,
-      "seconds": 0.01
+      "seconds": 0
     },
     {
       "file": "test-types.R",
@@ -756,7 +796,7 @@
       "expectations": 4,
       "passed": true,
       "skipped": false,
-      "seconds": 0.05
+      "seconds": 0.04
     },
     {
       "file": "test-types.R",
@@ -788,7 +828,7 @@
       "expectations": 6,
       "passed": true,
       "skipped": false,
-      "seconds": 0.14
+      "seconds": 0.17
     },
     {
       "file": "test-wording.R",
@@ -796,7 +836,7 @@
       "expectations": 6,
       "passed": true,
       "skipped": false,
-      "seconds": 0.14
+      "seconds": 0.1
     },
     {
       "file": "test-wording.R",
@@ -820,7 +860,7 @@
       "expectations": 2,
       "passed": true,
       "skipped": false,
-      "seconds": 1.08
+      "seconds": 0.53
     },
     {
       "file": "test-wording.R",
@@ -828,7 +868,7 @@
       "expectations": 3,
       "passed": true,
       "skipped": false,
-      "seconds": 0.08
+      "seconds": 0.05
     }
   ]
 }

@@ -28,6 +28,10 @@ in `for_devs/test_suite_spec.md`.
 Rscript tests/suite/test.R    # the suite's own unit tests, about 2 min
 ```
 
+CI runs them too, on pushes to `test-suite-revision` that change what they test
+(`suite-unit-tests.yaml`), so while working you can run only the files that matter:
+`testthat::test_file("tests/suite/unit/test-server.R")`.
+
 Then run the mutation check on Actions, not locally (*Testing the tests*).
 
 Development needs `vdiffr`, `digest`, `processx`, `httpuv` and `yaml`, `png`
