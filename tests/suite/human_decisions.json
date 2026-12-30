@@ -103,5 +103,173 @@
     "decision": "approve",
     "note": "",
     "when": "2026-12-28T21:36:34-0700"
+  },
+  {
+    "id": "look_autoplot/iris_quick",
+    "fingerprint": "66dc5230888d",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T22:07:50-0700"
+  },
+  {
+    "id": "scatter_3d_two_predictors/widget",
+    "fingerprint": "929bf6d0e5f6",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:18:02-0700"
+  },
+  {
+    "id": "look_bands/band_named",
+    "fingerprint": "1a5ae0feab89",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:18:56-0700"
+  },
+  {
+    "id": "look_bands/exact_fit",
+    "fingerprint": "fcc1b1b653e6",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:19:54-0700"
+  },
+  {
+    "id": "look_base/add_slice_2d_overlay",
+    "fingerprint": "0096a49a7b49",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:22:22-0700"
+  },
+  {
+    "id": "look_base/slice_2d_default",
+    "fingerprint": "9c767956c707",
+    "decision": "reject",
+    "note": "Plot is good, check wording needs adjustment. It's currently phrased relative to using the mtcars dataset, which isn't what it's testing. I'd prefer, \"given only a log-transformed model...\" and removing mpg from the phrasing.",
+    "when": "2026-12-30T11:29:34-0700"
+  },
+  {
+    "id": "look_base/slice_2d_styled",
+    "fingerprint": "318076f88f02",
+    "decision": "reject",
+    "note": "Good, aside from one detail. This is meant to test, among other things, that the y-axis stretches to fit the ribbon, but this plot doesn't allow for testing that because the extents of the data are farther than the extents of the ribbon. Maybe changing one of the held value disp would show that.",
+    "when": "2026-12-30T11:33:13-0700"
+  },
+  {
+    "id": "look_composite_x/exact_composite",
+    "fingerprint": "75209dc6aa25",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:33:49-0700"
+  },
+  {
+    "id": "look_composite_x/zigzag",
+    "fingerprint": "92dc3566f5b7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:36:21-0700"
+  },
+  {
+    "id": "look_geom_slice/full_range",
+    "fingerprint": "a4cee4232ac0",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:36:55-0700"
+  },
+  {
+    "id": "look_geom_slice/group_ranges",
+    "fingerprint": "0ae092b3593f",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:37:09-0700"
+  },
+  {
+    "id": "look_geom_slice/styled",
+    "fingerprint": "f45cac6caac1",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:38:19-0700"
+  },
+  {
+    "id": "look_groups/colour",
+    "fingerprint": "e3bf25be27dd",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:39:52-0700"
+  },
+  {
+    "id": "look_groups/facet_grid",
+    "fingerprint": "caec78ef8940",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:52:54-0700"
+  },
+  {
+    "id": "look_groups/facet_wrap",
+    "fingerprint": "b3627706bfea",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:53:16-0700"
+  },
+  {
+    "id": "look_groups/unused_facet",
+    "fingerprint": "cada19cf8f7d",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:54:01-0700"
+  },
+  {
+    "id": "look_ribbons/colour_set",
+    "fingerprint": "7e12316b5f64",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:55:45-0700"
+  },
+  {
+    "id": "widget_scatter_3d/curved",
+    "fingerprint": "d9ce10a86df1",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:58:07-0700"
+  },
+  {
+    "id": "widget_scatter_3d/twisted",
+    "fingerprint": "ce0725f6ae52",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:59:21-0700"
+  },
+  {
+    "id": "look_exact_fit/add_slice_2d",
+    "fingerprint": "bacf33879762",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:09:00-0700"
+  },
+  {
+    "id": "look_exact_fit/autoplot",
+    "fingerprint": "22175b46fd18",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:09:36-0700"
+  },
+  {
+    "id": "look_exact_fit/geom_slice",
+    "fingerprint": "52f61afd1242",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:10:36-0700"
+  },
+  {
+    "id": "look_exact_fit/scatter_3d",
+    "fingerprint": "d8698c50ddf6",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:10:54-0700"
+  },
+  {
+    "id": "look_exact_fit/slice_2d",
+    "fingerprint": "1652efc640f7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:11:35-0700"
   }
 ]
