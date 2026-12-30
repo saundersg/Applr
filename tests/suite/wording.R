@@ -26,48 +26,52 @@ wording_template <- function(e) {
 # and a `key` that survives lines moving (file, enclosing function and the
 # call's position within it). `fingerprint` changes when the wording does.
 wording_sites <- function(dir = "R") {
+  files <- sort(list.files(dir, "\\.R$", full.names = TRUE))
+  rows <- lapply(files, function(f) once_per_version("wording", f, wording_sites_in))
+  unlist(rows, recursive = FALSE) %||% list()
+}
+
+wording_sites_in <- function(f) {
   rows <- list()
-  for (f in sort(list.files(dir, "\\.R$", full.names = TRUE))) {
-    parsed <- parse(f, keep.source = TRUE)
-    pd <- utils::getParseData(parsed)
-    top <- pd[pd$parent == 0, ]
-    owner <- function(line) {
-      hit <- top[top$line1 <= line & top$line2 >= line, ]
-      if (!nrow(hit)) return("")
-      e <- tryCatch(str2lang(utils::getParseText(pd, hit$id[1])), error = function(err) NULL)
-      if (is.call(e) && as.character(e[[1]]) %in% c("<-", "=") && is.name(e[[2]])) as.character(e[[2]]) else ""
+  parsed <- parse(f, keep.source = TRUE)
+  pd <- utils::getParseData(parsed)
+  top <- pd[pd$parent == 0, ]
+  owner <- function(line) {
+    hit <- top[top$line1 <= line & top$line2 >= line, ]
+    if (!nrow(hit)) return("")
+    e <- tryCatch(str2lang(utils::getParseText(pd, hit$id[1])), error = function(err) NULL)
+    if (is.call(e) && as.character(e[[1]]) %in% c("<-", "=") && is.name(e[[2]])) as.character(e[[2]]) else ""
+  }
+  calls <- pd[pd$token == "SYMBOL_FUNCTION_CALL" & pd$text %in% names(wording_functions), ]
+  calls <- calls[order(calls$line1, calls$col1), ]
+  seen <- list()
+  for (i in seq_len(nrow(calls))) {
+    fn <- calls$text[i]
+    if (basename(f) == "conditions.R" && fn %in% c("stop", "warning", "message")) next
+    id <- pd$parent[pd$id == calls$parent[i]]
+    code <- utils::getParseText(pd, id)
+    e <- tryCatch(str2lang(code), error = function(err) NULL)
+    if (is.null(e)) next
+    a <- as.list(e)[-1]
+    nm <- names(a) %||% rep("", length(a))
+    if (startsWith(fn, "slice_")) {
+      what <- if ("what" %in% nm) a$what else a[[which(nm == "")[1]]]
+      hint <- if ("hint" %in% nm) a$hint else if (sum(nm == "") > 1) a[[which(nm == "")[2]]] else NULL
+    } else {
+      what <- as.call(c(as.name("paste0"), a[!nm %in% c("call.", "domain", "immediate.", "appendLF")]))
+      hint <- NULL
     }
-    calls <- pd[pd$token == "SYMBOL_FUNCTION_CALL" & pd$text %in% names(wording_functions), ]
-    calls <- calls[order(calls$line1, calls$col1), ]
-    seen <- list()
-    for (i in seq_len(nrow(calls))) {
-      fn <- calls$text[i]
-      if (basename(f) == "conditions.R" && fn %in% c("stop", "warning", "message")) next
-      id <- pd$parent[pd$id == calls$parent[i]]
-      code <- utils::getParseText(pd, id)
-      e <- tryCatch(str2lang(code), error = function(err) NULL)
-      if (is.null(e)) next
-      a <- as.list(e)[-1]
-      nm <- names(a) %||% rep("", length(a))
-      if (startsWith(fn, "slice_")) {
-        what <- if ("what" %in% nm) a$what else a[[which(nm == "")[1]]]
-        hint <- if ("hint" %in% nm) a$hint else if (sum(nm == "") > 1) a[[which(nm == "")[2]]] else NULL
-      } else {
-        what <- as.call(c(as.name("paste0"), a[!nm %in% c("call.", "domain", "immediate.", "appendLF")]))
-        hint <- NULL
-      }
-      fun <- owner(calls$line1[i])
-      if (!nzchar(fun)) fun <- "(top level)"
-      seen[[fun]] <- (seen[[fun]] %||% 0) + 1
-      what <- wording_template(what)
-      hint <- wording_template(hint)
-      rows[[length(rows) + 1]] <- list(
-        key = sprintf("%s:%s#%d", basename(f), fun, seen[[fun]]),
-        fn = fn, kind = unname(wording_functions[fn]), file = paste0("R/", basename(f)),
-        line = calls$line1[i], what = what, hint = hint, code = code,
-        fingerprint = substr(digest::digest(paste(what, hint %||% "", sep = "\n"), algo = "sha256", serialize = FALSE), 1, 12)
-      )
-    }
+    fun <- owner(calls$line1[i])
+    if (!nzchar(fun)) fun <- "(top level)"
+    seen[[fun]] <- (seen[[fun]] %||% 0) + 1
+    what <- wording_template(what)
+    hint <- wording_template(hint)
+    rows[[length(rows) + 1]] <- list(
+      key = sprintf("%s:%s#%d", basename(f), fun, seen[[fun]]),
+      fn = fn, kind = unname(wording_functions[fn]), file = paste0("R/", basename(f)),
+      line = calls$line1[i], what = what, hint = hint, code = code,
+      fingerprint = substr(digest::digest(paste(what, hint %||% "", sep = "\n"), algo = "sha256", serialize = FALSE), 1, 12)
+    )
   }
   rows
 }

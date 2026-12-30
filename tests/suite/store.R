@@ -252,9 +252,10 @@ keep_approved_views <- function(id, paths) {
   invisible(to)
 }
 
-# What the review page shows for each output.
-review_page_data <- function(paths = suite_paths()) {
+# What the review page shows for each output, or just for those in `ids`.
+review_page_data <- function(paths = suite_paths(), ids = NULL) {
   records <- review_records(paths)
+  if (!is.null(ids)) records <- records[ids]
   lapply(stats::setNames(names(records), names(records)), function(id) {
     rec <- records[[id]]
     ext <- if (is.null(rec$type)) "png" else output_type(rec$type)$format

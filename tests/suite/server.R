@@ -53,6 +53,21 @@ view_url <- function(file, paths) {
 
 read_json_or_null <- function(file) if (file.exists(file)) jsonlite::read_json(file) else NULL
 
+# What the page holds for each output, or just for those in `ids`.
+page_outputs <- function(paths, ids = NULL) {
+  unname(lapply(review_page_data(paths, ids), function(o) {
+    o$states <- lapply(seq_len(nrow(o$states)), function(i) list(
+      name = o$states$name[i],
+      url = view_url(o$states$file[i], paths),
+      approved_url = view_url(o$states$approved_file[i], paths)
+    ))
+    o$live <- view_url(o$live, paths)
+    o$parts <- as.list(o$parts)
+    o[c("form", "approved_form")] <- NULL
+    o
+  }))
+}
+
 # Everything the page draws, read fresh on every request so a re-run or an
 # agent decision shows on reload.
 review_api_data <- function(paths, inventory_file, case_dir, wording_dir = "R",
@@ -67,21 +82,10 @@ review_api_data <- function(paths, inventory_file, case_dir, wording_dir = "R",
   } else {
     inventory_error <- paste("No behaviour inventory yet at", inventory_file)
   }
-  outputs <- unname(lapply(review_page_data(paths), function(o) {
-    o$states <- lapply(seq_len(nrow(o$states)), function(i) list(
-      name = o$states$name[i],
-      url = view_url(o$states$file[i], paths),
-      approved_url = view_url(o$states$approved_file[i], paths)
-    ))
-    o$live <- view_url(o$live, paths)
-    o$parts <- as.list(o$parts)
-    o[c("form", "approved_form")] <- NULL
-    o
-  }))
   root <- dirname(paths$state)
   list(
     meta = list(commit = git_commit(), generated = now_stamp(), inventory_file = inventory_file),
-    outputs = outputs,
+    outputs = page_outputs(paths),
     cases = case_index(case_dir, inventory),
     inventory = inventory,
     inventory_error = inventory_error,
@@ -208,6 +212,8 @@ condition_forms <- function(paths) {
          function(f) paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n"))
 }
 
+# Answers with the decided output as the page holds it, so the page needn't
+# load everything again to move on.
 decide_request <- function(req, paths) {
   refused <- refuse_foreign(req)
   if (!is.null(refused)) return(refused)
@@ -216,7 +222,7 @@ decide_request <- function(req, paths) {
                                body$fingerprint %||% "", paths),
                   error = function(e) e)
   if (inherits(res, "error")) return(respond_json(list(error = conditionMessage(res)), 409))
-  respond_json(list(ok = TRUE, status = res$status))
+  respond_json(list(ok = TRUE, status = res$status, output = page_outputs(paths, body$id)[[1]]))
 }
 
 review_app <- function(paths = suite_paths(), page_dir = "tests/suite/page",

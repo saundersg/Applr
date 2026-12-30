@@ -222,19 +222,27 @@ case_situations <- function(file) {
 }
 
 situation_list <- function(case_dir, pattern = "^test-case_num_.*\\.R$") {
-  lapply(list.files(case_dir, pattern = pattern, full.names = TRUE), case_situations)
+  lapply(list.files(case_dir, pattern = pattern, full.names = TRUE),
+         function(f) once_per_version("situations", f, case_situations))
 }
 
 # What a case checks, for the list on the review page: the `checks` line of
 # each judged output, then the description of each test, with its code. Empty
 # for a case whose outputs still have a `purpose` instead.
-case_checks <- function(file) {
-  outputs <- Filter(function(o) nzchar(o$checks), case_outputs(file))
+case_checks <- function(file, outputs = case_outputs(file)) {
+  outputs <- Filter(function(o) nzchar(o$checks), outputs)
   if (!length(outputs)) return(list())
   c(unname(Map(function(name, o) list(kind = "output", text = o$checks, output = name),
                names(outputs), outputs)),
     lapply(case_situations(file)$tests,
            function(t) list(kind = "test", text = t$sentence, code = t$code)))
+}
+
+# Everything case_index() reads from the case file itself.
+read_case <- function(file) {
+  outputs <- case_outputs(file)
+  list(covers = case_covers(file), heading = case_situations(file)$heading,
+       checks = case_checks(file, outputs), outputs = outputs)
 }
 
 # One record per case file: the IDs it cites, any the inventory doesn't
@@ -246,13 +254,13 @@ case_index <- function(case_dir, inventory) {
   family <- vapply(inventory$entries, `[[`, "", "family")
   files <- list.files(case_dir, pattern = "^test-case_.*\\.R$", full.names = TRUE)
   lapply(files, function(f) {
-    cites <- case_covers(f)
+    case <- once_per_version("case", f, read_case)
+    cites <- case$covers
     known <- match(cites[cites %in% ids], ids)
     first <- c(known[!shared[known]], known)[1]
     list(name = case_name(f), file = basename(f), covers = as.list(cites),
          unknown = as.list(setdiff(cites, ids)),
          family = if (is.na(first)) "not in the inventory" else family[first],
-         heading = case_situations(f)$heading, checks = case_checks(f),
-         outputs = case_outputs(f))
+         heading = case$heading, checks = case$checks, outputs = case$outputs)
   })
 }

@@ -74,7 +74,9 @@ signed off. An agent approval keeps nothing.
 `127.0.0.1:7654`; pass a port to change it) and opens the page. From an R
 session, `source("tests/suite/review.R")` leaves it running in the background
 until `stop_review_server()`. The page re-reads the review state on every
-load, so a re-run or an agent decision shows on refresh.
+load, so a re-run or an agent decision shows on refresh. A decision updates only
+the output it's about. Case files and `R/` are parsed again only when their contents
+change (`memo.R`), because parsing them all takes many seconds.
 
 - The suite overview (tiles by family, coloured by status, with a shared background for those from
   one case file; hover one for its title) is the default view, unless the link names an output. The sidebar

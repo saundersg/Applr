@@ -610,7 +610,8 @@ async function decide(decision, note) {
     ui.done++; ui.rejecting = false; ui.draft = "";
     delete forms[o.id];
     setSkipped(ui.skipped.filter(id => id !== o.id));
-    await load();
+    // Only this output changed; loading everything again takes seconds.
+    OUT[o.id] = j.output;
     const next = yourQueue()[0];
     if (next) ui.sel = next;
     syncUrl();

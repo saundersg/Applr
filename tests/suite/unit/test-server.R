@@ -49,6 +49,8 @@ test_that("a decision from the page is checked and written to the decisions file
                   origin = "http://127.0.0.1:7654")
   expect_equal(res$status, 200L)
   expect_equal(json_body(res)$status, "Human approved")
+  # The page shows this in place of its copy, so it must be what a reload gives.
+  expect_equal(json_body(res)$output, json_body(call_app(s$app, "/api/data"))$outputs[[1]])
   expect_equal(read_decisions(s$paths)[[1]]$decision, "approve")
   again <- call_app(s$app, "/api/decide", method = "POST", body = decide_body(decision = "approve", fingerprint = s$fp))
   expect_equal(again$status, 409L)
@@ -92,4 +94,17 @@ test_that("nothing outside the page and view folders is served", {
 test_that("deep links name one output or one page", {
   expect_equal(review_url(id, port = 7000), "http://127.0.0.1:7000/?output=single_predictor_line%2Fplot")
   expect_equal(review_url(view = "overview", port = 7000), "http://127.0.0.1:7000/?view=overview")
+})
+
+test_that("a case file is parsed again only when its contents change", {
+  file <- tempfile(fileext = ".R")
+  reads <- 0
+  read <- function(f) { reads <<- reads + 1; readLines(f) }
+  writeLines("x <- 1", file)
+  expect_equal(once_per_version("test", file, read), "x <- 1")
+  expect_equal(once_per_version("test", file, read), "x <- 1")
+  expect_equal(reads, 1)
+  writeLines("x <- 2", file)
+  expect_equal(once_per_version("test", file, read), "x <- 2")
+  expect_equal(reads, 2)
 })
