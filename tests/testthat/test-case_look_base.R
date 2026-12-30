@@ -9,12 +9,12 @@ covers("slice_2d.plot-labels", "slice_2d.ylim-covers-band", "slice_2d.graphical-
 
 judged_output("slice_2d_default", function() slice_2d(logged), type = "base_graphics",
               title = "slice_2d() defaults",
-              checks = "Given only a model, slice_2d() picks the x-axis, holds the rest at their means, and draws a log(mpg) model as a curve in mpg.")
+              checks = "Given only a model, slice_2d() picks the x-axis, holds the rest at their means, and draws the line as a curve in the response's original units.")
 judged_output("slice_2d_styled", function() {
-  slice_2d(logged, x_axis = "hp", disp = 250, n = 150, col = "blue", lwd = 2, interval = "prediction")
+  slice_2d(logged, x_axis = "hp", disp = 75, n = 150, col = "blue", lwd = 2, interval = "prediction")
 }, type = "base_graphics",
               title = "Styled slice_2d()",
-              checks = "You can choose the x-axis, the held values, the line's style and a ribbon, and the y-axis stretches to fit the ribbon.")
+              checks = "You can choose the x-axis, the held values, the line's style and a ribbon, and the y-axis stretches past the data to fit the ribbon.")
 judged_output("add_slice_2d_overlay", function() {
   plot(mpg ~ disp, data = mtcars)
   add_slice_2d(logged, hp = min(mtcars$hp), col = "blue")
@@ -26,11 +26,17 @@ judged_output("add_slice_2d_overlay", function() {
 test_that("With a ribbon, the y-axis is tall enough to show all of it.", {
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
-  suppressMessages(slice_2d(logged, x_axis = "hp", disp = 250, interval = "prediction"))
-  prep <- prepare_slice_data(logged, "hp", 100, TRUE, "prediction", list(disp = 250))
-  usr <- graphics::par("usr")
-  expect_lte(usr[3], min(prep$line$lwr))
-  expect_gte(usr[4], max(prep$line$upr))
+  band_at <- function(disp) {
+    slice_2d(logged, x_axis = "hp", disp = disp, interval = "prediction")
+    prepare_slice_data(logged, "hp", 100, TRUE, "prediction", list(disp = disp))$line
+  }
+  # One ribbon that rises above every data point, and one that drops below.
+  high <- band_at(75)
+  expect_gt(max(high$upr), max(mtcars$mpg))
+  expect_gte(graphics::par("usr")[4], max(high$upr))
+  low <- band_at(450)
+  expect_lt(min(low$lwr), min(mtcars$mpg))
+  expect_lte(graphics::par("usr")[3], min(low$lwr))
 })
 
 test_that("The caption lists held values to 1 decimal, and is empty when nothing is held.", {

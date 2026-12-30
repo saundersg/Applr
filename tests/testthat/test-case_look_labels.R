@@ -45,7 +45,7 @@ judged_output("group_names", group_names,
               checks = "When only colour tells the lines apart, labels name the group.")
 judged_output("colour_by_group", colour_by_group,
               title = "Labels in colour",
-              checks = "When you choose values too, labels show those instead, in their line's colour.")
+              checks = "When predict_vars sets values, labels show those values instead of the group, in their line's colour.")
 judged_output("facets", facets,
               title = "Labels in facets",
               checks = "In a faceted plot, every panel has its own labels.")

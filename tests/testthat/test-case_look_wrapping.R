@@ -13,6 +13,7 @@ full_flush <- iris_plot + theme(plot.margin = margin(5, 240, 5, 5)) + geom_slice
 short_flush <- iris_plot + theme(plot.margin = margin(5, 280, 5, 5)) + geom_slice_subtitle()
 too_narrow <- iris_plot + theme(plot.margin = margin(5, 325, 5, 5)) + geom_slice_subtitle()
 caption <- iris_plot + geom_slice_caption()
+narrow_caption <- iris_plot + theme(plot.margin = margin(5, 350, 5, 5)) + geom_slice_caption()
 dev.off()
 
 covers("geom_slice_subtitle.readable", "geom_slice_caption.no-indent-right-aligned",
@@ -40,6 +41,9 @@ judged_output("too_narrow", too_narrow,
 judged_output("caption", caption,
               title = "Wrapped caption",
               checks = "A caption wraps the same way, but right-aligned and never indented.")
+judged_output("narrow_caption", narrow_caption,
+              title = "Caption on a very narrow plot",
+              checks = "When nothing fits a caption, full names stay, and long lines run past the left edge, where they can be cut off.")
 
 lines_at <- function(..., plot = iris_plot) {
   strsplit(subtitle_of(suppressMessages(plot + geom_slice_subtitle(...))), "\n", fixed = TRUE)[[1]]

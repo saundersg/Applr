@@ -1776,17 +1776,17 @@
     "status": "Agent approved"
   },
   "look_base/slice_2d_styled": {
-    "agent_note": "x_axis = hp, disp held at 250, a thick blue line and a translucent blue prediction band; the y-axis covers the band, the caption says disp: 250.",
+    "agent_note": "Held disp moved from 250 to 75, so the prediction ribbon reaches about 37 mpg, above the highest point (33.9), and the y-axis visibly stretches to fit it. The numeric test beside it had the same gap and now checks a ribbon above the data and one below it.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:28-0700",
+    "when": "2026-12-30T13:02:37-0700",
     "case": "look_base",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "318076f88f02",
+    "fingerprint": "1531702c6338",
     "parts": {
-      "main": "318076f88f02"
+      "main": "1531702c6338"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1895,7 +1895,11 @@
     "case": "look_exact_fit",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "front", "side"],
+    "states": [
+      "default",
+      "front",
+      "side"
+    ],
     "fingerprint": "d8698c50ddf6",
     "parts": {
       "figure": "5cf6283be727",
@@ -2381,6 +2385,22 @@
     "fingerprint": "dda0e1af2e46",
     "parts": {
       "main": "dda0e1af2e46"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/narrow_caption": {
+    "agent_note": "Matches the documented fallback: nothing fits, so full names stay with no indent. Unlike too_narrow, whose lines run off the right, a caption is right-aligned and runs off the left, so the two longest terms lose their sign and most of their coefficient. Please judge whether that is acceptable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:15:25-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ad2d91111add",
+    "parts": {
+      "main": "ad2d91111add"
     },
     "engine_version": "2.0",
     "status": "Agent approved"

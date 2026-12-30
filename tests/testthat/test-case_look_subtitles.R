@@ -39,7 +39,7 @@ judged_output("prepend_append", prepend_append,
               checks = "Text added with prepend goes before the first line, and with append after the last.")
 judged_output("brackets", brackets,
               title = "Chosen equation style",
-              checks = "With style = \"brackets\", factor terms use short names even when full ones would fit.")
+              checks = "With a style specified, the equation is written the way lm_equation() writes that style, even when the default would fit.")
 
 lines_of <- function(p, what = "subtitle") strsplit(annotation_of(p, what), "\n", fixed = TRUE)[[1]]
 held_in <- function(slice) lines_of(slice + geom_slice_subtitle(wrap = FALSE))[2]
