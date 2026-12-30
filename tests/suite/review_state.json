@@ -1839,6 +1839,88 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
+  "look_exact_fit/add_slice_2d": {
+    "agent_note": "All 18 added lines pass through the points of their own colour and symbol, and the legend matches. look_base overlays two slices at held values, with no points that belong to either.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:20-0700",
+    "case": "look_exact_fit",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "bacf33879762",
+    "parts": {
+      "main": "bacf33879762"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/autoplot": {
+    "agent_note": "All 18 waves pass through their points and are smooth between them, and the equation shows the round coefficients the data was made from. look_autoplot uses real data, where scatter would hide a small error.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:15-0700",
+    "case": "look_exact_fit",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "22175b46fd18",
+    "parts": {
+      "main": "22175b46fd18"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/geom_slice": {
+    "agent_note": "Every one of the 72 lines passes through its own points, in all 12 panels. look_composite_x shows one line and look_groups pins one or two predictors on noisy data; this pins four at once under a composite axis and sqrt(y), where a wrong pin would leave points visibly off their line.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:12-0700",
+    "case": "look_exact_fit",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "52f61afd1242",
+    "parts": {
+      "main": "52f61afd1242"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/scatter_3d": {
+    "agent_note": "The surface cuts each point in half from the default, front and side cameras. The widget_scatter_3d surfaces go through scattered data, so they could be slightly off, or have the axes swapped, without it being obvious.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:23-0700",
+    "case": "look_exact_fit",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "front", "side"],
+    "fingerprint": "d8698c50ddf6",
+    "parts": {
+      "figure": "5cf6283be727",
+      "presets": "ed823597472b",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/slice_2d": {
+    "agent_note": "The line follows every point through three bends, back-transformed from log(y). look_base's lines cross noisy data with a value held, so a small error there would not show.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:17-0700",
+    "case": "look_exact_fit",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "1652efc640f7",
+    "parts": {
+      "main": "1652efc640f7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
   "look_geom_slice/full_range": {
     "agent_note": "All three lines run from 1.6 to 7. Same check as before, now on the straight-line model group_ranges uses, so the two compare directly.",
     "rejection_note": "",
