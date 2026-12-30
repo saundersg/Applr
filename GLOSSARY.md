@@ -66,11 +66,11 @@ The only final review status. Only a person can grant it. An output is Human app
 A person's approval or rejection of one judged output at one fingerprint, with its note and date. Human decisions are kept apart from everything agents and the runner record, so no agent action can create one.
 
 **Inbox**:
-The review page's list of judged outputs waiting for a human decision: those an agent has approved at their current fingerprint. It is the maintainer's only route to Human approved.
+The review page's list of judged outputs waiting for a human decision: those an agent has approved at their current fingerprint. A Rejected output isn't in it, but the maintainer can still approve one from its own page.
 _Avoid_: Queue (in prose), "your turn" (the page's label for it)
 
 **Rejected**:
-A review status meaning a reviewer (agent or human) sent the output back. It carries a rejection note and holds until the code changes the fingerprint.
+A review status meaning a reviewer (agent or human) sent the output back. It carries a rejection note and holds until the code changes the fingerprint or a human approves the output.
 
 **Platform variant**:
 A Human approved output whose fingerprint differs on another operating system. Agent approval alone is enough for it, because a human has already judged the design.

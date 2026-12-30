@@ -34,7 +34,7 @@ review_transition <- function(state, event) {
     },
     agent_approve = { need_note(); need_status("Unreviewed"); keep("Agent approved") },
     agent_reject = { need_note(); need_status("Unreviewed"); keep("Rejected") },
-    human_approve = { need_status("Agent approved"); keep("Human approved") },
+    human_approve = { need_status(c("Agent approved", "Rejected")); keep("Human approved") },
     human_reject = { need_note(); need_status("Agent approved"); keep("Rejected") },
     agent_approve_variant = { need_note(); need_status("Human approved"); keep("Human approved") },
     fail(paste0("Unknown event type '", event$type, "'."))

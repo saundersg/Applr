@@ -90,4 +90,4 @@ test_that("The ribbon's edges are exactly the interval predict() gives.", {
 When you approve a new output, the note also says what it catches that its
 closest neighbour doesn't. If only the `checks` line of a Rejected output
 changed, the output stays Rejected, because its fingerprint is the same. Tell
-the maintainer instead.
+the maintainer, who can approve it from its page.

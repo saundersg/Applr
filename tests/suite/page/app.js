@@ -232,6 +232,7 @@ function notes(o) {
 function decisionBar(o) {
   const k = key(o);
   if (k === "agent") return `<p class="muted small">Waiting for an agent pass. Outputs come to you once an agent approves them.</p>`;
+  if (k === "rejected") return `<div class="decide"><button class="approve" data-act="approve" ${ui.busy ? "disabled" : ""}>Approve <kbd class="on-solid">a</kbd></button></div>`;
   if (k !== "you") return "";
   if (!ui.rejecting) return `<div class="decide"><button class="approve" data-act="approve" ${ui.busy ? "disabled" : ""}>Approve <kbd class="on-solid">a</kbd></button>
       <button class="reject" data-act="reject" ${ui.busy ? "disabled" : ""}>Send back… <kbd>r</kbd></button></div>`;
@@ -600,6 +601,7 @@ function render() {
 async function decide(decision, note) {
   const o = OUT[ui.sel];
   if (!o || ui.busy) return;
+  const queued = key(o) === "you";
   if (decision === "reject" && !note.trim()) { ui.error = "Sending back needs a note for the agent."; render(); return; }
   ui.busy = true; ui.error = null; render();
   try {
@@ -607,13 +609,14 @@ async function decide(decision, note) {
       body: JSON.stringify({ id: o.id, decision, note, fingerprint: o.fingerprint }) });
     const j = await r.json();
     if (!r.ok) { ui.error = j.error || "The server refused the decision."; return; }
-    ui.done++; ui.rejecting = false; ui.draft = "";
+    if (queued) ui.done++;
+    ui.rejecting = false; ui.draft = "";
     delete forms[o.id];
     setSkipped(ui.skipped.filter(id => id !== o.id));
     // Only this output changed; loading everything again takes seconds.
     OUT[o.id] = j.output;
     const next = yourQueue()[0];
-    if (next) ui.sel = next;
+    if (queued && next) ui.sel = next;  // one approved after being sent back stays open
     syncUrl();
   } catch (e) {
     ui.error = "Couldn't reach the review server: " + e.message;
@@ -632,14 +635,14 @@ function skip() {
 }
 
 function action(a) {
-  const mine = ui.view === "case" && OUT[ui.sel] && key(OUT[ui.sel]) === "you";
+  const k = ui.view === "case" && OUT[ui.sel] && key(OUT[ui.sel]), mine = k === "you";
   if (a === "toggle") { ui.collapsed = !ui.collapsed; render(); }
   if (a === "why") { ui.whyOpen = !ui.whyOpen; render(); }
   if (a === "case") go("case", ui.sel || yourQueue()[0] || null);
   if (a === "next") { const n = yourQueue()[0]; if (n) go("case", n); }
   if (a === "back" && history.state?.depth) history.back();
   if (a === "skip" && mine) skip();
-  if (a === "approve" && mine) decide("approve", "");
+  if (a === "approve" && (mine || k === "rejected")) decide("approve", "");
   if (a === "reject" && mine) { ui.rejecting = true; render(); }
   if (a === "confirm-reject" && mine) decide("reject", ui.draft);
   if (a === "cancel-reject") { ui.rejecting = false; ui.error = null; render(); }

@@ -171,6 +171,7 @@ Unreviewed       --agent reject  (note required)--> Rejected
 Agent approved   --human approve-->                 Human approved
 Agent approved   --human reject  (note)-->          Rejected
 Rejected         --code changes fingerprint-->      Unreviewed
+Rejected         --human approve-->                 Human approved
 Platform variant of Human approved --agent approve (note)--> Human approved for that platform
 ```
 

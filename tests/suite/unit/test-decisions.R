@@ -42,9 +42,17 @@ test_that("a human rejection needs a note, sets Rejected and holds against the a
   human_decide(id, "reject", "Title clipped.", s$fp, s$paths)
   rec <- review_records(s$paths)[[id]]
   expect_equal(c(rec$status, rec$rejection_note, rec$who), c("Rejected", "Title clipped.", "human"))
-  expect_error(human_decide(id, "approve", "", s$fp, s$paths), class = "review_transition_error")
   expect_error(agent_decide(id, "approve", "fine", s$paths), class = "review_transition_error")
   expect_length(read_decisions(s$paths), 1)
+})
+
+test_that("a human can approve what was sent back, without its fingerprint changing", {
+  s <- agent_approved()
+  human_decide(id, "reject", "Reword the check.", s$fp, s$paths)
+  human_decide(id, "approve", "", s$fp, s$paths)
+  expect_equal(review_records(s$paths)[[id]]$status, "Human approved")
+  expect_length(list_rejected(s$paths), 0)
+  expect_length(read_decisions(s$paths), 2)
 })
 
 test_that("the human can't decide on an output no agent has approved, or on a stale page", {

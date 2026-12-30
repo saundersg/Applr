@@ -35,7 +35,7 @@
   <tr><td><span class="pill s-agent">Unreviewed</span></td><td>New or changed; nobody has looked yet.</td><td>The runner, whenever a fingerprint is new.</td></tr>
   <tr><td><span class="pill s-you">Agent approved</span></td><td>An agent looked and wrote a note. Now waiting for you.</td><td>An agent, with <code>suite.R approve</code>. A note is required.</td></tr>
   <tr><td><span class="pill s-approved">Human approved</span></td><td>You approved this exact fingerprint. The only final status.</td><td>Only you, on this page.</td></tr>
-  <tr><td><span class="pill s-rejected">Rejected</span></td><td>Sent back with a note, until the code changes the fingerprint.</td><td>An agent (from Unreviewed) or you (from Agent approved). A note is required.</td></tr>
+  <tr><td><span class="pill s-rejected">Rejected</span></td><td>Sent back with a note, until the code changes the fingerprint or you approve it after all.</td><td>An agent (from Unreviewed) or you (from Agent approved). A note is required.</td></tr>
 </table>
 <p>You never see an output before an agent has approved it. Your decisions are kept in their own file, <code>human_decisions.json</code>, which only this page's server writes. A Claude Code hook stops agents from writing to it. A decision counts only for the fingerprint you judged: if the output changes, it's Unreviewed again, with nothing to undo.</p>
 

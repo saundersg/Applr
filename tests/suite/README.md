@@ -94,7 +94,9 @@ change (`memo.R`), because parsing them all takes many seconds.
 - *Skip* moves an item to the end of your queue (kept for the browser tab's
   session) and opens the next. *Back* returns to the last page visited, as the
   browser's own back button does.
-- Approve, or send back with a note (starter phrases offered). Keys: `j`/`k`
+- Approve, or send back with a note (starter phrases offered). A Rejected output
+  can still be approved from its own page, for when only its wording needed
+  changing and its fingerprint is the same. Keys: `j`/`k`
   next/previous in the queue, `a` approve, `r` send back, `Ctrl+Enter` send
   the note, `Esc` cancel, `s` swipe/side by side, `o` overview, `[` sidebar.
 - The wording page (`?view=wording`) lists every message in `R/`, one row
