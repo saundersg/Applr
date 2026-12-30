@@ -149,6 +149,17 @@ slice_annotation_text <- function(object, plot, fn_name, where) {
   if (is.null(candidates[[1]])) return(NULL)
   wrapped <- wrap_annotation_text(unlist(candidates), plot, where, object$wrap)
 
+  # Text cut off mid-term can read as a different equation: a caption that
+  # loses "- 0.44" from its left edge shows "8*x".
+  if (!wrapped$fits) {
+    slice_warn(
+      what = paste0(fn_name, "() cannot fit its ", where, ": even wrapped, its longest line ",
+                    "is wider than the space for it, so it may be cut off."),
+      hint = paste0(if (is.numeric(object$wrap)) "Use a larger `wrap`" else "Draw the plot wider",
+                    if (isTRUE(object$model)) ", or leave out the equation with 'model = FALSE'", ".")
+    )
+  }
+
   # Renaming the reader's factor levels to make room is not something to do
   # silently — say what was written, and how to ask for the other thing.
   if (wrapped$candidate != 1L) {
@@ -234,7 +245,8 @@ ggplot_add.slice_subtitle_spec <- function(object, plot, ...) {
 #'   `FALSE` leaves the text as one line per item, however far it runs off the
 #'   plot. A number is a width in inches to wrap to instead of measuring —
 #'   useful when the plot will be drawn at a size other than the current
-#'   device, as with `ggsave(width = )`.
+#'   device, as with `ggsave(width = )`. When a line can't be made to fit, a
+#'   warning says so.
 #'
 #' @returns An object that sets the plot subtitle when added to a ggplot.
 #'

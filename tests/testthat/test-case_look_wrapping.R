@@ -13,6 +13,7 @@ full_flush <- iris_plot + theme(plot.margin = margin(5, 240, 5, 5)) + geom_slice
 short_flush <- iris_plot + theme(plot.margin = margin(5, 280, 5, 5)) + geom_slice_subtitle()
 too_narrow <- iris_plot + theme(plot.margin = margin(5, 325, 5, 5)) + geom_slice_subtitle()
 caption <- iris_plot + geom_slice_caption()
+short_caption <- iris_plot + theme(plot.margin = margin(5, 320, 5, 5)) + geom_slice_caption()
 narrow_caption <- iris_plot + theme(plot.margin = margin(5, 350, 5, 5)) + geom_slice_caption()
 dev.off()
 
@@ -41,12 +42,16 @@ judged_output("too_narrow", too_narrow,
 judged_output("caption", caption,
               title = "Wrapped caption",
               checks = "A caption wraps the same way, but right-aligned and never indented.")
+judged_output("short_caption", short_caption,
+              title = "Caption with short names",
+              checks = "When full names no longer fit a caption, factor terms shorten, as in a subtitle.")
 judged_output("narrow_caption", narrow_caption,
               title = "Caption on a very narrow plot",
               checks = "When nothing fits a caption, full names stay, and long lines run past the left edge, where they can be cut off.")
 
 lines_at <- function(..., plot = iris_plot) {
-  strsplit(subtitle_of(suppressMessages(plot + geom_slice_subtitle(...))), "\n", fixed = TRUE)[[1]]
+  added <- suppressWarnings(suppressMessages(plot + geom_slice_subtitle(...)))
+  strsplit(subtitle_of(added), "\n", fixed = TRUE)[[1]]
 }
 # The spaces an indent is built from (pad_glyphs()).
 blank <- "^[ \u2002\u2009\u200a]+"
@@ -115,6 +120,14 @@ test_that("A wrapped caption has no indent on any line.", {
   lines <- strsplit(text, "\n", fixed = TRUE)[[1]]
   expect_gt(length(lines), 2)
   expect_false(any(grepl(blank, lines)))
+})
+
+test_that("A warning says so when nothing fits, and only then.", {
+  add <- function(...) suppressMessages(iris_plot + geom_slice_caption(...))
+  expect_no_warning(add(wrap = 5))    # full names fit
+  expect_no_warning(add(wrap = 2.2))  # only short names fit
+  expect_warning(add(wrap = 1), "cannot fit its caption")
+  expect_no_warning(add(wrap = FALSE))
 })
 
 test_that("Names never shorten when two factors would end up with the same label.", {

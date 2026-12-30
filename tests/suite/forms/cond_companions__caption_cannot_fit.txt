@@ -1,0 +1,7 @@
+warning
+geom_slice_caption() cannot fit its caption: even wrapped, its longest line is wider than the space for it, so it may be cut off.
+    Draw the plot wider, or leave out the equation with 'model = FALSE'.
+
+message
+Value for `Sepal.Width` not specified - Used mean: 3.057
+    To choose a slice, use 'predict_vars = list(Sepal.Width = 3.057)'.

@@ -1090,6 +1090,10 @@ shared:
         source: "wrap_annotation_line()"
         options: ["Numeric: wrap = 1 on a long interaction term."]
         test_type: text
+      - id: shared.annotation-wrap.nothing-fits
+        principle: When no layout fits, a warning says the text may be cut off and how to make room; wrap = FALSE never warns.
+        source: "slice_annotation_text(); wrap_annotation_text()"
+        test_type: condition
       - id: shared.annotation-wrap.invalid-style
         principle: An invalid style through ... warns and falls back to "prettier", but has already disabled the brackets fallback, so the subtitle can overflow.
         source: "for_devs/known_issues.Rmd (noted 2026-08-18)"

@@ -285,11 +285,12 @@ annotation_layouts <- function(styles, indent) {
 # the names out: the preferred style, no indent. Shortening the labels is not
 # offered as a consolation prize for a fit it did not achieve.
 #
-# Returns the text alongside WHICH candidate it came from, so the caller can
-# say so: a subtitle that quietly renames the reader's factor levels should
+# Returns the text alongside WHICH candidate it came from and whether it
+# `fits`, so the caller can say so: a subtitle that quietly renames the reader's factor levels should
 # mention that it did (slice_annotation_text()).
 wrap_annotation_text <- function(candidates, plot, element, wrap) {
-  unwrapped <- list(text = candidates[[1]], candidate = 1L)
+  # Text nobody measured counts as fitting: there is nothing to warn about.
+  unwrapped <- list(text = candidates[[1]], candidate = 1L, fits = TRUE)
   if (isFALSE(wrap)) return(unwrapped)
   with_measuring_device({
     avail <- if (is.numeric(wrap)) wrap else annotation_avail_width(plot, element)
@@ -306,6 +307,6 @@ wrap_annotation_text <- function(candidates, plot, element, wrap) {
     chosen <- if (any(!over)) which(!over)[1]
               else which(ladder$style == 1 & !ladder$indent)[1]
     list(text = paste(wrapped[[chosen]], collapse = "\n"),
-         candidate = ladder$style[chosen])
+         candidate = ladder$style[chosen], fits = any(!over))
   })
 }

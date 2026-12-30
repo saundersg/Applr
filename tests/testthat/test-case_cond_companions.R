@@ -14,7 +14,7 @@ two_models <- function(companion) function() {
 covers("geom_slice_text.arg-validation", "geom_slice_subtitle.arg-validation",
        "shared.companions.no-slice-layer", "shared.companions.different-models",
        "geom_slice_text.too-wide", "shared.annotation-wrap.brackets-message",
-       "shared.annotation-wrap.invalid-style")
+       "shared.annotation-wrap.invalid-style", "shared.annotation-wrap.nothing-fits")
 
 raises("text_style", function() geom_slice_text(style = "fancy"), "error", "`style` must be one of",
        purpose = "geom_slice_text() refuses an unknown `style` when the layer is created.")
@@ -62,6 +62,13 @@ raises("brackets_used", function() {
     geom_slice(m) + geom_slice_subtitle(wrap = 3.5)
 }, c("message", "message"), "Factor terms were shortened to fit the subtitle",
        purpose = "A subtitle too narrow for full factor names shortens them to [level] and says so, with how to keep the full names.")
+raises("caption_cannot_fit", function() {
+  m <- lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris)
+  ggplot2::ggplot(iris, ggplot2::aes(Petal.Length, Sepal.Length, colour = Species)) +
+    ggplot2::theme(plot.margin = ggplot2::margin(5, 325, 5, 5)) +
+    geom_slice(m) + geom_slice_caption()
+}, c("warning", "message"), "geom_slice_caption() cannot fit its caption",
+       purpose = "A caption on a plot too narrow for even its short names warns that it may be cut off, with how to make room.")
 raises("subtitle_bad_style", function() {
   base + geom_slice(model, predict_vars = list(hp = 100)) + geom_slice_subtitle(style = "fancy")
 }, "warning", '`style` must be one of "prettier", "brackets", "raw"',

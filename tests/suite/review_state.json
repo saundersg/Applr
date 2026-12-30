@@ -607,6 +607,22 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_companions/caption_cannot_fit": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-30T13:41:04-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "a39a8bbf7f2a",
+    "parts": {
+      "main": "a39a8bbf7f2a"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_companions/caption_no_slice": {
     "agent_note": "One warning with a copy-pasteable fix. Reads well.",
     "rejection_note": "",
@@ -2401,6 +2417,22 @@
     "fingerprint": "ad2d91111add",
     "parts": {
       "main": "ad2d91111add"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/short_caption": {
+    "agent_note": "Factor terms read [versicolor] and [virginica], every term is whole and inside the plot, and lines are right-aligned with no indent. Sits between the other two captions: full names fit in caption, nothing fits in narrow_caption.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:42:17-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "eb6990eaca0c",
+    "parts": {
+      "main": "eb6990eaca0c"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
