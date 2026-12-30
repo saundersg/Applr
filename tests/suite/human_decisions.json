@@ -271,5 +271,250 @@
     "decision": "approve",
     "note": "",
     "when": "2026-12-30T12:11:35-0700"
+  },
+  {
+    "id": "text_latex/simple",
+    "fingerprint": "b6af6591deea",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:18:46-0700"
+  },
+  {
+    "id": "text_latex/styles",
+    "fingerprint": "e3aaae045b02",
+    "decision": "reject",
+    "note": "Have 4 snippets, adding one for default. Then put style = \"prettier\" for the prettier version.",
+    "when": "2026-12-30T12:21:57-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/equations",
+    "fingerprint": "9c649e04a75f",
+    "decision": "reject",
+    "note": "Have 4 snippets, adding one for default. Then put style = \"prettier\" for the prettier version.",
+    "when": "2026-12-30T12:23:13-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/factor_in_formula",
+    "fingerprint": "f36328aea07b",
+    "decision": "reject",
+    "note": "`factor()` should only show for the raw style. For other styles, it should take the content inside `factor`. Show the other styles, and if it isn't the case that `factor` is removed, that will need to change in the code.",
+    "when": "2026-12-30T12:29:30-0700"
+  },
+  {
+    "id": "look_labels/colour_by_group",
+    "fingerprint": "523905a21dff",
+    "decision": "reject",
+    "note": "\"When you choose values too\" is an odd wording. I think what it's saying is when values are specified that aren't already colored or faceted by? If I understand that wrong (by how it presents in the code or documentation) then let me know in chat.",
+    "when": "2026-12-30T12:32:23-0700"
+  },
+  {
+    "id": "look_labels/default",
+    "fingerprint": "b500c20ee1a7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:33:29-0700"
+  },
+  {
+    "id": "look_labels/value_style",
+    "fingerprint": "0115e124e3db",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:35:39-0700"
+  },
+  {
+    "id": "look_labels/legend_style",
+    "fingerprint": "af120ff09404",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:36:31-0700"
+  },
+  {
+    "id": "look_labels/group_names",
+    "fingerprint": "545c1b743e00",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:37:36-0700"
+  },
+  {
+    "id": "look_labels/facets",
+    "fingerprint": "ce7baf8a0d63",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:39:18-0700"
+  },
+  {
+    "id": "look_labels/left_offset",
+    "fingerprint": "3ffb6040229f",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:40:14-0700"
+  },
+  {
+    "id": "look_labels/manual_hjust",
+    "fingerprint": "4b4e9616449b",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:40:54-0700"
+  },
+  {
+    "id": "look_labels/no_expand",
+    "fingerprint": "b9713623f67e",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:41:32-0700"
+  },
+  {
+    "id": "look_subtitles/brackets",
+    "fingerprint": "bef584f8d4f4",
+    "decision": "reject",
+    "note": "Phrase this test more generally: \"With style specified,\" and say it comes from lm_equation (clarifying any style could be used)",
+    "when": "2026-12-30T12:55:07-0700"
+  },
+  {
+    "id": "look_subtitles/default",
+    "fingerprint": "42d5721e04d8",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:57:07-0700"
+  },
+  {
+    "id": "look_subtitles/band",
+    "fingerprint": "8464d264bf63",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:58:43-0700"
+  },
+  {
+    "id": "look_subtitles/chosen_values",
+    "fingerprint": "a422eca685f9",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:00:12-0700"
+  },
+  {
+    "id": "look_subtitles/no_equation",
+    "fingerprint": "efe9c58823d7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:00:54-0700"
+  },
+  {
+    "id": "look_subtitles/prepend_append",
+    "fingerprint": "9e683d8ab679",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:01:23-0700"
+  },
+  {
+    "id": "look_wrapping/caption",
+    "fingerprint": "3bd3f8a3d6ea",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:06:53-0700"
+  },
+  {
+    "id": "look_base/slice_2d_styled",
+    "fingerprint": "1531702c6338",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:15:54-0700"
+  },
+  {
+    "id": "look_wrapping/full_flush",
+    "fingerprint": "ce48ac3d1ffe",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:16:27-0700"
+  },
+  {
+    "id": "look_wrapping/full_indent",
+    "fingerprint": "dda0e1af2e46",
+    "decision": "reject",
+    "note": "The test looks good, there's something wrong, I think, with the output. When indenting was originally tested, the Claude Code agent zoomed in real close, and the alignment was nearly pixel perfect. This looks visibly off at a distance. Has the code regressed, or was its previous test imperfect? Maybe it displayed the plot in a different way?",
+    "when": "2026-12-30T13:18:41-0700"
+  },
+  {
+    "id": "look_wrapping/short_flush",
+    "fingerprint": "7b617bc805d0",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:19:03-0700"
+  },
+  {
+    "id": "look_wrapping/short_indent",
+    "fingerprint": "1d223d73afbb",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:19:25-0700"
+  },
+  {
+    "id": "look_wrapping/too_narrow",
+    "fingerprint": "084c2397d857",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:20:01-0700"
+  },
+  {
+    "id": "text_equations/transformed",
+    "fingerprint": "e815c1cd9d41",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:21:29-0700"
+  },
+  {
+    "id": "text_equations/unusual_models",
+    "fingerprint": "be292c3637b7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:22:19-0700"
+  },
+  {
+    "id": "text_latex/styles",
+    "fingerprint": "6b72e9a17d0a",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:22:41-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/equations",
+    "fingerprint": "622eff431561",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:22:51-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/factor_in_formula",
+    "fingerprint": "323d5a92a249",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:23:56-0700"
+  },
+  {
+    "id": "look_subtitles/brackets",
+    "fingerprint": "bef584f8d4f4",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:29:50-0700"
+  },
+  {
+    "id": "look_labels/colour_by_group",
+    "fingerprint": "523905a21dff",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:30:14-0700"
+  },
+  {
+    "id": "look_base/slice_2d_default",
+    "fingerprint": "9c767956c707",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:31:16-0700"
+  },
+  {
+    "id": "look_wrapping/narrow_caption",
+    "fingerprint": "ad2d91111add",
+    "decision": "reject",
+    "note": "Test is great, presents a potential problem in the code, let's talk through solutions.",
+    "when": "2026-12-30T13:32:05-0700"
   }
 ]
