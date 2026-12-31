@@ -1,10 +1,10 @@
 {
-  "when": "2026-11-13T20:04:34+0000",
-  "commit": "d7cae02",
-  "code": "48bd440e42778bc6f52c4c88e5ccb8e6",
-  "tests": 78,
+  "when": "2026-12-31T19:51:39+0000",
+  "commit": "99492eb",
+  "code": "6708012428651424be46c0117355157b",
+  "tests": 102,
   "full": false,
-  "caught": 43,
+  "caught": 45,
   "breaks": [
     {
       "name": "A changed fingerprint keeps its status",
@@ -254,7 +254,7 @@
       "file": "server.R",
       "caught": true,
       "caught_by": [
-        "test-decisions.R: a human rejection needs a note, sets Rejected and holds against the agent"
+        "test-decisions.R: the human can't decide on an output no agent has approved, or on a stale page"
       ],
       "crashed": false
     },
@@ -299,25 +299,16 @@
       "file": "server.R",
       "caught": true,
       "caught_by": [
-        "test-server.R: nothing outside the page and view folders is served"
+        "test-server.R: R's own KaTeX is served for typesetting LaTeX, and nothing beside it"
       ],
       "crashed": false
     },
     {
-      "name": "An inventory ID used twice is accepted",
-      "file": "inventory.R",
+      "name": "Automatic checks are left out of a case's checks",
+      "file": "cases.R",
       "caught": true,
       "caught_by": [
-        "test-inventory.R: an inventory with a reused ID, a missing principle or a bad ID is refused"
-      ],
-      "crashed": false
-    },
-    {
-      "name": "covers() inside a test block is missed",
-      "file": "inventory.R",
-      "caught": true,
-      "caught_by": [
-        "test-inventory.R: covers() is read from anywhere in a case file, without running it"
+        "test-cases.R: a case's checks are its outputs' lines, then its tests' descriptions"
       ],
       "crashed": false
     },
@@ -380,7 +371,7 @@
       "file": "check.R",
       "caught": true,
       "caught_by": [
-        "test-check.R: the release check accepts Human approved and its platform variants only"
+        "test-check.R: wording's review status counts on neither CI nor the release check, but its case must pass"
       ],
       "crashed": false
     },
@@ -390,6 +381,33 @@
       "caught": true,
       "caught_by": [
         "test-check.R: the release audit compares fresh views with those kept at approval"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A wording tick still counts after the wording changed",
+      "file": "wording.R",
+      "caught": true,
+      "caught_by": [
+        "test-wording.R: a tick counts until the wording changes, which shows what was ticked"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A tick on wording that changed since the page loaded is accepted",
+      "file": "wording.R",
+      "caught": true,
+      "caught_by": [
+        "test-wording.R: a tick on stale wording, an unknown site or an unknown mark is refused"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The release check sees no unticked wording",
+      "file": "wording.R",
+      "caught": true,
+      "caught_by": [
+        "test-wording.R: a tick counts until the wording changes, which shows what was ticked"
       ],
       "crashed": false
     }
