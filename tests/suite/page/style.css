@@ -107,8 +107,13 @@ details > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 .tile { width: 22px; height: 22px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; }
 .t-approved { background: var(--t-approved); } .t-you { background: var(--t-you); } .t-agent { background: var(--t-agent); } .t-rejected { background: var(--t-rejected); }
 .tile.dim { opacity: .15; } .tile:hover { border-color: var(--ink); }
-#tip { position: fixed; z-index: 8; max-width: 360px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
+#tip { position: fixed; z-index: 8; margin: 0; max-width: 360px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
   box-shadow: 0 4px 14px rgb(0 0 0 / .18); pointer-events: none; overflow-wrap: anywhere; font-size: 13px; }
+.peek { width: 240px; aspect-ratio: 4 / 3; margin: 6px 0 4px; object-fit: contain; }
+#tip .about { width: 240px; line-height: 1.4; }
+/* Text outputs are pages, shown at three quarters size and cut off like a thumbnail. */
+div.peek { height: 110px; aspect-ratio: auto; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.peek iframe { width: 133.4%; height: 133.4%; border: 0; border-radius: 0; transform: scale(.75); transform-origin: 0 0; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 
 table { border-collapse: collapse; width: 100%; font-size: 13px; }

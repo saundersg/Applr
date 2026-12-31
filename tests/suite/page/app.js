@@ -350,14 +350,23 @@ function overview() {
     <div id="tip" hidden></div>`;
 }
 
+// A small look at an output's first state, or nothing when it has no view.
+function preview(o) {
+  const url = arr(o.states)[0]?.url;
+  if (!url) return "";
+  return /\.html?$/i.test(url) ? `<div class="peek"><iframe src="${esc(url)}" title=""></iframe></div>` : `<img class="peek" src="${esc(url)}" alt="">`;
+}
+
 // Shown at once, unlike a native title, and kept inside the window.
 function showTip(on) {
   const tip = document.getElementById("tip"), o = OUT[on.dataset.pick], at = on.getBoundingClientRect();
-  tip.innerHTML = !o ? `${esc(CASES[on.dataset.about]?.heading)}<div class="mono muted">${esc(on.dataset.about)}</div>` : `<b>${esc(titleOf(o))}</b><div class="small muted">${STATUS_LABEL[key(o)]}</div>${titleOf(o) === o.id ? "" : `<div class="mono muted">${esc(o.id)}</div>`}`;
+  tip.innerHTML = !o ? `${esc(CASES[on.dataset.about]?.heading)}<div class="mono muted">${esc(on.dataset.about)}</div>` : `<b>${esc(titleOf(o))}</b>${titleOf(o) === o.id ? "" : `<div class="mono muted">${esc(o.id)}</div>`}${preview(o)}<div class="about small muted">${esc(declared(o)?.checks)}</div>`;
   tip.hidden = false;
-  const below = at.bottom + 6, fits = below + tip.offsetHeight <= innerHeight;
+  tip.style.left = 0;  // measured with room to spread out, not where it last was
+  const below = at.bottom + 20,  // leaves the file name under a tile in view
+    fits = below + tip.offsetHeight <= innerHeight;
   tip.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - tip.offsetWidth - 8))}px`;
-  tip.style.top = `${fits ? below : at.top - tip.offsetHeight - 6}px`;
+  tip.style.top = `${fits ? below : Math.max(8, at.top - tip.offsetHeight - 6)}px`;
 }
 
 // ---- suite health ----
