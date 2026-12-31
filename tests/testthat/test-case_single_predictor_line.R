@@ -1,4 +1,5 @@
 # CASE: single_predictor_line
+# GROUP: geom_slice()
 # geom_slice() at its simplest: one predictor, one line.
 
 set.seed(1)

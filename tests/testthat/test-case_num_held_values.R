@@ -1,4 +1,5 @@
 # CASE: num_held_values
+# GROUP: Several functions
 # Predictors the user names are held at the values given; several values
 # give one line per value, and several multi-value variables are crossed.
 

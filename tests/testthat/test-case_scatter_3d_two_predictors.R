@@ -1,4 +1,5 @@
 # CASE: scatter_3d_two_predictors
+# GROUP: scatter_3d()
 # scatter_3d() at its simplest: a flat surface over two predictors.
 
 model <- lm(mpg ~ wt + hp, data = mtcars)

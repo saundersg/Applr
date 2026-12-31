@@ -69,7 +69,7 @@ Discard by default, and say so in the log:
 - [ ] The dev docs (including `testing_revisions.md`) and `CLAUDE.md` have no references left to old case IDs or old suite paths, other than the `old-suite` tag. A repository search for `gs_`, `as_`, `ap_`, `s2_`, `sb_`, `gt_`, `le_`, `la_`, `cp_` and `tests/run.R` finds nothing.
   The review page prototype in `for_devs/prototypes/` mentions old case IDs, so it is exempt from this search.
 - [x] Remove the temporary Salvage audit page (`?view=salvage`): `tests/suite/salvage.R` and its entry in `load.R`, the `/api/salvage` routes in `server.R`, the view in `page/app.js` and `unit/test-salvage.R`.
-- [ ] Remove the protection of the audit's verdicts file, which was never created, from the hook, `.claude/settings.json` and `unit/test-hook.R`. For the maintainer: agents don't loosen their own permissions.
+- [x] Remove the protection of the audit's verdicts file, which was never created, from the hook, `.claude/settings.json` and `unit/test-hook.R`. For the maintainer: agents don't loosen their own permissions.
 - [ ] Ask the maintainer whether to keep or delete the `old-suite` tag, and the prototype.
 
 ## Guide

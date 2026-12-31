@@ -1,4 +1,5 @@
 # CASE: look_ribbons
+# GROUP: geom_slice()
 # The ribbons interval = "confidence" and interval = "prediction" add to a line.
 
 model <- lm(hwy ~ displ + I(displ^2), data = mpg)

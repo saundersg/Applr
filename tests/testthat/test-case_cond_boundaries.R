@@ -1,4 +1,5 @@
 # CASE: cond_boundaries
+# GROUP: Several functions
 # Conditions at the edges of what a model can show: a back-transform taken
 # outside its domain, an interval with no residual degrees of freedom, and
 # every entry point refusing a bad model or back_transform the same way.

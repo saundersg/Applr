@@ -1,4 +1,5 @@
 # CASE: cond_autoplot
+# GROUP: autoplot()
 # autoplot()'s refusals and the choices it announces.
 
 mpg <- ggplot2::mpg

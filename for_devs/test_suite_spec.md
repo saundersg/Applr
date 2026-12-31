@@ -191,7 +191,7 @@ An output's review status is derived from both files. A human approval for the c
 - **The numeric tests page** lists the numeric tests in plain words: each `num_` file's top comment as a heading, and each test's `# Title:` line and `test_that()` description, with its code one click away.
 
 **Review page.** A small local server started from R (httpuv) serves the review page and records decisions. Layout from the review page prototype (v2), with the item page, wording page and numeric tests page from the 2026-11-17 mockups (`for_devs/prototypes/PROTOTYPE_review_ui` on branch `claude/review-ui-prototypes-da94cc`, version A of each):
-- the suite overview (tiles by case file) is the default view (changed from the inbox at the Part B review, 2026-11-10; grouped by case file since 2026-12-30);
+- the suite overview (tiles by case file) is the default view (changed from the inbox at the Part B review, 2026-11-10; one row per function, with each case file a captioned block of tiles, since 2026-12-31);
 - a collapsible sidebar groups cases by review status, with search, and the inbox of Agent approved outputs heads it;
 - the page follows the system's light or dark setting;
 - an inbox item ("Stage") shows its title and behaviour line, then the agent's note in an orange box headed "Why it was made" or "Why it changed" (two lines until clicked), then the output large on the left (with swipe or side-by-side comparison when changed, or sampled states plus the live widget) and the user's code on the right, kept in view with Approve and Send back under it. Code details, Fingerprint, Serialised form, and Who and when open from buttons below;

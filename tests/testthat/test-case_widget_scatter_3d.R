@@ -1,4 +1,5 @@
 # CASE: widget_scatter_3d
+# GROUP: scatter_3d()
 # The 3D plots scatter_3d() makes of curved and twisted surfaces.
 
 cameras <- list(

@@ -47,6 +47,7 @@ model.
 
 ```r
 # CASE: look_ribbons
+# GROUP: geom_slice()
 # The ribbons interval = "confidence" and interval = "prediction" add to a line.
 
 model <- lm(hwy ~ displ, data = mpg)
@@ -65,6 +66,9 @@ test_that("The ribbon's edges are exactly the interval predict() gives.", {
 })
 ```
 
+- **Name the group** the file sits under on the suite overview: the function it
+  is about, or `Several functions`. `case_groups` in `tests/suite/cases.R` lists
+  them.
 - **Compare numbers with `expected_line()`**, choosing its inputs from the
   model and the plot. Values pasted from Applr's output only prove that it
   hasn't changed.

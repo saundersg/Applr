@@ -1,4 +1,5 @@
 # CASE: look_labels
+# GROUP: geom_slice_text()
 # The labels geom_slice_text() puts on the lines: what they say and where they sit.
 
 pdf(NULL, width = 8, height = 6)

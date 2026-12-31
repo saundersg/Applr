@@ -1,4 +1,5 @@
 # CASE: look_diagnose
+# GROUP: diagnose()
 # diagnose()'s three residual plots.
 
 judged_output("diagnose", function() diagnose(lm(dist ~ speed, data = cars)), type = "base_graphics",

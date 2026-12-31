@@ -1,4 +1,5 @@
 # CASE: look_autoplot
+# GROUP: autoplot()
 # The plot autoplot() makes from a model, and what you can change about it.
 
 pdf(NULL, width = 8, height = 6)

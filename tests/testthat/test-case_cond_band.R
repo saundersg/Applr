@@ -1,4 +1,5 @@
 # CASE: cond_band
+# GROUP: geom_slice()
 # A band that can't be resolved warns and the line is drawn without it; a
 # band over the data range says which range it used.
 

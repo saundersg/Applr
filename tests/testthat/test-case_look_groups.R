@@ -1,4 +1,5 @@
 # CASE: look_groups
+# GROUP: geom_slice()
 # How colour and facets choose the value each line is drawn at.
 
 model <- lm(hwy ~ displ * drv + cyl, data = mpg)

@@ -1,4 +1,5 @@
 # CASE: cond_validation
+# GROUP: geom_slice()
 # Arguments checked before any plot is built: the model, n, interval,
 # back_transform, full_range, color, a stray aes(), predict_vars and band. Each
 # call's conditions are judged as wording.

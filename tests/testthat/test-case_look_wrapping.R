@@ -1,4 +1,5 @@
 # CASE: look_wrapping
+# GROUP: geom_slice_subtitle() and geom_slice_caption()
 # How geom_slice_subtitle() and geom_slice_caption() fit a long equation to the
 # plot. The blank space on the right of a plot is a margin that narrows it.
 

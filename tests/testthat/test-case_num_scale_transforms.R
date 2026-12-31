@@ -1,4 +1,5 @@
 # CASE: num_scale_transforms
+# GROUP: geom_slice()
 # Transformed position scales: the grid is evenly spaced in panel units and
 # predicted at data-unit x, and predictions land in panel units.
 

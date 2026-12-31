@@ -1,4 +1,5 @@
 # CASE: num_back_transform
+# GROUP: Several functions
 # Predictions of a transformed response land on the plotted y-axis: inverted
 # for a raw axis, mapped for an axis expression, or as back_transform says.
 

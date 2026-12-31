@@ -1,4 +1,5 @@
 # CASE: cond_companions
+# GROUP: Several functions
 # Conditions from geom_slice_text(), geom_slice_subtitle() and
 # geom_slice_caption(): their arguments, no slice to describe, different
 # models, labels too wide, and shortened factor names.

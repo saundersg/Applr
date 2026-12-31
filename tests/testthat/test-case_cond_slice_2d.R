@@ -1,4 +1,5 @@
 # CASE: cond_slice_2d
+# GROUP: slice_2d() and add_slice_2d()
 # Conditions from the base graphics functions: the x-axis, data changed
 # since the fit, a slice outside the plot, no plot open, and the deprecated
 # xaxis argument.

@@ -1,4 +1,5 @@
 # CASE: text_latex
+# GROUP: lm_equation() and lm_latex()
 # Whether lm_latex() writes the same equation as lm_equation(), as LaTeX.
 
 judged_output("simple", c(

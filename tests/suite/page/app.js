@@ -330,25 +330,30 @@ function caseView() {
 }
 
 // ---- overview ----
+// The group a case file sits in already says what kind of output it holds.
+const shortName = name => name.replace(/^(look|text|widget)_/, "").replaceAll("_", " ");
+
 function overview() {
-  const byCase = {};
-  ids().forEach(id => (byCase[OUT[id].case] ||= []).push(id));
+  const byGroup = {};
+  ids().forEach(id => ((byGroup[CASES[OUT[id].case]?.group || "No group"] ||= {})[OUT[id].case] ||= []).push(id));
   const count = s => ids().filter(id => key(OUT[id]) === s).length;
   const f = ui.filter.toLowerCase();
   const tile = id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" aria-label="${esc(titleOf(OUT[id]))}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}" data-tip></div>`;
-  const rows = Object.entries(byCase).map(([name, list]) => `<div class="case-row"><b><span data-tip data-about="${esc(name)}" tabindex="0">${esc(name)}</span></b>
-    <div class="tiles">${list.map(tile).join("")}</div></div>`).join("");
+  const file = ([name, list]) => `<div class="case-file"><div class="tiles">${list.map(tile).join("")}</div>
+    <span data-tip data-about="${esc(name)}" tabindex="0">${esc(shortName(name))}</span></div>`;
+  const order = [...new Set([...arr(DATA.case_groups), ...Object.keys(byGroup)])].filter(g => byGroup[g]);
+  const rows = order.map(g => `<section class="case-group"><h3>${esc(g)}</h3><div class="case-files">${Object.entries(byGroup[g]).map(file).join("")}</div></section>`).join("");
   return `<div class="head"><h2>Suite overview</h2><button data-act="next" ${yourQueue().length ? "" : "disabled"}>Next needing me →</button></div>
     <div class="legend small muted">${GROUP_ORDER.map(s => `<span><i class="sw t-${s}"></i>${STATUS_LABEL[s]}: ${count(s)}</span>`).join("")}</div>
     <div>${rows || `<p class="muted">No judged outputs yet.</p>`}</div>
-    <p class="muted small">One tile per judged output, grouped by case file. Hover a file name to see what the case is about. Click a tile to open it; the sidebar search dims the rest. Message wording and numeric tests have their own pages.</p>
+    <p class="muted small">One tile per judged output. Tiles from one case file share a background, with the file's name below, and each row is a function the files are about. Hover a name to see its file and what the case is about. Click a tile to open it; the sidebar search dims the rest. Message wording and numeric tests have their own pages.</p>
     <div id="tip" hidden></div>`;
 }
 
 // Shown at once, unlike a native title, and kept inside the window.
 function showTip(on) {
   const tip = document.getElementById("tip"), o = OUT[on.dataset.pick], at = on.getBoundingClientRect();
-  tip.innerHTML = !o ? esc(CASES[on.dataset.about]?.heading) : `<b>${esc(titleOf(o))}</b><div class="small muted">${STATUS_LABEL[key(o)]}</div>${titleOf(o) === o.id ? "" : `<div class="mono muted">${esc(o.id)}</div>`}`;
+  tip.innerHTML = !o ? `${esc(CASES[on.dataset.about]?.heading)}<div class="mono muted">${esc(on.dataset.about)}</div>` : `<b>${esc(titleOf(o))}</b><div class="small muted">${STATUS_LABEL[key(o)]}</div>${titleOf(o) === o.id ? "" : `<div class="mono muted">${esc(o.id)}</div>`}`;
   tip.hidden = false;
   const below = at.bottom + 6, fits = below + tip.offsetHeight <= innerHeight;
   tip.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - tip.offsetWidth - 8))}px`;

@@ -1,4 +1,5 @@
 # CASE: base_slice_2d
+# GROUP: slice_2d() and add_slice_2d()
 # slice_2d() with one predictor on the x-axis and the other held at a value.
 
 model <- lm(mpg ~ wt + hp, data = mtcars)

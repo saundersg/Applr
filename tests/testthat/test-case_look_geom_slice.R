@@ -1,4 +1,5 @@
 # CASE: look_geom_slice
+# GROUP: geom_slice()
 # The line geom_slice() draws: how it looks and how far it reaches.
 
 model <- lm(hwy ~ displ * drv, data = mpg)

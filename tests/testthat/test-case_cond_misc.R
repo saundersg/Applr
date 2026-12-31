@@ -1,4 +1,5 @@
 # CASE: cond_misc
+# GROUP: Several functions
 # Conditions from the smaller functions: lm_equation()'s style, diagnose(),
 # and the deprecated drawit() and defunct geom_fit().
 

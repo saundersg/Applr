@@ -1,4 +1,5 @@
 # CASE: look_subtitles
+# GROUP: geom_slice_subtitle() and geom_slice_caption()
 # What geom_slice_subtitle() says about the slice, given the plot and its
 # arguments.
 

@@ -1,4 +1,5 @@
 # CASE: num_model_shapes
+# GROUP: Several functions
 # Less common model shapes and plot set-ups: exp and power
 # responses in both engines, an x-axis expression of one predictor, a factor
 # made inside the formula, `y ~ .`, two grouping aesthetics, a numeric facet,

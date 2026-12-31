@@ -1,4 +1,5 @@
 # CASE: text_equations
+# GROUP: lm_equation() and lm_latex()
 # Whether lm_equation() writes the right equation for the model.
 
 judged_output("simple", c(

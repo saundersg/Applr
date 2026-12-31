@@ -1,4 +1,5 @@
 # CASE: look_base
+# GROUP: slice_2d() and add_slice_2d()
 # The base graphics plots slice_2d() draws and add_slice_2d() adds to.
 
 logged <- lm(log(mpg) ~ disp + hp, data = mtcars)

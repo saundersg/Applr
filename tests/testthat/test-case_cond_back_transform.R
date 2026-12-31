@@ -1,4 +1,5 @@
 # CASE: cond_back_transform
+# GROUP: Several functions
 # What each engine says about a transformed response: geom_slice() announces
 # the back-transformation and warns when it can't do one; slice_2d() is
 # silent, except for an unformatted message when no inverse exists.

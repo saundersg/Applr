@@ -1,6 +1,14 @@
 # Reads the case files for the review page, without running them: what each
 # case is about, what it checks, and the code behind each judged output.
 
+# The groups the suite overview puts case files in, in its order. A case file
+# names its own on a `# GROUP:` line: the function it is about, or "Several
+# functions".
+case_groups <- c("geom_slice()", "geom_slice_text()",
+                 "geom_slice_subtitle() and geom_slice_caption()",
+                 "slice_2d() and add_slice_2d()", "autoplot()", "scatter_3d()",
+                 "lm_equation() and lm_latex()", "diagnose()", "Several functions")
+
 # Each judged output a case file declares, read without running it, keyed by
 # name: its `title`, `checks` and `purpose`, the top-level call that declares it
 # (`code`), and the top-level lines before that call it depends on (`setup`).
@@ -145,7 +153,8 @@ case_outputs <- function(file) {
 case_situations <- function(file) {
   lines <- readLines(file, warn = FALSE, encoding = "UTF-8")
   head <- sub("^#\\s?", "", lines[seq_len(match(FALSE, startsWith(lines, "#")) - 1)])
-  head <- head[!startsWith(head, "CASE:")]
+  group <- sub("^GROUP:\\s*", "", head[startsWith(head, "GROUP:")])
+  head <- head[!grepl("^(CASE|GROUP):", head)]
   parsed <- parse(file, keep.source = TRUE)
   tests <- list()
   for (i in seq_along(parsed)) {
@@ -158,7 +167,8 @@ case_situations <- function(file) {
       sentence = if (is.character(e[[2]])) e[[2]] else "",
       code = paste(as.character(attr(parsed, "srcref")[[i]]), collapse = "\n"))
   }
-  list(name = case_name(file), file = basename(file), heading = paste(head, collapse = " "), tests = tests)
+  list(name = case_name(file), file = basename(file), group = c(group, "")[1],
+       heading = paste(head, collapse = " "), tests = tests)
 }
 
 situation_list <- function(case_dir, pattern = "^test-case_num_.*\\.R$") {
@@ -181,12 +191,13 @@ case_checks <- function(file, outputs = case_outputs(file)) {
 # Everything case_index() reads from the case file itself.
 read_case <- function(file) {
   outputs <- case_outputs(file)
-  list(heading = case_situations(file)$heading,
+  about <- case_situations(file)
+  list(group = about$group, heading = about$heading,
        checks = case_checks(file, outputs), outputs = outputs)
 }
 
-# One record per case file, in name order: its top comment and checks, and
-# what case_outputs() reads of each output.
+# One record per case file, in name order: its group, top comment and checks,
+# and what case_outputs() reads of each output.
 case_index <- function(case_dir) {
   files <- list.files(case_dir, pattern = "^test-case_.*\\.R$", full.names = TRUE)
   lapply(files, function(f) c(list(name = case_name(f), file = basename(f)), once_per_version("case", f, read_case)))

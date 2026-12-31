@@ -1,4 +1,5 @@
 # CASE: look_composite_x
+# GROUP: geom_slice()
 # Lines on an x-axis that combines several predictors, such as x * x2.
 
 set.seed(123)

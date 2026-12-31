@@ -1,4 +1,5 @@
 # CASE: look_bands
+# GROUP: geom_slice()
 # Projection bands: one line per group widened into a band across another
 # predictor's values.
 

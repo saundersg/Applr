@@ -1,4 +1,5 @@
 # CASE: num_misc
+# GROUP: geom_slice()
 # Smaller computed outputs: raw variables recovered from transformed terms,
 # the raw StatSlice layer and a glm.
 

@@ -1,4 +1,5 @@
 # CASE: num_companions
+# GROUP: Several functions
 # Adding geom_slice_text(), geom_slice_subtitle() or geom_slice_caption()
 # touches no graphics device.
 

@@ -1,4 +1,5 @@
 # CASE: text_lm_equation_styles
+# GROUP: lm_equation() and lm_latex()
 # How lm_equation() labels factor terms in each style.
 
 model <- lm(Sepal.Length ~ Sepal.Width * Species, data = iris)

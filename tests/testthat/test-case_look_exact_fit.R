@@ -1,4 +1,5 @@
 # CASE: look_exact_fit
+# GROUP: Several functions
 # Precision you can check by eye, once per plot type. The data is made up so each
 # model fits it perfectly, and every predictor is visible, so nothing is held and
 # any gap between a point and its line is Applr's mistake.

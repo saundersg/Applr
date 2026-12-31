@@ -1,4 +1,5 @@
 # CASE: cond_build
+# GROUP: geom_slice()
 # Conditions geom_slice() raises once the plot is added or built: the plot's
 # data and axes, groupings that can't pin, and values the plot can't use.
 

@@ -1,4 +1,5 @@
 # CASE: condition_imputed_values
+# GROUP: geom_slice()
 # geom_slice() on a three-predictor model with nothing held: each unheld
 # predictor is imputed with a message, and the plot is still built. The
 # messages' wording is judged.

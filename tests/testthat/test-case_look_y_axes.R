@@ -1,4 +1,5 @@
 # CASE: look_y_axes
+# GROUP: geom_slice()
 # How the line of a log(mpg) model follows the plot's y-axis.
 
 model <- lm(log(mpg) ~ disp + hp, data = mtcars)

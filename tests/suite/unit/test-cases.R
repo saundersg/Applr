@@ -67,16 +67,21 @@ test_that("a case using checks has a line for every one of its outputs", {
   }
 })
 
-test_that("the case index names every case file and gives its opening comment", {
+test_that("the case index gives every case file's name, group and opening comment", {
   dir <- tempfile("case"); dir.create(dir)
-  writeLines(c("# CASE: b", "# What b is", "# about.", "", "1"), file.path(dir, "test-case_b.R"))
+  writeLines(c("# CASE: b", "# GROUP: autoplot()", "# What b is", "# about.", "", "1"), file.path(dir, "test-case_b.R"))
   writeLines("1", file.path(dir, "test-case_a.R"))
   writeLines("1", file.path(dir, "helper-a.R"))
   idx <- case_index(dir)
   expect_equal(vapply(idx, `[[`, "", "name"), c("a", "b"))
   expect_equal(vapply(idx, `[[`, "", "heading"), c("", "What b is about."))
+  expect_equal(vapply(idx, `[[`, "", "group"), c("", "autoplot()"))
 })
 
 test_that("every real case opens with a comment saying what it's about", {
   for (case in case_index(case_dir)) expect_true(nzchar(case$heading), label = case$file)
+})
+
+test_that("every real case names a group the overview knows", {
+  for (case in case_index(case_dir)) expect_true(case$group %in% case_groups, label = case$file)
 })

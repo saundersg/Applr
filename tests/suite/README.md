@@ -88,8 +88,10 @@ the background and open `http://127.0.0.1:7655`. It serves a throwaway copy of
 the review state, so you can approve and send back freely.
 
 - The suite overview is the default view, unless the link names an output. It has one
-  row per case file, with a tile per judged output, coloured by status. Hover a file name
-  for the comment that opens the file, or a tile for its title. The sidebar
+  row per group: each file's `# GROUP:` line, in the order of `case_groups` in `cases.R`.
+  In a row, each case file is a block of tiles, one per judged output, coloured by status,
+  with the file's name below it, less any `look_`, `text_` or `widget_`. Hover that name
+  for the full one and the comment that opens the file, or a tile for its title. The sidebar
   groups every output by status, with search; "your turn" is the inbox of
   Agent approved outputs.
   The page follows the system's light or dark setting.

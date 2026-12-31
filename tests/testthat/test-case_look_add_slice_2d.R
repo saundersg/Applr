@@ -1,4 +1,5 @@
 # CASE: look_add_slice_2d
+# GROUP: slice_2d() and add_slice_2d()
 # What add_slice_2d() can't notice: a plot that doesn't match the model. Base R
 # doesn't record what a plot shows, so as long as part of the line lands inside
 # the plot, it's drawn with no warning.

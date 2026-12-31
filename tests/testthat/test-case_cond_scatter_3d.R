@@ -1,4 +1,5 @@
 # CASE: cond_scatter_3d
+# GROUP: scatter_3d()
 # scatter_3d()'s refusals, and that a good model builds with no plotly
 # warnings.
 
