@@ -97,7 +97,7 @@ the review state, so you can approve and send back freely.
   for the full one and the comment that opens the file, or a tile for its title, a small
   preview of its first state and what it checks. The sidebar
   groups every output by status, with search; "your turn" is the inbox of
-  Agent approved outputs.
+  Agent approved outputs. Both follow the overview's order (`overviewOrder()` in `app.js`).
   The page follows the system's light or dark setting.
 - Each inbox item shows its `title` and what its case checks, the agent note ("Why it
   was made" or "Why it changed"), the output (an image with swipe or
@@ -111,7 +111,8 @@ the review state, so you can approve and send back freely.
   for viewing only and never fingerprinted. Code
   details, fingerprint, serialised form and who/when sit behind buttons.
 - *Skip* moves an item to the end of your queue (kept for the browser tab's
-  session) and opens the next. *Back* returns to the last page visited, as the
+  session) and opens the next. Approving or sending back moves on down the order too,
+  and reaches skipped items only once nothing else is left. *Back* returns to the last page visited, as the
   browser's own back button does.
 - Approve, or send back with a note (starter phrases offered). A Rejected output
   can still be approved from its own page, for when only its wording needed

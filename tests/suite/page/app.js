@@ -19,21 +19,35 @@ const ui = { view: "case", sel: null, collapsed: false, compare: "swipe", filter
   open: { you: true, rejected: true, agent: true, approved: false }, sessionTotal: null, done: 0, skipped: store.get("applr.skipped", []), error: null, busy: false };
 
 const key = o => STATUS_KEY[o.status] || "agent";
-// By case file, then in the order the case file declares them. One the file no
-// longer declares goes last.
-let PLACE = {};
-const place = id => PLACE[id] ?? Infinity;
-const byCase = (a, b) => {
-  const x = OUT[a].case, y = OUT[b].case;
-  if (x !== y) return x < y ? -1 : 1;
-  return place(a) === place(b) ? (a < b ? -1 : 1) : place(a) - place(b);
-};
-// Wording outputs are reviewed on the wording page, not in the inbox.
-const ids = () => Object.keys(OUT).filter(id => OUT[id].inbox !== false).sort(byCase);
+// Every output but wording, which has its own page, in the overview's order: by
+// group, then case file (most outputs first, which also leaves names wider than
+// their tiles at the end of a row; ties by name), then as the file declares them.
+let ORDER = [];
+const ids = () => ORDER;
+const groupOf = id => CASES[OUT[id].case]?.group || "No group";
+function overviewOrder() {
+  const shown = Object.keys(OUT).filter(id => OUT[id].inbox !== false).sort();
+  const groups = [...new Set([...arr(DATA.case_groups), ...shown.map(groupOf)])];
+  const size = {}, place = {};
+  shown.forEach(id => size[OUT[id].case] = (size[OUT[id].case] || 0) + 1);
+  arr(DATA.cases).forEach(c => Object.keys(c.outputs || {}).forEach((name, i) => place[`${c.name}/${name}`] = i));
+  const last = shown.length + Object.keys(place).length;  // for an output its file no longer declares
+  return shown.sort((a, b) => {
+    const x = OUT[a].case, y = OUT[b].case;
+    return groups.indexOf(groupOf(a)) - groups.indexOf(groupOf(b)) || size[y] - size[x]
+      || shortName(x).localeCompare(shortName(y)) || x.localeCompare(y) || (place[a] ?? last) - (place[b] ?? last);
+  });
+}
 // Skipped outputs wait at the end, in the order they were skipped.
 const yourQueue = () => {
   const q = ids().filter(id => key(OUT[id]) === "you");
   return [...q.filter(id => !ui.skipped.includes(id)), ...ui.skipped.filter(id => q.includes(id))];
+};
+// Where to go from `id`: on down the order, then back to the top, and to skipped
+// outputs only when nothing else is left.
+const nextFrom = id => {
+  const q = yourQueue().filter(x => x !== id), fresh = q.filter(x => !ui.skipped.includes(x));
+  return fresh.find(x => ORDER.indexOf(x) > ORDER.indexOf(id)) ?? fresh[0] ?? q[0];
 };
 const caseOf = o => CASES[o.case] || { name: o.case };
 const pill = s => `<span class="pill s-${s}">${STATUS_LABEL[s]}</span>`;
@@ -41,12 +55,10 @@ const pill = s => `<span class="pill s-${s}">${STATUS_LABEL[s]}</span>`;
 async function load() {
   const r = await fetch("/api/data", { cache: "no-store" });
   DATA = await r.json();
-  OUT = {}; CASES = {}; PLACE = {};
+  OUT = {}; CASES = {};
   arr(DATA.outputs).forEach(o => OUT[o.id] = o);
-  arr(DATA.cases).forEach(c => {
-    CASES[c.name] = c;
-    Object.keys(c.outputs || {}).forEach((name, i) => PLACE[`${c.name}/${name}`] = i);
-  });
+  arr(DATA.cases).forEach(c => CASES[c.name] = c);
+  ORDER = overviewOrder();
   if (ui.sessionTotal === null) ui.sessionTotal = yourQueue().length;
 }
 
@@ -347,16 +359,13 @@ const shortName = name => name.replace(/^(look|text|widget)_/, "").replaceAll("_
 
 function overview() {
   const byGroup = {};
-  ids().forEach(id => ((byGroup[CASES[OUT[id].case]?.group || "No group"] ||= {})[OUT[id].case] ||= []).push(id));
+  ids().forEach(id => ((byGroup[groupOf(id)] ||= {})[OUT[id].case] ||= []).push(id));
   const count = s => ids().filter(id => key(OUT[id]) === s).length;
   const f = ui.filter.toLowerCase();
   const tile = id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" aria-label="${esc(titleOf(OUT[id]))}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}" data-tip></div>`;
   const file = ([name, list]) => `<div class="case-file"><div class="tiles">${list.map(tile).join("")}</div>
     <span data-tip data-about="${esc(name)}" tabindex="0">${esc(shortName(name))}</span></div>`;
-  // Most tiles first, which also leaves names wider than their tiles at the end of a row.
-  const mostTiles = ([a, x], [b, y]) => y.length - x.length || shortName(a).localeCompare(shortName(b));
-  const order = [...new Set([...arr(DATA.case_groups), ...Object.keys(byGroup)])].filter(g => byGroup[g]);
-  const rows = order.map(g => `<section class="case-group"><h3>${esc(g)}</h3><div class="case-files">${Object.entries(byGroup[g]).sort(mostTiles).map(file).join("")}</div></section>`).join("");
+  const rows = Object.entries(byGroup).map(([g, files]) => `<section class="case-group"><h3>${esc(g)}</h3><div class="case-files">${Object.entries(files).map(file).join("")}</div></section>`).join("");
   return `<div class="head"><h2>Suite overview</h2><button data-act="next" ${yourQueue().length ? "" : "disabled"}>Next needing me →</button></div>
     <div class="legend small muted">${GROUP_ORDER.map(s => `<span><i class="sw t-${s}"></i>${STATUS_LABEL[s]}: ${count(s)}</span>`).join("")}</div>
     <div>${rows || `<p class="muted">No judged outputs yet.</p>`}</div>
@@ -500,7 +509,7 @@ async function decide(decision, note) {
     setSkipped(ui.skipped.filter(id => id !== o.id));
     // Only this output changed; loading everything again takes seconds.
     OUT[o.id] = j.output;
-    const next = yourQueue()[0];
+    const next = nextFrom(o.id);
     if (queued && next) ui.sel = next;  // one approved after being sent back stays open
     syncUrl();
   } catch (e) {
@@ -514,8 +523,8 @@ async function decide(decision, note) {
 function setSkipped(list) { ui.skipped = list; store.set("applr.skipped", list); }
 
 function skip() {
-  const q = yourQueue(), id = ui.sel, next = q[(q.indexOf(id) + 1) % q.length];
-  if (ui.busy || next === id) return;
+  const id = ui.sel, next = nextFrom(id);
+  if (ui.busy || !next) return;
   setSkipped([...ui.skipped.filter(x => x !== id), id]);
   go("case", next);
 }
