@@ -48,8 +48,5 @@ test_that("every entry point refuses a non-lm model, `$` names and an unknown ba
   }
   expect_match(error_of(function() scatter_3d(lm(mtcars$mpg ~ mtcars$wt + mtcars$hp))),
                "Models with `$` in their variable names", fixed = TRUE)
-  # KNOWN BUG (for_devs/known_issues.Rmd): scatter_3d() checks the model as
-  # geom_slice() does, so its hint names the wrong function. When this
-  # fails, expect 'scatter_3d(model)'.
-  expect_match(error_of(function() scatter_3d(data.frame(x = 1))), "then call 'geom_slice(model)'.", fixed = TRUE)
+  expect_match(error_of(function() scatter_3d(data.frame(x = 1))), "then call 'scatter_3d(model)'.", fixed = TRUE)
 })

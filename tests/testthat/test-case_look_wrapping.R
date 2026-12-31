@@ -146,8 +146,6 @@ test_that("wrap = FALSE leaves each item on one line.", {
   expect_equal(lines_at(wrap = FALSE), c(lm_equation(model), "held at: Sepal.Width = 3.057"))
 })
 
-test_that("Known issue: a single held value can split from its name on a very narrow plot.", {
-  # KNOWN ISSUE (for_devs/known_issues.Rmd): with one held value the line is
-  # broken at any space. When this fails, the pair stays together.
-  expect_equal(tail(lines_at(wrap = 1), 2), c("held at: Sepal.Width", "= 3.057"))
+test_that("A single held value stays with its name, however narrow the plot.", {
+  expect_equal(tail(lines_at(wrap = 1), 1), "held at: Sepal.Width = 3.057")
 })

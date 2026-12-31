@@ -39,7 +39,10 @@ get_inverse_function <- function(f) {
       "tan"   = quote(atan),
       "asin"  = quote(sin),
       "acos"  = quote(cos),
-      "atan"  = quote(tan)
+      "atan"  = quote(tan),
+      # I() and parentheses change nothing, so neither does undoing them
+      "I"     = function(x) x,
+      "("     = function(x) x
     )
 
     if (op_str %in% names(map)) return(map[[op_str]])
@@ -66,8 +69,9 @@ get_inverse_function <- function(f) {
 
              # Handle lambda = 0 case (log)
              # Note: Since we are building an expression tree, we wrap this in a run-time check
-             # using 'ifelse' inside the generated function body.
-             call("ifelse",
+             # inside the generated function body. lambda is one number, so it is `if`:
+             # ifelse() would return one value however many predictions it was given.
+             call("if",
                   call("==", lambda, 0),
                   call("exp", accum),
                   call("^", call("+", call("*", lambda, accum), 1), call("/", 1, lambda))

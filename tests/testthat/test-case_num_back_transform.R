@@ -80,7 +80,10 @@ test_that("nested transforms are inverted in order", {
   cases <- list(
     list(lm(sqrt(log(mpg)) ~ disp + hp, mtcars), function(v) exp(v^2)),
     list(lm(log(mpg + 1) ~ disp + hp, mtcars), function(v) exp(v) - 1),
-    list(lm(2 * log(mpg) ~ disp + hp, mtcars), function(v) exp(v / 2))
+    list(lm(2 * log(mpg) ~ disp + hp, mtcars), function(v) exp(v / 2)),
+    # I() and parentheses leave the response as it is
+    list(lm(I(1 / mpg) ~ disp + hp, mtcars), function(v) 1 / v),
+    list(lm(I((mpg + 1) / 2) ~ disp + hp, mtcars), function(v) 2 * v - 1)
   )
   for (cs in cases) {
     d <- on_axis(cs[[1]], mpg)
@@ -89,15 +92,12 @@ test_that("nested transforms are inverted in order", {
 })
 
 # Title: Box-Cox response
-test_that("a box_cox(y, lambda) response is inverted (known bug: only the first point)", {
-  # KNOWN BUG (for_devs/known_issues.Rmd): the inverse wraps a scalar
-  # condition in ifelse(), so only the first prediction survives and the rest
-  # are NA. This pins today's behaviour; when it fails, the bug is fixed and
-  # the expectation should become the full inverse.
+test_that("a box_cox(y, lambda) response is inverted at every point, lambda = 0 included", {
   box_cox <- function(y, lambda) if (lambda == 0) log(y) else (y^lambda - 1) / lambda
   m <- lm(box_cox(mpg, 0.5) ~ disp + hp, mtcars)
   d <- on_axis(m, mpg)
-  expected <- expected_line(m, list(disp = d$x), held, to_y = function(v) (0.5 * v + 1)^2)
-  expect_equal(d$y[1], expected[1])
-  expect_true(all(is.na(d$y[-1])))
+  expect_equal(d$y, expected_line(m, list(disp = d$x), held, to_y = function(v) (0.5 * v + 1)^2))
+  m <- lm(box_cox(mpg, 0) ~ disp + hp, mtcars)
+  d <- on_axis(m, mpg)
+  expect_equal(d$y, expected_line(m, list(disp = d$x), held, to_y = exp))
 })

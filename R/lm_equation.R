@@ -216,8 +216,8 @@ brackets_example <- function(model) {
 #' @export
 lm_equation <- function(model, style = c("prettier", "brackets", "raw")){
   parts <- lm_equation_parts(model, style = style)
-  rhs <- paste0(parts$slopes, "*", names(parts$slopes), collapse = " + ")
-  if (!is.null(parts$intercept)) rhs <- paste0(parts$intercept, " + ", rhs)
+  terms <- if (length(parts$slopes)) paste0(parts$slopes, "*", names(parts$slopes))
+  rhs <- paste(c(parts$intercept, terms), collapse = " + ")
   # "+ -3*x" reads better as "- 3*x"
   gsub("\\+ -", "- ", paste0(parts$response, " = ", rhs))
 }
@@ -273,11 +273,12 @@ lm_latex <- function(model, style = c("prettier", "brackets", "raw")){
 
   # Each coefficient becomes coef*\underbrace{X_{ki}}_{\text{name}}: math
   # notation on top, the term's name labeled underneath.
-  x_nums <- paste0("X_{", seq_along(parts$slopes), "i}")
-  x_names <- vapply(names(parts$slopes), latex_name, character(1), style = style)
-  x_under <- paste0("\\underbrace{", x_nums, "}_{", x_names, "}")
-  rhs <- paste0(parts$slopes, x_under, collapse = " + ")
-  if (!is.null(parts$intercept)) rhs <- paste0(parts$intercept, " + ", rhs)
+  terms <- if (length(parts$slopes)) {
+    x_nums <- paste0("X_{", seq_along(parts$slopes), "i}")
+    x_names <- vapply(names(parts$slopes), latex_name, character(1), style = style)
+    paste0(parts$slopes, "\\underbrace{", x_nums, "}_{", x_names, "}")
+  }
+  rhs <- paste(c(parts$intercept, terms), collapse = " + ")
   rhs <- gsub("\\+ -", "- ", rhs)
 
   respon <- paste0("\\underbrace{\\hat{Y_i}}_{",

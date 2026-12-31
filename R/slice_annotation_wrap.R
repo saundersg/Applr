@@ -44,17 +44,22 @@
 # an off-screen pdf() sized like the real device, whose width `npc` and null
 # units then resolve against (as label_width_pt() does for slice labels).
 with_measuring_device <- function(expr) {
-  # dev.size() would open the default device when there is none — the very
-  # side effect this is avoiding. dev.cur() is 1 for the null device and opens
-  # nothing, so ask it first and fall back to R's own default size.
   old <- grDevices::dev.cur()
-  size <- if (old > 1L) grDevices::dev.size("in") else c(7, 7)
+  size <- current_device_size()
   grDevices::pdf(NULL, width = size[1], height = size[2])
   on.exit({
     grDevices::dev.off()
     if (old != 1L) grDevices::dev.set(old)
   }, add = TRUE)
   force(expr)
+}
+
+# Width and height in inches of the device a plot would be drawn on now.
+# dev.size() alone would open the default device when there is none, a side
+# effect `+` must not have. dev.cur() is 1 for the null device and opens
+# nothing, so ask it first and fall back to R's own default size.
+current_device_size <- function() {
+  if (grDevices::dev.cur() > 1L) grDevices::dev.size("in") else c(7, 7)
 }
 
 # Width of each string in inches, as drawn in `gp`.
@@ -165,7 +170,8 @@ annotation_line_parts <- function(line) {
   tokens <- if (grepl("; ", rest, fixed = TRUE)) {
     strsplit(gsub("; ", ";\v", rest, fixed = TRUE), "\v", fixed = TRUE)[[1]]
   } else {
-    strsplit(rest, " ", fixed = TRUE)[[1]]
+    # A lone "x2 = 2.51" stays in one piece: no break beside its equal sign.
+    strsplit(gsub("(?<! =) (?!= )", "\v", rest, perl = TRUE), "\v", fixed = TRUE)[[1]]
   }
   list(prefix = substr(line, 1, colon + 1), tokens = tokens)
 }
