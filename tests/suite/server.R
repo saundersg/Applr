@@ -76,7 +76,7 @@ review_api_data <- function(paths, case_dir, wording_dir = "R",
     meta = list(commit = git_commit(), generated = now_stamp()),
     outputs = page_outputs(paths),
     cases = case_index(case_dir),
-    case_groups = as.list(case_groups),
+    case_groups = as.list(read_case_groups(file.path(root, "case_groups.txt"))),
     wording = list(sites = wording_with_marks(wording_sites(wording_dir), paths),
                    roles = read_wording_roles(roles_file), examples = condition_forms(paths)),
     situations = situation_list(case_dir),
@@ -228,7 +228,7 @@ sandbox_paths <- function(paths = suite_paths()) {
   root <- tempfile("sandbox")
   copy <- suite_paths(root, file.path(root, "views"))
   dir.create(copy$views, recursive = TRUE)
-  file.copy(paths$state, root)
+  file.copy(Filter(file.exists, c(paths$state, file.path(dirname(paths$state), "case_groups.txt"))), root)
   file.copy(paths$forms, root, recursive = TRUE)
   file.copy(list.files(paths$views, full.names = TRUE), copy$views, recursive = TRUE)
   copy

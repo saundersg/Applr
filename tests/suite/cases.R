@@ -1,13 +1,38 @@
 # Reads the case files for the review page, without running them: what each
 # case is about, what it checks, and the code behind each judged output.
 
-# The groups the suite overview puts case files in, in its order. A case file
-# names its own on a `# GROUP:` line: the function it is about, or "Several
-# functions".
-case_groups <- c("geom_slice()", "geom_slice_text()",
-                 "geom_slice_subtitle() and geom_slice_caption()",
-                 "slice_2d() and add_slice_2d()", "autoplot()", "scatter_3d()",
-                 "lm_equation() and lm_latex()", "diagnose()", "Several functions")
+# The comment that opens a case file, without its `#`s.
+opening_comment <- function(lines) {
+  sub("^#\\s?", "", lines[seq_len(match(FALSE, startsWith(lines, "#"), length(lines) + 1) - 1)])
+}
+
+# The group a case file names on its `# GROUP:` line, or "" when it names none.
+case_group <- function(lines) {
+  head <- opening_comment(lines)
+  c(trimws(sub("^GROUP:", "", head[startsWith(head, "GROUP:")])), "")[1]
+}
+
+# The suite overview's groups, in its order: case_groups.txt, one per line. The
+# case files decide which groups there are; the file only holds the order.
+read_case_groups <- function(file) {
+  if (!file.exists(file)) return(character())
+  groups <- trimws(readLines(file, warn = FALSE, encoding = "UTF-8"))
+  unique(groups[nzchar(groups)])
+}
+
+# Brings case_groups.txt in line with the case files: adds groups it lacks to
+# the bottom, drops those no case names, and keeps the rest in their order.
+# Returns the groups, and which are new.
+update_case_groups <- function(case_dir, file) {
+  files <- list.files(case_dir, pattern = "^test-case_.*\\.R$", full.names = TRUE)
+  used <- vapply(files, function(f) case_group(readLines(f, warn = FALSE, encoding = "UTF-8")), "")
+  used <- unique(unname(used[nzchar(used)]))
+  before <- read_case_groups(file)
+  added <- setdiff(used, before)
+  groups <- c(intersect(before, used), added)
+  if (!identical(groups, before)) writeLines(groups, file, useBytes = TRUE)
+  list(groups = groups, added = added)
+}
 
 # Each judged output a case file declares, read without running it, keyed by
 # name: its `title`, `checks` and `purpose`, the top-level call that declares it
@@ -152,8 +177,7 @@ case_outputs <- function(file) {
 # and its code.
 case_situations <- function(file) {
   lines <- readLines(file, warn = FALSE, encoding = "UTF-8")
-  head <- sub("^#\\s?", "", lines[seq_len(match(FALSE, startsWith(lines, "#")) - 1)])
-  group <- sub("^GROUP:\\s*", "", head[startsWith(head, "GROUP:")])
+  head <- opening_comment(lines)
   head <- head[!grepl("^(CASE|GROUP):", head)]
   parsed <- parse(file, keep.source = TRUE)
   tests <- list()
@@ -167,7 +191,7 @@ case_situations <- function(file) {
       sentence = if (is.character(e[[2]])) e[[2]] else "",
       code = paste(as.character(attr(parsed, "srcref")[[i]]), collapse = "\n"))
   }
-  list(name = case_name(file), file = basename(file), group = c(group, "")[1],
+  list(name = case_name(file), file = basename(file), group = case_group(lines),
        heading = paste(head, collapse = " "), tests = tests)
 }
 

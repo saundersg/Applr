@@ -82,6 +82,27 @@ test_that("every real case opens with a comment saying what it's about", {
   for (case in case_index(case_dir)) expect_true(nzchar(case$heading), label = case$file)
 })
 
-test_that("every real case names a group the overview knows", {
-  for (case in case_index(case_dir)) expect_true(case$group %in% case_groups, label = case$file)
+test_that("every real case names a group", {
+  for (case in case_index(case_dir)) expect_true(nzchar(case$group), label = case$file)
+})
+
+test_that("updating the group list adds and drops groups to match the cases, and keeps the order", {
+  dir <- tempfile("case"); dir.create(dir)
+  add <- function(name, ...) writeLines(c(...), file.path(dir, paste0("test-case_", name, ".R")))
+  add("a", "# CASE: a", "# GROUP: autoplot()", "1")
+  add("b", "# GROUP: scatter_3d()", "1")
+  add("c", "# GROUP: diagnose()")
+  add("d", "# A case with no group.", "1")
+  file <- file.path(dir, "groups.txt")
+
+  expect_equal(read_case_groups(file), character())
+  expect_equal(update_case_groups(dir, file)$added, c("autoplot()", "scatter_3d()", "diagnose()"))
+
+  writeLines(c("scatter_3d()", "gone()", "", "autoplot()"), file)
+  g <- update_case_groups(dir, file)
+  expect_equal(g$added, "diagnose()")
+  expect_equal(g$groups, c("scatter_3d()", "autoplot()", "diagnose()"))
+  expect_equal(readLines(file), g$groups)
+
+  expect_equal(update_case_groups(dir, file)$added, character())
 })

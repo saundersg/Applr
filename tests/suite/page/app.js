@@ -19,8 +19,17 @@ const ui = { view: "case", sel: null, collapsed: false, compare: "swipe", filter
   open: { you: true, rejected: true, agent: true, approved: false }, sessionTotal: null, done: 0, skipped: store.get("applr.skipped", []), error: null, busy: false };
 
 const key = o => STATUS_KEY[o.status] || "agent";
+// By case file, then in the order the case file declares them. One the file no
+// longer declares goes last.
+let PLACE = {};
+const place = id => PLACE[id] ?? Infinity;
+const byCase = (a, b) => {
+  const x = OUT[a].case, y = OUT[b].case;
+  if (x !== y) return x < y ? -1 : 1;
+  return place(a) === place(b) ? (a < b ? -1 : 1) : place(a) - place(b);
+};
 // Wording outputs are reviewed on the wording page, not in the inbox.
-const ids = () => Object.keys(OUT).filter(id => OUT[id].inbox !== false).sort();
+const ids = () => Object.keys(OUT).filter(id => OUT[id].inbox !== false).sort(byCase);
 // Skipped outputs wait at the end, in the order they were skipped.
 const yourQueue = () => {
   const q = ids().filter(id => key(OUT[id]) === "you");
@@ -32,9 +41,12 @@ const pill = s => `<span class="pill s-${s}">${STATUS_LABEL[s]}</span>`;
 async function load() {
   const r = await fetch("/api/data", { cache: "no-store" });
   DATA = await r.json();
-  OUT = {}; CASES = {};
+  OUT = {}; CASES = {}; PLACE = {};
   arr(DATA.outputs).forEach(o => OUT[o.id] = o);
-  arr(DATA.cases).forEach(c => CASES[c.name] = c);
+  arr(DATA.cases).forEach(c => {
+    CASES[c.name] = c;
+    Object.keys(c.outputs || {}).forEach((name, i) => PLACE[`${c.name}/${name}`] = i);
+  });
   if (ui.sessionTotal === null) ui.sessionTotal = yourQueue().length;
 }
 
@@ -341,8 +353,10 @@ function overview() {
   const tile = id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" aria-label="${esc(titleOf(OUT[id]))}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}" data-tip></div>`;
   const file = ([name, list]) => `<div class="case-file"><div class="tiles">${list.map(tile).join("")}</div>
     <span data-tip data-about="${esc(name)}" tabindex="0">${esc(shortName(name))}</span></div>`;
+  // Most tiles first, which also leaves names wider than their tiles at the end of a row.
+  const mostTiles = ([a, x], [b, y]) => y.length - x.length || shortName(a).localeCompare(shortName(b));
   const order = [...new Set([...arr(DATA.case_groups), ...Object.keys(byGroup)])].filter(g => byGroup[g]);
-  const rows = order.map(g => `<section class="case-group"><h3>${esc(g)}</h3><div class="case-files">${Object.entries(byGroup[g]).map(file).join("")}</div></section>`).join("");
+  const rows = order.map(g => `<section class="case-group"><h3>${esc(g)}</h3><div class="case-files">${Object.entries(byGroup[g]).sort(mostTiles).map(file).join("")}</div></section>`).join("");
   return `<div class="head"><h2>Suite overview</h2><button data-act="next" ${yourQueue().length ? "" : "disabled"}>Next needing me →</button></div>
     <div class="legend small muted">${GROUP_ORDER.map(s => `<span><i class="sw t-${s}"></i>${STATUS_LABEL[s]}: ${count(s)}</span>`).join("")}</div>
     <div>${rows || `<p class="muted">No judged outputs yet.</p>`}</div>

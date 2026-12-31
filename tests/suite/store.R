@@ -7,6 +7,7 @@
 #                             review server (server.R)
 #   wording_review.json       the maintainer's ticks on the wording page;
 #                             written only by the review server (wording.R)
+#   case_groups.txt           the overview's groups, in its order (cases.R)
 #   forms/<id>.txt            current serialised form
 #   forms/approved/<id>.txt   form at the last human approval, for diffs
 # Views go to `view_dir` (gitignored) and are for viewing only:

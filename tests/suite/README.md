@@ -88,9 +88,12 @@ the background and open `http://127.0.0.1:7655`. It serves a throwaway copy of
 the review state, so you can approve and send back freely.
 
 - The suite overview is the default view, unless the link names an output. It has one
-  row per group: each file's `# GROUP:` line, in the order of `case_groups` in `cases.R`.
-  In a row, each case file is a block of tiles, one per judged output, coloured by status,
-  with the file's name below it, less any `look_`, `text_` or `widget_`. Hover that name
+  row per group: each file's `# GROUP:` line, in the order of `case_groups.txt`. The case files
+  decide which groups there are: `suite.R run` adds new ones to the bottom of that file and
+  drops unused ones. Move its lines to reorder the rows.
+  In a row, each case file is a block of tiles, the file with most tiles first (ties are
+  alphabetical). Tiles are one per judged output, in the order the file declares them,
+  coloured by status, with the file's name below, less any `look_`, `text_` or `widget_`. Hover that name
   for the full one and the comment that opens the file, or a tile for its title, a small
   preview of its first state and what it checks. The sidebar
   groups every output by status, with search; "your turn" is the inbox of

@@ -27,6 +27,12 @@ switch(cmd,
     for (id in names(r)) cat(sprintf("%-40s %s\n", id, r[[id]]))
     nxt <- run_next_steps(r)
     if (length(nxt$lines)) cat("", nxt$lines, sep = "\n")
+    g <- update_case_groups("tests/testthat", "tests/suite/case_groups.txt")
+    if (length(g$added)) {
+      cat("\n", sprintf("New group \"%s\" added to tests/suite/case_groups.txt.\n", g$added),
+          "If that's a typo, fix the case's GROUP line and run it again. Existing groups:\n",
+          sprintf("  %s\n", setdiff(g$groups, g$added)), sep = "")
+    }
     cat("\nReview page:", review_url(), "\n")
     if (nxt$failed) quit(status = 1)
   },
