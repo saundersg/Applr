@@ -1,0 +1,3 @@
+warning
+Residuals are not drawn, because the surface holds `qsec` at one value and so isn't each point's own prediction.
+    Use a model whose predictors are all on the axes or pinned by 'aes(color = ...)'.

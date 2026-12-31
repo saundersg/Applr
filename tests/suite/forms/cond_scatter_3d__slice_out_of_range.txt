@@ -1,0 +1,3 @@
+warning
+No slice is drawn at `hp` = 900, because no surface reaches it.
+    The data runs from 52 to 335.

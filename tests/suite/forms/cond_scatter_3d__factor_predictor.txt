@@ -1,3 +1,3 @@
 error
-scatter_3d() needs numeric predictors, but `Species` is a "factor".
-    Use two numeric predictors, or reach for geom_slice() to show a categorical predictor as groups.
+scatter_3d() needs two numeric predictors for its axes, but the model has 1.
+    Use a model such as 'lm(z ~ x + y, data = your_data)', or reach for geom_slice() to show it in 2D.

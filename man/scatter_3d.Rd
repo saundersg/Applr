@@ -2,48 +2,126 @@
 % Please edit documentation in R/scatter_3d.R
 \name{scatter_3d}
 \alias{scatter_3d}
-\title{Plot a 3D-graphable linear model}
+\title{Plot a linear model as an interactive 3D surface}
 \usage{
-scatter_3d(model, n = 100, colors = c("blue", "yellow"))
+scatter_3d(
+  model,
+  n = 50,
+  colors = NULL,
+  mapping = NULL,
+  predict_vars = list(),
+  interval = "none",
+  band = FALSE,
+  slider = NULL,
+  slice = list(),
+  residuals = FALSE,
+  back_transform = NULL,
+  full_range = FALSE,
+  opacity = 0.6,
+  subtitle = TRUE
+)
 }
 \arguments{
-\item{model}{A fitted \code{\link[=lm]{lm()}} with exactly two numeric predictor variables.}
+\item{model}{A linear model fitted by \code{\link[=lm]{lm()}} with at least two numeric
+predictors.}
 
-\item{n}{Number of grid points along each predictor axis used to evaluate
-the prediction surface (default 100); larger values give a smoother
-surface at the cost of speed.}
+\item{n}{Number of grid points along each horizontal axis (default 50).
+Larger values give a smoother surface and a larger plot.}
 
-\item{colors}{Character vector defining the marker color gradient, mapped to
-the response value so points read from low to high.}
+\item{colors}{Character vector of colors. When the plot is coloured by groups,
+one per group; otherwise a gradient for the points, from low to high.}
+
+\item{mapping}{Aesthetics created with \code{\link[ggplot2:aes]{ggplot2::aes()}}: \code{x} and \code{y} choose the
+predictors on the axes, \code{color} groups or shades the points, and \code{z} is the
+response. Each axis may be an expression of one variable, such as
+\code{aes(x = log(disp))}.}
+
+\item{predict_vars}{A named list of values at which to hold predictors that
+aren't on an axis, such as \code{predict_vars = list(hp = 110)}. Several values
+draw one surface per value, and several such variables are crossed.}
+
+\item{interval}{Draw the edges of an interval as two fainter surfaces: \code{"none"}
+(default), \code{"confidence"} or \code{"prediction"}. Cannot be combined with \code{band}.}
+
+\item{band}{Draw the reach of one predictor as two surfaces, one at each end of
+its range. Takes the same values as in \code{\link[=geom_slice]{geom_slice()}}.}
+
+\item{slider}{The name of a predictor to move with a slider, or \code{TRUE} to
+choose the first one that isn't on an axis. It stops at the values given in
+\code{predict_vars} if there are several, at each value of a predictor with only a
+few, and otherwise at 11 even steps across its range.}
+
+\item{slice}{A named list of values for the predictors on the axes, such as
+\code{slice = list(hp = 110)}. Each value draws a line on the surface: the same
+line \code{\link[=geom_slice]{geom_slice()}} draws in 2D. A surface that doesn't reach the value gets
+no line.}
+
+\item{residuals}{If \code{TRUE}, join each point to its own prediction. Needs every
+predictor to be on an axis or pinned by the colour, because otherwise the
+surface isn't the point's own prediction.}
+
+\item{back_transform}{How to map predictions onto the z-axis when the model's
+response is transformed. Default \code{NULL} (and \code{TRUE}) detects it from the
+formula; a one-argument function (e.g. \code{exp}) or a name (as in
+\code{\link[=geom_slice]{geom_slice()}}) applies that transformation; \code{FALSE} shows both the points
+and the surface on the model's own scale.}
+
+\item{full_range}{If \code{TRUE}, every surface spans the whole plot instead of
+stopping at its own group's data range.}
+
+\item{opacity}{How solid the surfaces are, from 0 to 1 (default 0.6).}
+
+\item{subtitle}{If \code{TRUE} (default), describe the model above the plot: its
+equation and any held values.}
 }
 \value{
 A plotly object (an interactive 3D plot). When printed — e.g. at
 the console or in RStudio — it renders in the Viewer pane.
 }
 \description{
-Creates an interactive 3D visualization of a linear model with exactly two
-predictor variables. The model's own data is drawn as scattered points and a
-semi-transparent regression surface is overlaid across the whole predictor
-space, so you can \emph{see} the fitted surface rather than read its coefficients.
+\code{scatter_3d()} draws a fitted \code{\link[=lm]{lm()}} as a surface you can turn, over the data
+it was fitted to. Two numeric predictors go on the horizontal axes and the
+response goes up. It is the 3D counterpart of a \code{\link[=geom_slice]{geom_slice()}} plot, and
+treats the predictors that aren't on an axis the same way:
 }
 \details{
-Reach for it when a model has exactly two predictors and you want to
-understand how it behaves across their combinations. Transformed terms are
-fine — the surface is evaluated with \code{\link[=predict]{predict()}} on the raw predictors, so
-\code{lm(z ~ x + I(x^2) + y)} graphs over \code{x} and \code{y} as expected.
+\itemize{
+\item Variables named in \code{predict_vars} are held at your chosen values.
+\item The predictor behind \code{aes(color = )} is pinned to each level's own value:
+one surface per level, over that level's own data range.
+\item The \code{slider} predictor moves when you drag its slider.
+\item Anything left over is \emph{imputed} (mean for numeric, most common value for
+factor/character), with a console message naming the value used.
+}
+
+If you don't choose them, the first two continuous predictors become the axes,
+and the first predictor that groups into a few levels (non-numeric, or numeric
+with at most five distinct values) becomes the colour.
+
+A transformed response, as in \code{lm(log(y) ~ x1 + x2)}, is back-transformed onto
+the raw response, so the surface and the points share one scale.
 }
 \examples{
 if (interactive()) {
   # Transformed terms graph over their raw predictors
   model <- lm(mpg ~ wt + I(wt^2) + hp, data = mtcars)
-  scatter_3d(model)
+  scatter_3d(model, residuals = TRUE)
 
-  # Custom marker gradient and a finer surface grid
-  scatter_3d(model, n = 200, colors = c("purple", "orange"))
+  # The line geom_slice() would draw at hp = 110, on the surface it cuts
+  scatter_3d(model, slice = list(hp = 110))
 
-  # Interaction models produce a twisted (non-planar) surface
-  twisted <- lm(Sepal.Length ~ Sepal.Width * Petal.Length, data = iris)
-  scatter_3d(twisted)
+  # A categorical predictor becomes one surface per level
+  scatter_3d(lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris))
+
+  # More predictors: hold them, or move one with a slider
+  bigger <- lm(mpg ~ wt * qsec + hp, data = mtcars)
+  scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec),
+             predict_vars = list(hp = 110))
+  scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec), slider = "hp")
 }
 
+}
+\seealso{
+\code{\link[=geom_slice]{geom_slice()}} for the 2D view of the same model, and
+\code{\link[=autoplot.lm]{autoplot.lm()}}, whose \code{type = "3d"} calls this function.
 }

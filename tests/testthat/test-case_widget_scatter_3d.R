@@ -85,12 +85,15 @@ test_that("autoplot(type = \"3d\") makes the same plot.", {
   expect_equal(markers_of(a)$marker$colorscale, markers_of(b)$marker$colorscale)
 })
 
-test_that("Known issue: with a transformed response such as log(mpg), the surface is on the log scale and the points aren't.", {
-  # The surface is predict() on the log scale while the markers are raw mpg,
-  # so they don't line up (for_devs/known_issues.Rmd). This pins today's
-  # behaviour; when it fails, decide which scale both should use.
+test_that("With a transformed response such as log(mpg), the surface and the points share a scale.", {
   model <- lm(log(mpg) ~ wt + hp, mtcars)
-  x <- built_traces(scatter_3d(model, n = 5))
-  expect_equal(markers_of(x)$z, mtcars$mpg)
-  expect_lt(max(surface_of(x)$z), min(mtcars$mpg))
+  expected <- function(s, to_y) unname(outer(s$y, s$x, function(hp, wt) {
+    expected_line(model, list(wt = wt, hp = hp), to_y = to_y)
+  }))
+  raw <- built_traces(suppressMessages(scatter_3d(model, n = 5)))
+  expect_equal(markers_of(raw)$z, mtcars$mpg)
+  expect_equal(unname(surface_of(raw)$z), expected(surface_of(raw), exp))
+  logged <- built_traces(scatter_3d(model, n = 5, back_transform = FALSE))
+  expect_equal(markers_of(logged)$z, log(mtcars$mpg))
+  expect_equal(unname(surface_of(logged)$z), expected(surface_of(logged), identity))
 })

@@ -60,7 +60,9 @@ date: "2026-07-11"
 
 ## scatter_3d
 
-- [ ] Find a way to test it (if only just in report.Rmd)
+- [ ] Refresh the README: `README.Rmd` still says models must have exactly two numeric predictors
+- [ ] Several sliders at once (plotly's own sliders can't be combined, so this needs JavaScript; see the slider prototypes)
+- [ ] Show where the data is: fade or trim the corners of a surface that no point is near
 
 ## New Functions 
 

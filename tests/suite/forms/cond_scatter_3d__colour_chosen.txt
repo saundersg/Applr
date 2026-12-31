@@ -1,0 +1,3 @@
+message
+Coloured the plot by `cyl` - one surface per level.
+    To hold it at one value instead, use 'predict_vars = list(cyl = 6)'.

@@ -1039,6 +1039,22 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_scatter_3d/axis_not_predictor": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "57f4dd333997",
+    "parts": {
+      "main": "57f4dd333997"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_scatter_3d/builds_quietly": {
     "agent_note": "No conditions: a good model builds with no plotly warnings. As expected.",
     "rejection_note": "",
@@ -1055,43 +1071,75 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "cond_scatter_3d/factor_in_formula": {
-    "agent_note": "One error naming both predictors and the likely cause. Reads well.",
+  "cond_scatter_3d/colour_chosen": {
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "2af493c2e3cd",
+    "fingerprint": "7daf295a465f",
     "parts": {
-      "main": "2af493c2e3cd"
+      "main": "7daf295a465f"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/factor_in_formula": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "128bea41d2b2",
+    "parts": {
+      "main": "128bea41d2b2"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/factor_predictor": {
-    "agent_note": "One error naming `Species` and \"factor\", pointing to geom_slice(). Reads well.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "0979f3ed98ab",
+    "fingerprint": "128bea41d2b2",
     "parts": {
-      "main": "0979f3ed98ab"
+      "main": "128bea41d2b2"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/held_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "7ab169c6862a",
+    "parts": {
+      "main": "7ab169c6862a"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/not_a_model": {
     "agent_note": "",
     "rejection_note": "",
     "who": "runner",
-    "when": "2026-12-31T13:14:28-0700",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
@@ -1104,36 +1152,116 @@
     "status": "Unreviewed"
   },
   "cond_scatter_3d/one_predictor": {
-    "agent_note": "One error with the count and an example. Reads well.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "affb5f568286",
+    "fingerprint": "128bea41d2b2",
     "parts": {
-      "main": "affb5f568286"
+      "main": "128bea41d2b2"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/residuals_held": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bdf6cf2435bc",
+    "parts": {
+      "main": "bdf6cf2435bc"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slice_not_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "7548447ccf07",
+    "parts": {
+      "main": "7548447ccf07"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slice_out_of_range": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:08:19-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0e07e27efe06",
+    "parts": {
+      "main": "0e07e27efe06"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slider_nothing_to_move": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "45d225f137fc",
+    "parts": {
+      "main": "45d225f137fc"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slider_unknown": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "d075cbe00258",
+    "parts": {
+      "main": "d075cbe00258"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/three_predictors": {
-    "agent_note": "One error with the count and an example. Reads well.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "c8da4413de51",
+    "fingerprint": "240ac712f04a",
     "parts": {
-      "main": "c8da4413de51"
+      "main": "240ac712f04a"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/two_response_variables": {
     "agent_note": "One error naming `I(mpg + hp)` and the count. Reads well.",
@@ -1952,10 +2080,10 @@
     "status": "Agent approved"
   },
   "look_exact_fit/scatter_3d": {
-    "agent_note": "The surface cuts each point in half from the default, front and side cameras. The widget_scatter_3d surfaces go through scattered data, so they could be slightly off, or have the axes swapped, without it being obvious.",
+    "agent_note": "Every point sits on the surface from the default and side views; only the surface colour, subtitle and view changed from the earlier version.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T12:05:23-0700",
+    "when": "2026-12-31T13:08:49-0700",
     "case": "look_exact_fit",
     "type": "plotly_3d",
     "view": "states",
@@ -1964,9 +2092,9 @@
       "front",
       "side"
     ],
-    "fingerprint": "d8698c50ddf6",
+    "fingerprint": "fe17a1c462c5",
     "parts": {
-      "figure": "5cf6283be727",
+      "figure": "3cae4171f3f4",
       "presets": "ed823597472b",
       "shell": "3634b05d2a92"
     },
@@ -2582,10 +2710,10 @@
     "status": "Agent approved"
   },
   "scatter_3d_two_predictors/widget": {
-    "agent_note": "Demo: mpg ~ wt + hp, a flat translucent plane through the points, axis titles wt, hp, mpg, readable from all three cameras. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "agent_note": "Flat surface runs through the middle of the points; the stray 'trace 0' legend entry is gone and the equation is above.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
+    "when": "2026-12-31T13:08:49-0700",
     "case": "scatter_3d_two_predictors",
     "type": "plotly_3d",
     "view": "states",
@@ -2594,9 +2722,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "929bf6d0e5f6",
+    "fingerprint": "a772512e0208",
     "parts": {
-      "figure": "40a26a277e02",
+      "figure": "56e9913cc386",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2732,10 +2860,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d/curved": {
-    "agent_note": "mpg ~ wt + I(wt^2) + hp with a purple-to-orange gradient: a curved translucent surface, points readable through it from default, top and side. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "agent_note": "The surface bends along wt, and the points follow the purple to orange gradient named mpg.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
+    "when": "2026-12-31T13:08:49-0700",
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
@@ -2744,9 +2872,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "d9ce10a86df1",
+    "fingerprint": "76106bca190c",
     "parts": {
-      "figure": "02e2e057a8fa",
+      "figure": "33f24ae55595",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2754,10 +2882,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d/twisted": {
-    "agent_note": "Interaction surface for iris: nearly flat from the default camera, its twist plain from the side. Points readable. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "agent_note": "Opposite edges of the surface tilt differently, clearest from the side.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
+    "when": "2026-12-31T13:08:49-0700",
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
@@ -2766,9 +2894,81 @@
       "top",
       "side"
     ],
-    "fingerprint": "ce0725f6ae52",
+    "fingerprint": "d9270a093f0e",
     "parts": {
-      "figure": "ca1c298ff9e6",
+      "figure": "1cb2fac5ff3a",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/held": {
+    "agent_note": "Unlike levels, the surfaces differ by a held value: two surfaces named hp = 100 and hp = 300 in the legend, points neutral grey.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-31T13:08:50-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "c4034a9c9138",
+    "parts": {
+      "figure": "67966c07ac3c",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/interval": {
+    "agent_note": "The only output with an interval: two fainter surfaces above and below the fit, flaring at the edges, enclosing the points.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-31T13:08:50-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "471f7b96e894",
+    "parts": {
+      "figure": "0141047f1714",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/levels": {
+    "agent_note": "Catches what the single-surface outputs can't: three surfaces in their points' colours, each ending with its own data, with residuals in the same colour.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-31T13:08:50-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "aa37b6b54c58",
+    "parts": {
+      "figure": "4eb82cfe625b",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/slider": {
+    "agent_note": "The only output with a slider: it opens near hp's mean, and dragging it to 335 in the playground lowered the surface and slice line together while points and axis stayed still.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-31T13:08:50-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "e563e66fe70e",
+    "parts": {
+      "figure": "37cb7641f4f1",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },

@@ -26,7 +26,7 @@ chooses the x-axis (\code{mapping = aes(x = hp)}), overriding the default first
 numeric predictor; an entry named \code{y} overrides the response axis.}
 
 \item{type}{\code{"2d"} (default) for a \code{\link[=geom_slice]{geom_slice()}} ggplot, or \code{"3d"} for an
-interactive \code{\link[=scatter_3d]{scatter_3d()}} surface (needs exactly two numeric predictors).}
+interactive \code{\link[=scatter_3d]{scatter_3d()}} surface (needs at least two numeric predictors).}
 
 \item{summary}{Whether to print \code{summary(object)} to the console before
 returning the plot (default \code{TRUE}). Printing it up front means you can
@@ -36,7 +36,7 @@ refit the model and inspect its coefficients from inside the same
 \item{interval}{The ribbon drawn around the slice line, passed to
 \code{\link[=geom_slice]{geom_slice()}}: \code{"confidence"} (default) for the mean's confidence
 interval, \code{"prediction"} for a single new observation's interval, or
-\code{"none"} for a bare line. Ignored when \code{type = "3d"}.}
+\code{"none"} for a bare line. When \code{type = "3d"} the default is \code{"none"}.}
 
 \item{...}{Passed on to \code{\link[=geom_slice]{geom_slice()}} — for example
 \code{predict_vars = list(hp = 110)} to choose the slice, or fixed aesthetics
@@ -54,9 +54,12 @@ regular ggplot, so it can be extended with \code{+} as usual (labels, scales,
 more layers).
 }
 \details{
-Pass \code{type = "3d"} for a model with exactly two numeric predictors to get an
-interactive \code{\link[=scatter_3d]{scatter_3d()}} surface instead of the 2-D slice; \code{...} is then
-forwarded to \code{\link[=scatter_3d]{scatter_3d()}} (e.g. \code{n}, \code{colors}).
+Pass \code{type = "3d"} for a model with at least two numeric predictors to get an
+interactive \code{\link[=scatter_3d]{scatter_3d()}} surface instead of the 2-D slice. \code{predict_vars},
+\code{interval}, \code{band}, \code{back_transform} and \code{full_range} mean the same in both,
+and \code{...} also takes \code{\link[=scatter_3d]{scatter_3d()}}'s own arguments, such as \code{slider}. The
+response moves to the z-axis, so there \code{mapping = aes(x = , y = )} chooses two
+predictors.
 
 The model's \emph{first numeric} predictor goes on the x-axis (override with
 \code{mapping = aes(x = ...)}) and the raw response variable goes on the y-axis.
@@ -95,6 +98,9 @@ autoplot(lm(log(mpg) ~ disp + hp, data = mtcars), summary = FALSE)
 # An interactive 3-D surface for a model with two numeric predictors
 if (interactive()) {
   autoplot(lm(mpg ~ wt + I(wt^2) + hp, data = mtcars), type = "3d")
+
+  # The same model, with a slider for a predictor that isn't on an axis
+  autoplot(model, type = "3d", slider = "drv", summary = FALSE)
 }
 
 }
