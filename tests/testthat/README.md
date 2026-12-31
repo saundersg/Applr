@@ -68,8 +68,7 @@ test_that("The ribbon's edges are exactly the interval predict() gives.", {
 
 - **Name the group** the file sits under on the suite overview: the function it
   is about, or `Several functions`. `tests/suite/case_groups.txt` lists the
-  ones in use. `suite.R run` updates it and tells you when a group is new, so
-  check that for typos.
+  ones in use.
 - **Declare judged outputs from the most basic to the most unusual.** The review
   page shows them in that order.
 - **Compare numbers with `expected_line()`**, choosing its inputs from the
