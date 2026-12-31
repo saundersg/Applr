@@ -1,3 +1,25 @@
+# Applr 1.1.1
+
+## Bug fixes
+
+* `geom_slice()` and `slice_2d()` back-transform a response wrapped in `I()` or
+  containing parentheses, such as `lm(I(1 / mpg) ~ wt)`. A `box_cox(y, lambda)`
+  response is back-transformed along the whole line, not only at its first
+  point.
+* `lm_equation()` and `lm_latex()` write a model with only an intercept as
+  `mpg = 20.1`, without a stray `+ *`.
+* `geom_slice_subtitle()` and `geom_slice_caption()` no longer stop with
+  "argument is of length zero" when the theme uses a font R's `pdf()` doesn't
+  know, and no longer split a single held value from its name.
+* `geom_slice_text()` no longer opens a graphics device when none is open.
+* `scatter_3d()` names itself, not `geom_slice()`, when it is given something
+  other than a model.
+
+## Documentation
+
+* The `geom_slice_subtitle()` help page says to set the theme before adding the
+  subtitle, since the text is wrapped when it is added.
+
 # Applr 1.1.0
 
 ## Changes to equations
