@@ -11,7 +11,7 @@ date: "2026-07-11"
 - [ ] **priority: high** — `devtools::check()` clean, then bump Version to 1.0.0 and tag (see `release_plan_1.0.md` Phase 4)
 - [ ] Fix remaining errors in `known_issues.Rmd`
 - [ ] Simplify context in CLAUDE.md - move to either skill or tests/README.md
-- [ ] Refactor test suite following `for_devs/testing_revisions.md`
+- [x] Refactor test suite
 - [ ] Consider a refactor that moves shared logic across all plotting functions to a common location
   - [ ] This in connection with sliders, animations, and improved scatter_3d
 - [ ] Fix folder generation on render README.Rmd
@@ -119,7 +119,7 @@ date: "2026-07-11"
 - [x] **priority: high** — "Getting started" vignette — DONE 2026-07-12 (`vignettes/Applr.Rmd`: lm → autoplot → geom_slice with slices/intervals/labels on mtcars; knitr/rmarkdown added to Suggests)
 - [x] **priority: high** — Narrow blanket `@import` roxygen tags to `@importFrom` across `R/` — DONE 2026-07-12 (central block in `Applr-package.R`; `@import ggplot2` kept — standard for ggplot2 extensions; tidyr dropped entirely, it was unused; stale per-file tags removed; `devtools::document()` run, package loads clean)
 - [x] pkgdown site + CI — DONE 2026-07-12 (`_pkgdown.yml` grouped reference index validated by `pkgdown::check_pkgdown()`; `.github/workflows/pkgdown.yaml` deploys to gh-pages; `R-CMD-check.yaml` checks 4 platforms plus a job running the real tests/ suite)
-- [x] Check for comprehensiveness of testing suite and edge cases: see `for_devs/testing_revisions.md`
+- [x] Check for comprehensiveness of testing suite and edge cases
 - [x] Add labels to autoplot by default (`geom_slice_subtitle`, maybe `geom_slice_text`)
 - [x] **priority: high** — Document well — DONE 2026-07-12 (runnable examples incl. `x_axis`, forwarded `predict_vars`/`interval`; `@seealso` cross-links)
 - [x] Add aes() and data mapping

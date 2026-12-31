@@ -2,8 +2,9 @@
 
 Assumes `tests/README.md` and `tests/testthat/README.md`. Covers the code in this
 folder, the core, CI and the hook. Paths are relative to this folder unless
-they start with a top-level one. The full design and its reasons are
-in `for_devs/test_suite_spec.md`.
+they start with a top-level one. The full design and its reasons were
+in a spec that has served its purpose. Comments such as `(spec: "CI")` name its
+sections; read it with `git show 8cccb4d:for_devs/test_suite_spec.md`.
 
 ## What must stay true
 
@@ -141,7 +142,7 @@ with `review_transition()`, and appends it to `human_decisions.json`. It serves
 files only from `page/` and the view folder.
 
 > The guide pages (`page/guide.html`) restate `tests/README.md`,
-> `tests/testthat/README.md`, this file and the spec in plain language. Update them when any of those changes.
+> `tests/testthat/README.md` and this file in plain language. Update them when any of those changes.
 
 ## The human-authority hook
 
