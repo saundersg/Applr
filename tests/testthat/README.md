@@ -53,8 +53,6 @@ model <- lm(hwy ~ displ, data = mpg)
 confidence <- ggplot(mpg, aes(displ, hwy)) + geom_point() +
   geom_slice(model, interval = "confidence")
 
-covers("shared.intervals.look")   # IDs from for_devs/behaviour_inventory.yml
-
 judged_output("confidence", confidence,
               title = "Confidence ribbon",
               checks = "A confidence ribbon is narrow where there's plenty of data and wider where there's little.")

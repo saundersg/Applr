@@ -40,9 +40,8 @@ id <- "single_predictor_line/plot"
 view_file <- function(paths) file.path(paths$views, "single_predictor_line__plot", "plot.png")
 
 # The review server's app, with a request built as httpuv hands it over.
-test_app <- function(paths, case_dir = case_copy(), inventory_file = inventory_path(root)) {
-  review_app(paths, page_dir = file.path(suite_dir, "page"), inventory_file = inventory_file,
-             case_dir = case_dir)
+test_app <- function(paths, case_dir = case_copy()) {
+  review_app(paths, page_dir = file.path(suite_dir, "page"), case_dir = case_dir)
 }
 call_app <- function(app, path, method = "GET", body = NULL, query = "", type = "application/json",
                      host = "127.0.0.1:7654", origin = NULL) {

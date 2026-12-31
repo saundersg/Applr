@@ -223,6 +223,22 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_band/band_companions_stay_quiet": {
+    "agent_note": "New: the band range message appears once although text, subtitle and caption layers are added too. band_range_message has no companions, so it can't notice them repeating it.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:40-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4540c835ce4f",
+    "parts": {
+      "main": "4540c835ce4f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "cond_band/band_not_numeric": {
     "agent_note": "A warning that drv can't band, with a hint to group instead, then drv's imputation message. Reads well; the hint is advice rather than syntax.",
     "rejection_note": "",
@@ -1645,6 +1661,54 @@
       "main": "51d10577f115"
     },
     "engine_version": "",
+    "status": "Agent approved"
+  },
+  "look_add_slice_2d/logged_y_axis": {
+    "agent_note": "New: the red line is exp(fit) on a log(Petal.Width) axis and misses the points; the blue line, with back_transform = FALSE, goes through them. The other two outputs have no such fix, and look_base never overlays on a transformed y-axis.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:37-0700",
+    "case": "look_add_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "4d70be35e8a2",
+    "parts": {
+      "main": "4d70be35e8a2"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_add_slice_2d/other_data": {
+    "agent_note": "New: the mpg model's line crosses the cars plot below its points, with no warning. The nearest output, look_base's overlay, has the line on its own data; this shows add_slice_2d() can't tell when the data differs.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:30-0700",
+    "case": "look_add_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "2b53dccc74fe",
+    "parts": {
+      "main": "2b53dccc74fe"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_add_slice_2d/other_x_axis": {
+    "agent_note": "New: the line sits at Petal.Length values on a Sepal.Width axis, so it runs through the plot without following the points. Unlike other_data, the plot has the model's own data and only the x-axis is wrong.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:33-0700",
+    "case": "look_add_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "8946d392a175",
+    "parts": {
+      "main": "8946d392a175"
+    },
+    "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_autoplot/chosen": {

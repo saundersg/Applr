@@ -14,9 +14,6 @@ exact_composite <- ggplot(dat, aes(x = log(5 + x + x2 + x3 + 1 / 5 * x * x3 + 80
   geom_point() + geom_slice(exact)
 zigzag <- ggplot(zig, aes(x * x2, y)) + geom_point() + geom_slice(lm(y ~ x + x2, data = zig))
 
-covers("shared.composite-x.exact-fit", "shared.composite-x.zigzag",
-       "shared.composite-x.at-data-points", "shared.composite-x.full-range-ignored")
-
 judged_output("exact_composite", exact_composite,
               title = "Exact composite fit",
               checks = "When the axis combines the predictors just as the model does, a perfect model's points all sit on one line.")

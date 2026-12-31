@@ -3,9 +3,6 @@
 # outside its domain, an interval with no residual degrees of freedom, and
 # every entry point refusing a bad model or back_transform the same way.
 
-covers("shared.back-transform.outside-domain", "shared.intervals.no-residual-df",
-       "shared.validation.every-entry-point")
-
 # exp(y) predictions go negative at small x, where log() has no value
 low <- data.frame(x = 1:10, y = log(c(1, 1.2, 1.5, 2, 3, 5, 8, 13, 21, 34)))
 two_rows <- data.frame(x = c(1, 2), y = c(1, 3))

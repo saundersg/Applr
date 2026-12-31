@@ -11,12 +11,6 @@ pos <- data.frame(x = runif(40, 1, 10), w = runif(40))
 pos$y <- sqrt(pos$x) + pos$w + rnorm(40, sd = 0.05)
 expr_of <- function(p, aes) rlang::as_label(p$mapping[[aes]])
 
-covers("shared.back-transform.every-engine", "shared.composite-x.one-predictor",
-       "shared.slicing.factor-in-formula-pinned", "shared.model-data.dot-formula",
-       "shared.slicing.two-aesthetics", "shared.slicing.numeric-facet",
-       "geom_slice.full-range-beyond-data", "autoplot.transformed-terms",
-       "autoplot.local-data", "shared.back-transform.outside-domain")
-
 # Title: Engines agree on transforms
 test_that("exp(y), y^2, sqrt(y) and 1/y responses are inverted the same way by both engines", {
   cases <- list(

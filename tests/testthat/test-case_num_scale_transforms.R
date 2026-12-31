@@ -4,8 +4,6 @@
 
 model <- lm(mpg ~ disp, data = mtcars)
 
-covers("geom_slice.scale-transforms")
-
 # Title: Log x grid
 test_that("under scale_x_log10() the grid is even on the log axis", {
   p <- ggplot2::ggplot(mtcars, ggplot2::aes(disp, mpg)) + geom_slice(model, n = 20) +

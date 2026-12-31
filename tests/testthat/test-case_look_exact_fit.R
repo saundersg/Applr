@@ -46,9 +46,6 @@ hill_model <- lm(height ~ sin(east) * north + I(north^2) + I(east^2), data = hil
 scatter_3d_plot <- scatter_3d(hill_model, n = 40)
 dev.off()
 
-covers("shared.composite-x.exact-fit", "shared.slicing.two-aesthetics", "shared.slicing.numeric-facet",
-       "shared.slicing.facets-look")
-
 judged_output("geom_slice", geom_slice_plot,
               title = "Exact geom_slice()",
               checks = "In geom_slice(), all 72 lines go through their own points, though slope and curve change with colour, linetype and both facets, and the x-axis multiplies two predictors.")

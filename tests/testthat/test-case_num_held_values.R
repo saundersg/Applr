@@ -6,10 +6,6 @@ mpg <- ggplot2::mpg
 model <- lm(hwy ~ displ + cyl + drv, data = mpg)
 base <- ggplot2::ggplot(mpg, ggplot2::aes(displ, hwy))
 
-covers("shared.held-values.single", "shared.held-values.multi-crossed",
-       "shared.held-values.coerced", "shared.held-values.beats-pinning",
-       "shared.held-values.base-not-coerced", "slice_2d.held-named-x")
-
 # Title: Single held value
 test_that("a held predictor is held at that value along the whole line", {
   d <- slice_data(base + geom_slice(model, n = 10, predict_vars = list(cyl = 6, drv = "r")))

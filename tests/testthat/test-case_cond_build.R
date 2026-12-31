@@ -6,12 +6,6 @@ mpg <- ggplot2::mpg
 model <- lm(mpg ~ wt + hp, data = mtcars)
 on_mtcars <- function(mapping, ...) function() ggplot2::ggplot(mtcars, mapping) + geom_slice(...)
 
-covers("shared.model-data.plot-data-mismatch", "shared.model-data.no-data-arg",
-       "shared.model-data.fitted-in-function", "geom_slice.unmapped-axis",
-       "geom_slice.discrete-axis", "geom_slice.x-uses-no-predictor", "shared.slicing.bare-group",
-       "shared.slicing.continuous-colour", "shared.held-values.on-x-axis",
-       "shared.imputation.unsupported-class", "ggproto_objects.raw-layer-no-mapping")
-
 raises("plot_data_mismatch", function() {
   ggplot2::ggplot(mtcars[1:20, ], ggplot2::aes(wt, mpg)) + geom_slice(model)
 }, "error", "The data on the plot is not the data `model` was fitted to.",

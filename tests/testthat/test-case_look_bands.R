@@ -19,9 +19,6 @@ exact_fit <- ggplot(dat, aes(x, y, colour = factor(x3))) + geom_point() +
   facet_wrap(~x4) + geom_slice_text() + geom_slice_subtitle()
 dev.off()
 
-covers("shared.band.look", "shared.band.edges-are-predictions", "shared.band.range",
-       "shared.band.infer-true", "geom_slice_text.band-edges")
-
 judged_output("band_inferred", band_inferred,
               title = "Inferred band",
               checks = "With band = TRUE, the predictor the plot doesn't show becomes a band across all its values in the data.")

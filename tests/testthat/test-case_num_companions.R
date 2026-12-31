@@ -7,8 +7,6 @@ model <- lm(hwy ~ displ * drv + cyl + year, data = mpg)
 coloured <- ggplot2::ggplot(mpg, ggplot2::aes(displ, hwy, colour = drv))
 quiet <- function(p) suppressMessages(p)
 
-covers("shared.companions.no-device-side-effect")
-
 # Title: No device opened
 test_that("adding companions opens no device and draws no page", {
   grDevices::graphics.off()

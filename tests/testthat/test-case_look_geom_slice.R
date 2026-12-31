@@ -9,10 +9,6 @@ styled <- ggplot(iris, aes(Petal.Length, Sepal.Length)) + geom_point() +
 group_ranges <- mpg_plot + geom_slice(model)
 full_range <- mpg_plot + geom_slice(model, full_range = TRUE)
 
-covers("geom_slice.default-look", "geom_slice.fixed-aesthetics", "geom_slice.n-points",
-       "geom_slice.range-per-group", "geom_slice.full-range", "geom_slice.na-in-x",
-       "geom_slice.empty-group")
-
 judged_output("styled", styled,
               title = "Fixed line styling",
               checks = "The colour, linewidth and linetype you set all reach the line.")

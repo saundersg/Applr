@@ -1,10 +1,6 @@
 # CASE: text_equations
 # Whether lm_equation() writes the right equation for the model.
 
-covers("lm_equation.format", "lm_equation.terms-from-coefficients",
-       "lm_equation.response-and-term-names", "lm_equation.no-intercept",
-       "lm_equation.na-and-residue", "lm_equation.intercept-only")
-
 judged_output("simple", c(
   one_predictor = lm_equation(lm(mpg ~ wt, mtcars)),
   two_predictors = lm_equation(lm(mpg ~ disp + hp, mtcars))

@@ -10,9 +10,6 @@ on_device <- function(code) function() {
   code()
 }
 
-covers("slice_2d.default-x-axis", "slice_2d.x-axis-errors", "shared.model-data.refit-needed",
-       "add_slice_2d.outside-plot", "add_slice_2d.no-plot", "shared.conditions.xaxis-deprecated")
-
 raises("x_axis_default", on_device(function() slice_2d(model, hp = 100)), "message",
        "X-axis not specified",
        purpose = "slice_2d() with no x_axis picks the first predictor and says which.")

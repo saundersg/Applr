@@ -11,9 +11,6 @@ facet_grid <- mpg_plot + geom_slice(model, interval = "confidence") + facet_grid
 unused_facet <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + geom_slice(lm(mpg ~ wt, mtcars)) +
   facet_wrap(~gear, labeller = label_both)
 
-covers("shared.slicing.facets-look", "shared.slicing.group-pins", "shared.slicing.facet-pins",
-       "shared.slicing.factor-wrapped-aes", "shared.slicing.facet-not-predictor")
-
 judged_output("colour", colour,
               title = "Colour by predictor",
               checks = "Colouring by a predictor gives one line for each of its values, except a value with only one x, like 5 cylinders.")

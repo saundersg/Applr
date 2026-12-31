@@ -87,8 +87,9 @@ To check a change to the page, run `Rscript tests/suite/review.R --sandbox` in
 the background and open `http://127.0.0.1:7655`. It serves a throwaway copy of
 the review state, so you can approve and send back freely.
 
-- The suite overview (tiles by family, coloured by status, with a shared background for those from
-  one case file; hover one for its title) is the default view, unless the link names an output. The sidebar
+- The suite overview is the default view, unless the link names an output. It has one
+  row per case file, with a tile per judged output, coloured by status. Hover a file name
+  for the comment that opens the file, or a tile for its title. The sidebar
   groups every output by status, with search; "your turn" is the inbox of
   Agent approved outputs.
   The page follows the system's light or dark setting.
@@ -97,7 +98,7 @@ the review state, so you can approve and send back freely.
   side-by-side comparison against the last human-approved render, a text
   diff, or sampled states plus the live widget) and beside it the code a
   user would type, with only the setup it needs. `case_outputs()` in
-  `inventory.R` reads all of that from the case file without running it, so
+  `cases.R` reads all of that from the case file without running it, so
   cases build judged outputs as a user would. Below a plot or widget, *Console
   output* (open by default) shows the messages, warnings and printed text that
   code gives. Each run records it by running the code again (`console.R`); it's
@@ -120,11 +121,11 @@ the review state, so you can approve and send back freely.
   expression missing from it stays as written.
 - The numeric tests page (`?view=situations`) lists every `num_` case: its
   top comment, then each test's `# Title:` line and `test_that()` sentence.
-- Sidebar pages: the overview, the behaviour inventory with coverage, suite
+- Sidebar pages: the overview, wording, numeric tests, suite
   health (latest `test.R` and `mutate.R` runs, with date and commit, and
   whether the mutation report is up to date with the suite's code), and, at
   the bottom, the guide (principles, structure) in `page/guide.html`.
-- Deep links: `?output=<id>`, `?case=<case>`, `?view=overview|inventory|health|principles|structure`.
+- Deep links: `?output=<id>`, `?case=<case>`, `?view=overview|wording|situations|health|principles|structure`.
   `suite.R` prints the link for each output it names.
 
 `server.R` accepts a decision only as JSON from the page's own origin
@@ -147,40 +148,6 @@ is blocked too, so change such files with the edit tools. The project `.Rprofile
 sessions, so the hook's `Rscript` starts quickly. It's a guardrail against careless agents, not a lock (spec: *Human
 authority*). `unit/test-hook.R` shows a blocked edit, blocked shell writes,
 allowed reads and an allowed `suite.R approve`.
-
-## Behaviour inventory
-
-`for_devs/behaviour_inventory.yml` (temporary; ticket 2 writes it, ticket 4
-deletes it) is read by `inventory.R`:
-
-```yaml
-functions:
-  geom_slice:
-    family: geom_slice        # overview row; defaults to the function name
-    purpose: One line on what it's for.
-    behaviours:
-      - id: geom_slice.line-is-prediction    # stable, unique, lower case
-        principle: The rule, in plain language.  # required
-        source: "?geom_slice; R/geom_slice.R"
-    edge_cases:
-      - id: geom_slice.factor-x
-        principle: ...
-        source: ...
-        options: ["Expectation: ...", "Judged output: ..."]
-        deferred: Why it isn't covered yet.       # only if it isn't
-shared:
-  imputation:                 # behaviours that cut across functions
-    purpose: ...
-    functions: [geom_slice, slice_2d]
-    behaviours: [...]
-    edge_cases: [...]
-```
-
-A case cites what it covers with `covers("<id>", ...)` (string literals,
-anywhere in the file); the page reads them without running the case. An ID
-used twice, an entry with no principle, or a case citing an unknown ID is
-flagged. A case's overview family is that of the first function entry it
-cites.
 
 ## Output types
 

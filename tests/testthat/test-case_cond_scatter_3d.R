@@ -2,9 +2,6 @@
 # scatter_3d()'s refusals, and that a good model builds with no plotly
 # warnings.
 
-covers("scatter_3d.shape-errors", "scatter_3d.predict-fails", "scatter_3d.no-build-warnings",
-       "shared.validation.function-name")
-
 built <- function(...) function() plotly::plotly_build(scatter_3d(...))
 
 raises("one_predictor", built(lm(mpg ~ wt, mtcars)), "error", "needs exactly two predictor variables",

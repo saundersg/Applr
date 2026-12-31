@@ -2,10 +2,6 @@
 # The value each engine holds an unshown predictor at, and that the line is
 # predicted at exactly that value.
 
-covers("shared.imputation.values", "shared.imputation.base-values",
-       "shared.imputation.na-values", "shared.imputation.factor-in-formula",
-       "shared.imputation.engines-differ")
-
 df <- data.frame(
   x = 1:9,
   num = c(3, 1, 4, 1, 5, 9, 2, 6, 14),

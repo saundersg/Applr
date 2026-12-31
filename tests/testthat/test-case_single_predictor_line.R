@@ -11,7 +11,6 @@ p <- ggplot(df, aes(x, y)) +
   geom_slice(model) +
   labs(title = "Single predictor")
 
-covers("geom_slice.line-is-prediction", "geom_slice.user-theme")
 judged_output("plot", p,
               title = "Single predictor line",
               checks = "The line runs through the points, and your plot keeps its own title and theme.")

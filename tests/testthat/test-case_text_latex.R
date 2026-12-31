@@ -1,9 +1,6 @@
 # CASE: text_latex
 # Whether lm_latex() writes the same equation as lm_equation(), as LaTeX.
 
-covers("lm_latex.format", "lm_latex.factor-styles", "lm_latex.special-characters",
-       "lm_latex.prints-and-returns")
-
 judged_output("simple", c(
   one_predictor = lm_latex(lm(mpg ~ wt, mtcars)),
   two_predictors = lm_latex(lm(mpg ~ disp + hp, mtcars)),

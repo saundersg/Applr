@@ -6,10 +6,6 @@ mpg <- ggplot2::mpg
 d <- data.frame(x = 1:9, f = factor(c("a", "b", "b", "c", "c", "c", "a", "b", "c")),
                 s = c("p", "q", "q", "q", "p", "q", "p", "q", "q"), y = c(3, 5, 4, 8, 9, 12, 10, 13, 16))
 
-covers("shared.imputation.message", "shared.imputation.once-per-layer",
-       "shared.imputation.engines-differ", "geom_slice_text.silent-rebuild",
-       "geom_slice_subtitle.no-repeat-messages")
-
 raises("factor_and_character", function() {
   ggplot2::ggplot(d, ggplot2::aes(x, y)) + geom_slice(lm(y ~ x + f + s, d))
 }, c("message", "message"), c('Used most common: "c"', 'Used most common: "q"'),

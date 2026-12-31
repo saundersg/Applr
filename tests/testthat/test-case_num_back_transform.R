@@ -8,10 +8,6 @@ on_axis <- function(model, y, ...) {
   slice_data(p)
 }
 
-covers("shared.back-transform.auto", "shared.back-transform.axis-expression",
-       "shared.back-transform.override", "shared.back-transform.nested",
-       "shared.back-transform.box-cox")
-
 # Title: Common response transforms
 test_that("common response transforms are inverted onto a raw y-axis", {
   cases <- list(
@@ -54,6 +50,28 @@ test_that("back_transform overrides the inferred mapping", {
     expect_equal(d$y, expected_line(m, list(disp = d$x), held, to_y = back_transform_names[[nm]]), label = nm)
   }
   expect_equal(on_axis(m, mpg, back_transform = TRUE)$y, on_axis(m, mpg)$y)
+})
+
+# Title: Override in slice_2d()
+test_that("slice_2d() and add_slice_2d() use the back_transform you give, for the line and its ribbon", {
+  m <- lm(log(mpg) ~ disp + hp, mtcars)
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  # Both draw their line through draw_slice_line(), so catch it there.
+  drawn <- NULL
+  testthat::local_mocked_bindings(draw_slice_line = function(line, plot_args) drawn <<- line, .package = "Applr")
+  double <- function(v) v * 2
+  cases <- list(list(FALSE, identity), list(double, double), list("log", exp), list("sqrt", function(v) v^2))
+  plot(mpg ~ disp, data = mtcars)
+  for (draw in list(slice_2d, add_slice_2d)) {
+    for (cs in cases) {
+      suppressWarnings(draw(m, x_axis = "disp", hp = 120, back_transform = cs[[1]], interval = "confidence"))
+      e <- expected_line(m, list(disp = drawn$x), list(hp = 120), to_y = cs[[2]], interval = "confidence")
+      expect_equal(drawn$fit, e$y)
+      expect_equal(drawn$lwr, e$ymin)
+      expect_equal(drawn$upr, e$ymax)
+    }
+  }
 })
 
 # Title: Nested transforms

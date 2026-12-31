@@ -3,7 +3,6 @@
 
 model <- lm(mpg ~ wt + hp, data = mtcars)
 
-covers("slice_2d.line-is-prediction")
 judged_output("plot", function() slice_2d(model, x_axis = "wt", hp = 150), type = "base_graphics",
               title = "Held value slice",
               checks = "The plot shows the data, the line, the model's formula as its title, and the held value in a caption.")

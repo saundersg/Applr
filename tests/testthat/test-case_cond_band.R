@@ -8,8 +8,6 @@ coloured <- function(...) function() {
   ggplot2::ggplot(mpg, ggplot2::aes(displ, hwy, colour = drv)) + geom_slice(...)
 }
 
-covers("shared.band.unresolvable", "shared.band.range")
-
 raises("band_range_message", coloured(lm(hwy ~ displ * drv + cyl, mpg), band = "cyl"),
        "message", "Band range for `cyl` not specified",
        purpose = "A band named without values spans the data range, and the message says which range it used.")
@@ -36,3 +34,22 @@ raises("band_not_numeric", function() {
   ggplot2::ggplot(mpg, ggplot2::aes(displ, hwy)) + geom_slice(lm(hwy ~ displ + drv, mpg), band = "drv")
 }, c("warning", "message"), "is not numeric, so it has no range",
        purpose = "A band named for a factor warns that a factor has no range, suggesting grouping instead.")
+raises("band_companions_stay_quiet", function() {
+  coloured(lm(hwy ~ displ * drv + cyl, mpg), band = TRUE)() +
+    geom_slice_text() + geom_slice_subtitle() + geom_slice_caption()
+}, "message", "Band range for `cyl` not specified",
+       purpose = "Text, subtitle and caption layers work out the band again without repeating geom_slice()'s message about its range.")
+
+test_that("when a band can't be drawn, the lines are drawn as if none was asked for", {
+  # The lines as they reach the page, not the data behind them.
+  lines_of <- function(...) {
+    groups <- suppressWarnings(suppressMessages(ggplot2::layer_grob(coloured(model, ...)())))[[1]]$children
+    unname(lapply(groups, function(g) {
+      line <- if (inherits(g, "polyline")) g else Filter(function(k) inherits(k, "polyline"), g$children)[[1]]
+      list(x = as.numeric(line$x), y = as.numeric(line$y))
+    }))
+  }
+  plain <- lines_of()
+  expect_length(plain, 3)
+  for (band in c("cty", "displ", "drv")) expect_equal(lines_of(band = band), plain, label = band)
+})

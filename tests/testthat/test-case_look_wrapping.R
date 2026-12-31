@@ -17,13 +17,6 @@ short_caption <- iris_plot + theme(plot.margin = margin(5, 320, 5, 5)) + geom_sl
 narrow_caption <- iris_plot + theme(plot.margin = margin(5, 350, 5, 5)) + geom_slice_caption()
 dev.off()
 
-covers("geom_slice_subtitle.readable", "geom_slice_caption.no-indent-right-aligned",
-       "shared.annotation-wrap.fits", "shared.annotation-wrap.between-terms",
-       "shared.annotation-wrap.hanging-indent", "shared.annotation-wrap.ladder",
-       "shared.annotation-wrap.width-or-off", "shared.annotation-wrap.prepend-equals",
-       "shared.annotation-wrap.overlong-term", "shared.annotation-wrap.ambiguous-brackets",
-       "shared.annotation-wrap.narrow-and-wide", "geom_slice_subtitle.style-pinned")
-
 judged_output("full_indent", full_indent,
               title = "Wrapped with indent",
               checks = "When the equation is too long for one line, it wraps with each + or - under the start of the right-hand side.")

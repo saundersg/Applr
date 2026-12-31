@@ -12,10 +12,6 @@ base_slice <- function(...) function() {
   slice_2d(..., caption = FALSE)
 }
 
-covers("shared.back-transform.message", "shared.back-transform.y-mismatch",
-       "shared.back-transform.no-inverse", "shared.back-transform.identity-wrapper",
-       "shared.back-transform.engines-differ")
-
 raises("back_transformed", on_mpg(lm(log(mpg) ~ disp, mtcars)), "message",
        "were back-transformed to match the `mpg` axis",
        purpose = "A log(mpg) model on a raw mpg axis is back-transformed, and geom_slice() says so with the way to turn it off.")

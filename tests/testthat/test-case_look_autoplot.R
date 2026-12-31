@@ -10,11 +10,6 @@ mapped <- autoplot(model, aes(colour = factor(cyl)), summary = FALSE) + facet_wr
 other_axis <- autoplot(model, aes(x = cyl, colour = factor(drv)), interval = "none", summary = FALSE)
 dev.off()
 
-covers("autoplot.looks-complete", "autoplot.complete-plot", "autoplot.summary-first",
-       "autoplot.x-first-numeric", "autoplot.categorical-to-colour-facet",
-       "autoplot.mapping-any-column", "autoplot.dots-to-geom-slice",
-       "autoplot.facet-before-subtitle", "autoplot.user-facet-after")
-
 judged_output("iris_quick", iris_quick,
               title = "Iris quick look",
               checks = "On its own, autoplot() gives a finished plot: the data, the model's lines with confidence ribbons, and the equation.")

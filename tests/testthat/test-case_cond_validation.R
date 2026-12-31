@@ -7,13 +7,6 @@ model <- lm(mpg ~ wt + hp, data = mtcars)
 cars <- mtcars
 on_plot <- function(...) function() ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) + geom_slice(...)
 
-covers("shared.validation.model", "shared.validation.dollar-names", "shared.validation.n",
-       "shared.validation.interval", "shared.validation.back-transform-arg",
-       "geom_slice.stray-aes", "geom_slice.full-range-twice", "geom_slice.color-per-group",
-       "shared.held-values.malformed",
-       "shared.held-values.bad-level", "shared.band.with-interval", "geom_slice.model-name",
-       "shared.conditions.two-part-format", "shared.conditions.severity")
-
 raises("no_model", function() geom_slice(), "error", "geom_slice() needs a fitted model.",
        purpose = "geom_slice() with no model stops when the layer is created, with a fit-then-call example.")
 raises("not_lm", function() geom_slice(data.frame(x = 1)), "error", 'received a "data.frame"',

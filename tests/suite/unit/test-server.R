@@ -27,7 +27,7 @@ test_that("the page, its data and the views are served", {
   expect_equal(png$headers[["Content-Type"]], "image/png")
   expect_equal(png$body[2:4], charToRaw("PNG"))
   expect_equal(data$cases[[1]]$name, "single_predictor_line")
-  expect_true(length(data$inventory$entries) > 0)
+  expect_match(data$cases[[1]]$heading, "geom_slice() at its simplest", fixed = TRUE)
 
   form <- json_body(call_app(s$app, "/api/form", query = paste0("?id=", utils::URLencode(id, reserved = TRUE))))
   expect_true(length(form$form) > 10)

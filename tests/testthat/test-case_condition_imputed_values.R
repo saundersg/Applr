@@ -6,7 +6,6 @@
 model <- lm(mpg ~ wt + hp + qsec, data = mtcars)
 call <- function() ggplot(mtcars, aes(wt, mpg)) + geom_point() + geom_slice(model)
 
-covers("shared.imputation.message")
 judged_output("wording", call, type = "conditions",
               title = "Imputed values message",
               purpose = "A three-predictor model with nothing held imputes each unheld predictor with one message, and the plot still builds.")

@@ -11,11 +11,6 @@ two_models <- function(companion) function() {
     geom_slice(other, predict_vars = list(qsec = 18)) + companion()
 }
 
-covers("geom_slice_text.arg-validation", "geom_slice_subtitle.arg-validation",
-       "shared.companions.no-slice-layer", "shared.companions.different-models",
-       "geom_slice_text.too-wide", "shared.annotation-wrap.brackets-message",
-       "shared.annotation-wrap.invalid-style", "shared.annotation-wrap.nothing-fits")
-
 raises("text_style", function() geom_slice_text(style = "fancy"), "error", "`style` must be one of",
        purpose = "geom_slice_text() refuses an unknown `style` when the layer is created.")
 raises("text_location", function() geom_slice_text(location = "top"), "error",

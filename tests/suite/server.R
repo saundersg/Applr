@@ -1,7 +1,6 @@
 # Review server (httpuv): serves the review page in page/, the data it reads
 # and the views, and records human decisions. It is the only code that
-# writes human_decisions.json, wording_review.json (and, during ticket 4,
-# salvage_review.json).
+# writes human_decisions.json and wording_review.json.
 # Start it with tests/suite/review.R.
 
 review_port <- function() as.integer(getOption("applr.review_port", 7654))
@@ -70,25 +69,13 @@ page_outputs <- function(paths, ids = NULL) {
 
 # Everything the page draws, read fresh on every request so a re-run or an
 # agent decision shows on reload.
-review_api_data <- function(paths, inventory_file, case_dir, wording_dir = "R",
+review_api_data <- function(paths, case_dir, wording_dir = "R",
                             roles_file = "tests/suite/wording_roles.csv") {
-  inventory <- list(groups = list(), entries = list())
-  inventory_error <- NULL
-  if (file.exists(inventory_file)) {
-    inventory <- tryCatch(read_inventory(inventory_file), error = function(e) {
-      inventory_error <<- conditionMessage(e)
-      list(groups = list(), entries = list())
-    })
-  } else {
-    inventory_error <- paste("No behaviour inventory yet at", inventory_file)
-  }
   root <- dirname(paths$state)
   list(
-    meta = list(commit = git_commit(), generated = now_stamp(), inventory_file = inventory_file),
+    meta = list(commit = git_commit(), generated = now_stamp()),
     outputs = page_outputs(paths),
-    cases = case_index(case_dir, inventory),
-    inventory = inventory,
-    inventory_error = inventory_error,
+    cases = case_index(case_dir),
     wording = list(sites = wording_with_marks(wording_sites(wording_dir), paths),
                    roles = read_wording_roles(roles_file), examples = condition_forms(paths)),
     situations = situation_list(case_dir),
@@ -172,26 +159,6 @@ refuse_foreign <- function(req) {
   NULL
 }
 
-# TEMPORARY (ticket 4): the salvage audit with the maintainer's verdicts, and
-# a verdict from the page.
-salvage_api_data <- function(paths, salvage_file, case_dir) {
-  if (!file.exists(salvage_file)) return(list(error = paste("No salvage audit at", salvage_file)))
-  audit <- tryCatch(read_salvage(salvage_file, case_dir), error = function(e) list(error = conditionMessage(e)))
-  if (!is.null(audit$error)) return(audit)
-  c(audit, list(reviews = latest_salvage_reviews(paths), file = salvage_file))
-}
-
-salvage_request <- function(req, paths, salvage_file, case_dir) {
-  refused <- refuse_foreign(req)
-  if (!is.null(refused)) return(refused)
-  body <- jsonlite::fromJSON(rawToChar(req$rook.input$read()), simplifyVector = TRUE)
-  res <- tryCatch(salvage_review(body$id %||% "", body$verdict %||% "", body$note %||% "",
-                                 read_salvage(salvage_file, case_dir), paths),
-                  error = function(e) e)
-  if (inherits(res, "error")) return(respond_json(list(error = conditionMessage(res)), 409))
-  respond_json(list(ok = TRUE))
-}
-
 wording_request <- function(req, paths, wording_dir) {
   refused <- refuse_foreign(req)
   if (!is.null(refused)) return(refused)
@@ -226,8 +193,7 @@ decide_request <- function(req, paths) {
 }
 
 review_app <- function(paths = suite_paths(), page_dir = "tests/suite/page",
-                       inventory_file = inventory_path(), case_dir = "tests/testthat",
-                       salvage_file = salvage_path(), wording_dir = "R") {
+                       case_dir = "tests/testthat", wording_dir = "R") {
   route <- function(req) {
     path <- req$PATH_INFO
     get <- identical(req$REQUEST_METHOD, "GET")
@@ -241,16 +207,12 @@ review_app <- function(paths = suite_paths(), page_dir = "tests/suite/page",
     if (get && startsWith(path, "/views/")) {
       return(serve_file(file.path(paths$views, httpuv::decodeURIComponent(substring(path, 8))), paths$views))
     }
-    if (get && path == "/api/data") return(respond_json(review_api_data(paths, inventory_file, case_dir, wording_dir)))
+    if (get && path == "/api/data") return(respond_json(review_api_data(paths, case_dir, wording_dir)))
     if (get && path == "/api/form") {
       return(respond_json(review_api_form(parse_query(req$QUERY_STRING)$id %||% "", paths)))
     }
     if (identical(req$REQUEST_METHOD, "POST") && path == "/api/decide") return(decide_request(req, paths))
     if (identical(req$REQUEST_METHOD, "POST") && path == "/api/wording") return(wording_request(req, paths, wording_dir))
-    if (get && path == "/api/salvage") return(respond_json(salvage_api_data(paths, salvage_file, case_dir)))
-    if (identical(req$REQUEST_METHOD, "POST") && path == "/api/salvage") {
-      return(salvage_request(req, paths, salvage_file, case_dir))
-    }
     not_found()
   }
   list(call = function(req) {

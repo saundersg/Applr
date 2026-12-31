@@ -4,8 +4,6 @@
 mpg <- ggplot2::mpg
 quiet_summary <- function(...) function() autoplot(..., summary = FALSE)
 
-covers("autoplot.input-errors", "autoplot.x-first-numeric", "autoplot.categorical-to-colour-facet")
-
 raises("mapping_not_aes", quiet_summary(lm(mpg ~ wt, mtcars), mapping = list(x = "wt")), "error",
        "`mapping` must be created by aes().",
        purpose = "A plain list given as `mapping` stops before any plot is built, pointing to aes().")

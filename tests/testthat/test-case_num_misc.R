@@ -2,9 +2,6 @@
 # Smaller computed outputs: raw variables recovered from transformed terms,
 # the raw StatSlice layer and a glm.
 
-covers("shared.model-data.raw-variables",
-       "ggproto_objects.raw-layer", "shared.validation.glm")
-
 # Title: Transformed term axis
 test_that("a transformed term slices along its raw variable", {
   m <- lm(mpg ~ I(wt^2) + log(hp), mtcars)

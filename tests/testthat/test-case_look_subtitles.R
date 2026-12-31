@@ -17,11 +17,6 @@ prepend_append <- mpg_plot + geom_slice(model) +
 brackets <- mpg_plot + geom_slice(model) + geom_slice_subtitle(style = "brackets")
 dev.off()
 
-covers("geom_slice_subtitle.equation-line", "geom_slice_subtitle.held-line",
-       "geom_slice_subtitle.band-line", "geom_slice_subtitle.prepend-append",
-       "geom_slice_subtitle.dots-to-equation", "geom_slice_subtitle.skips-shown",
-       "geom_slice_subtitle.nothing-to-say", "geom_slice_caption.same-text-in-caption")
-
 judged_output("default", default,
               title = "Default subtitle",
               checks = "By default, the equation comes first, then the held values the plot doesn't show.")

@@ -8,12 +8,12 @@ const GROUP_ORDER = ["you", "rejected", "agent", "approved"];
 const VIEW_KIND = { image: "image", text: "text diff", states: "states + live" };
 const QUICK_NOTES = ["Labels clipped", "Spacing too tight", "Line doesn't match the expected behaviour",
   "Wording unclear", "Legend wrong", "Agent note doesn't match what I see"];
-const PAGES = ["overview", "wording", "situations", "inventory", "health", "principles", "structure", "salvage"];
+const PAGES = ["overview", "wording", "situations", "health", "principles", "structure"];
 
 const arr = x => x == null ? [] : Array.isArray(x) ? x : [x];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-let DATA = null, OUT = {}, CASES = {}, ENTRIES = {}, GUIDE = {}, SALVAGE = null;
+let DATA = null, OUT = {}, CASES = {}, GUIDE = {};
 const forms = {};
 const ui = { view: "case", sel: null, collapsed: false, compare: "swipe", filter: "", rejecting: false, draft: "", detail: { console: true }, whyOpen: false,
   open: { you: true, rejected: true, agent: true, approved: false }, sessionTotal: null, done: 0, skipped: store.get("applr.skipped", []), error: null, busy: false };
@@ -26,16 +26,15 @@ const yourQueue = () => {
   const q = ids().filter(id => key(OUT[id]) === "you");
   return [...q.filter(id => !ui.skipped.includes(id)), ...ui.skipped.filter(id => q.includes(id))];
 };
-const caseOf = o => CASES[o.case] || { name: o.case, covers: [], unknown: [], family: "not in the inventory" };
+const caseOf = o => CASES[o.case] || { name: o.case };
 const pill = s => `<span class="pill s-${s}">${STATUS_LABEL[s]}</span>`;
 
 async function load() {
   const r = await fetch("/api/data", { cache: "no-store" });
   DATA = await r.json();
-  OUT = {}; CASES = {}; ENTRIES = {};
+  OUT = {}; CASES = {};
   arr(DATA.outputs).forEach(o => OUT[o.id] = o);
   arr(DATA.cases).forEach(c => CASES[c.name] = c);
-  arr(DATA.inventory?.entries).forEach(e => ENTRIES[e.id] = e);
   if (ui.sessionTotal === null) ui.sessionTotal = yourQueue().length;
 }
 
@@ -43,11 +42,6 @@ async function loadGuide() {
   const html = await (await fetch("/page/guide.html", { cache: "no-store" })).text();
   const doc = new DOMParser().parseFromString(html, "text/html");
   doc.querySelectorAll("template[id]").forEach(t => GUIDE[t.id] = t.innerHTML);
-}
-
-async function loadSalvage() {
-  const r = await fetch("/api/salvage", { cache: "no-store" });
-  SALVAGE = r.status === 404 ? null : await r.json();
 }
 
 async function loadForm(id) {
@@ -105,9 +99,7 @@ function sidebar() {
       <button title="Suite overview (o)" data-go="overview" class="${ui.view === "overview" ? "on" : ""}">▦</button>
       <button title="Wording" data-go="wording" class="${ui.view === "wording" ? "on" : ""}">✎</button>
       <button title="Numeric tests" data-go="situations" class="${ui.view === "situations" ? "on" : ""}">≡</button>
-      <button title="Behaviour inventory" data-go="inventory" class="${ui.view === "inventory" ? "on" : ""}">☷</button>
       <button title="Suite health" data-go="health" class="${ui.view === "health" ? "on" : ""}">♥</button>
-      ${SALVAGE ? `<button title="Salvage audit" data-go="salvage" class="${ui.view === "salvage" ? "on" : ""}">⚖${salvageLeft() ? `<span class="badge">${salvageLeft()}</span>` : ""}</button>` : ""}
       <button title="Guide" data-go="principles" class="rail-foot ${ui.view === "principles" || ui.view === "structure" ? "on" : ""}">?</button></div></aside>`;
   const f = ui.filter.toLowerCase();
   const shown = ids().filter(id => id.toLowerCase().includes(f) || OUT[id].type.toLowerCase().includes(f));
@@ -125,9 +117,7 @@ function sidebar() {
       ${nav("overview", "▦ Suite overview", "o")}
       ${nav("wording", `✎ Wording${wordingLeft() ? ` <span class="pill s-you">${wordingLeft()} to tick</span>` : ""}`)}
       ${nav("situations", "≡ Numeric tests")}
-      ${nav("inventory", "☷ Behaviour inventory")}
       ${nav("health", "♥ Suite health")}
-      ${SALVAGE ? nav("salvage", `⚖ Salvage audit${salvageLeft() ? ` <span class="pill s-you">${salvageLeft()} to review</span>` : ""}`) : ""}
       <div style="margin:10px 0 0"><input type="search" id="find" placeholder="Find an output…" value="${esc(ui.filter)}"></div>
       ${groups || `<p class="muted small">No judged outputs${ui.filter ? " match" : " yet: run <code>suite.R run all</code>"}.</p>`}
       <p class="muted small" style="margin-top:16px"><kbd>j</kbd>/<kbd>k</kbd> next/prev in your queue · <kbd>a</kbd> approve · <kbd>r</kbd> send back with note · <kbd>s</kbd> swipe/side by side · <kbd>o</kbd> overview · <kbd>[</kbd> sidebar</p>
@@ -189,7 +179,7 @@ function formView(id, open) {
 
 function textView(o) { return formView(o.id, true); }
 
-// What the case file says of this output (inventory.R: case_outputs), read
+// What the case file says of this output (cases.R: case_outputs), read
 // without running it: its title, purpose and the code a user would type.
 const declared = o => caseOf(o).outputs?.[o.id.slice(o.case.length + 1)];
 const titleOf = o => declared(o)?.title || o.id;
@@ -202,7 +192,7 @@ function whyBox(o) {
     <div class="clamp"><b>${o.new ? "Why it was made:" : "Why it changed:"}</b> ${esc(o.agent_note)}</div></div>`;
 }
 
-// What the case checks (inventory.R: case_checks). Plots link to their output,
+// What the case checks (cases.R: case_checks). Plots link to their output,
 // automatic checks open to their code, and this output's own line stands out.
 function checksBox(o) {
   const c = caseOf(o), all = arr(c.checks);
@@ -297,7 +287,7 @@ const DETAILS = {
   fp: ["Fingerprint", o => `<span class="mono">${esc(o.fingerprint)}</span>${arr(o.parts).length > 1 ? ` <span class="small muted">parts: ${arr(o.parts).map(esc).join(", ")}</span>` : ""}
     <span class="small muted">· changes whenever the serialised form changes</span>`],
   form: ["Serialised form", o => forms[o.id] ? formView(o.id, false) : (loadForm(o.id).then(() => render()), `<p class="muted small">Loading…</p>`)],
-  who: ["Who and when", o => `${pill(key(o))} set by <b>${esc(o.who)}</b> · ${esc(o.when)} <span class="small muted">· ${esc(o.type)} · ${esc(caseOf(o).family)}</span>`]
+  who: ["Who and when", o => `${pill(key(o))} set by <b>${esc(o.who)}</b> · ${esc(o.when)} <span class="small muted">· ${esc(o.type)}</span>`]
 };
 
 function caseView() {
@@ -341,73 +331,28 @@ function caseView() {
 
 // ---- overview ----
 function overview() {
-  const fams = {};
-  ids().forEach(id => (fams[caseOf(OUT[id]).family] ||= []).push(id));
+  const byCase = {};
+  ids().forEach(id => (byCase[OUT[id].case] ||= []).push(id));
   const count = s => ids().filter(id => key(OUT[id]) === s).length;
   const f = ui.filter.toLowerCase();
   const tile = id => `<div class="tile t-${key(OUT[id])} ${f && !id.toLowerCase().includes(f) ? "dim" : ""}" aria-label="${esc(titleOf(OUT[id]))}: ${STATUS_LABEL[key(OUT[id])]}" data-pick="${esc(id)}" data-tip></div>`;
-  const blocks = list => {
-    const byCase = {};
-    list.forEach(id => (byCase[OUT[id].case] ||= []).push(id));
-    return Object.values(byCase).map(g => `<div class="case-tiles">${g.map(tile).join("")}</div>`).join("");
-  };
-  const rows = Object.keys(fams).sort().map(fam => `<div class="fam"><div><b>${esc(fam)}</b><span class="muted">${fams[fam].length} output${fams[fam].length > 1 ? "s" : ""}</span></div>
-    <div class="tiles">${blocks(fams[fam])}</div></div>`).join("");
+  const rows = Object.entries(byCase).map(([name, list]) => `<div class="case-row"><b><span data-tip data-about="${esc(name)}" tabindex="0">${esc(name)}</span></b>
+    <div class="tiles">${list.map(tile).join("")}</div></div>`).join("");
   return `<div class="head"><h2>Suite overview</h2><button data-act="next" ${yourQueue().length ? "" : "disabled"}>Next needing me →</button></div>
     <div class="legend small muted">${GROUP_ORDER.map(s => `<span><i class="sw t-${s}"></i>${STATUS_LABEL[s]}: ${count(s)}</span>`).join("")}</div>
     <div>${rows || `<p class="muted">No judged outputs yet.</p>`}</div>
-    <p class="muted small">One tile per judged output, grouped by the family of the first function its case covers. Tiles from one case file share a background. Click a tile to open it; the sidebar search dims the rest.</p>
+    <p class="muted small">One tile per judged output, grouped by case file. Hover a file name to see what the case is about. Click a tile to open it; the sidebar search dims the rest. Message wording and numeric tests have their own pages.</p>
     <div id="tip" hidden></div>`;
 }
 
 // Shown at once, unlike a native title, and kept inside the window.
-function showTip(tile) {
-  const tip = document.getElementById("tip"), o = OUT[tile.dataset.pick], at = tile.getBoundingClientRect();
-  tip.innerHTML = `<b>${esc(titleOf(o))}</b><div class="small muted">${STATUS_LABEL[key(o)]}</div>${titleOf(o) === o.id ? "" : `<div class="mono muted">${esc(o.id)}</div>`}`;
+function showTip(on) {
+  const tip = document.getElementById("tip"), o = OUT[on.dataset.pick], at = on.getBoundingClientRect();
+  tip.innerHTML = !o ? esc(CASES[on.dataset.about]?.heading) : `<b>${esc(titleOf(o))}</b><div class="small muted">${STATUS_LABEL[key(o)]}</div>${titleOf(o) === o.id ? "" : `<div class="mono muted">${esc(o.id)}</div>`}`;
   tip.hidden = false;
   const below = at.bottom + 6, fits = below + tip.offsetHeight <= innerHeight;
   tip.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - tip.offsetWidth - 8))}px`;
   tip.style.top = `${fits ? below : at.top - tip.offsetHeight - 6}px`;
-}
-
-// ---- inventory ----
-function coveredBy(id) { return Object.values(CASES).filter(c => arr(c.covers).includes(id)); }
-
-function inventoryView() {
-  const inv = DATA.inventory || {}, entries = arr(inv.entries), groups = arr(inv.groups);
-  const f = ui.filter.toLowerCase();
-  const err = DATA.inventory_error ? `<div class="error">${esc(DATA.inventory_error)}</div>` : "";
-  const cov = entries.map(e => coveredBy(e.id).length);
-  const nCovered = cov.filter(n => n > 0).length, nDeferred = entries.filter((e, i) => !cov[i] && e.deferred).length;
-  const unknown = Object.values(CASES).filter(c => arr(c.unknown).length);
-  const uncited = Object.values(CASES).filter(c => !arr(c.covers).length);
-  const cell = e => {
-    const by = coveredBy(e.id);
-    const chips = by.map(c => `<span class="chip" data-case="${esc(c.name)}">${esc(c.name)}</span>`).join("");
-    if (by.length) return chips + (e.deferred ? `<div class="small tag-warn">Also marked deferred: ${esc(e.deferred)}</div>` : "");
-    return e.deferred ? `<span class="tag-warn">Deferred:</span> ${esc(e.deferred)}` : `<span class="tag-bad">Not covered</span>`;
-  };
-  const table = g => {
-    const rows = entries.filter(e => e.group === g.name && (!f || (e.id + e.principle).toLowerCase().includes(f)));
-    if (!rows.length) return "";
-    return `<div class="card"><h3 style="margin-top:0">${esc(g.name)} ${g.shared ? `<span class="pill s-agent">shared</span>` : ""}</h3>
-      ${g.purpose ? `<p class="muted" style="margin:0 0 8px">${esc(g.purpose)}</p>` : ""}
-      ${g.shared && arr(g.functions).length ? `<p class="small muted" style="margin:0 0 8px">Applies to: ${arr(g.functions).map(esc).join(", ")}</p>` : ""}
-      <table><tr><th style="width:24%">ID</th><th>Principle</th><th style="width:26%">Covered by</th></tr>
-      ${rows.map(e => `<tr><td class="mono">${esc(e.id)}<div class="small muted">${esc(e.kind)}</div></td>
-        <td>${esc(e.principle)}${e.source ? `<div class="small muted">Source: ${esc(e.source)}</div>` : ""}
-          ${arr(e.options).length ? `<div class="small muted">Ways to test it:</div><ul class="small">${arr(e.options).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</td>
-        <td>${cell(e)}</td></tr>`).join("")}</table></div>`;
-  };
-  return `<div class="head"><h2>Behaviour inventory</h2><span class="muted small mono">${esc(DATA.meta.inventory_file)}</span></div>
-    ${err}
-    <div class="stats"><div class="stat"><b>${entries.length}</b><span class="muted small">entries</span></div>
-      <div class="stat"><b class="tag-ok">${nCovered}</b><span class="muted small">covered by a case</span></div>
-      <div class="stat"><b class="tag-warn">${nDeferred}</b><span class="muted small">deferred</span></div>
-      <div class="stat"><b class="tag-bad">${entries.length - nCovered - nDeferred}</b><span class="muted small">not covered</span></div></div>
-    ${unknown.map(c => `<div class="error">Case <b>${esc(c.name)}</b> cites ${arr(c.unknown).map(esc).join(", ")}, which the inventory doesn't have.</div>`).join("")}
-    ${uncited.length ? `<p class="small muted">Cases that cite no entry: ${uncited.map(c => `<span class="chip" data-case="${esc(c.name)}">${esc(c.name)}</span>`).join("")}</p>` : ""}
-    ${groups.filter(g => !g.shared).map(table).join("")}${groups.filter(g => g.shared).map(table).join("")}`;
 }
 
 // ---- suite health ----
@@ -448,83 +393,6 @@ function healthView() {
     <h3>Unit tests</h3>${t ? `<p class="small muted">${t.tests} tests in ${t.seconds} s${t.skipped ? `, ${t.skipped} skipped` : ""}.</p>` : ""}${tests}`;
 }
 
-// ---- salvage audit (temporary, ticket 4) ----
-// Every addition and every old line gets the maintainer's verdict; old lines
-// marked "added" are judged through the addition they led to.
-const salvageItems = () => SALVAGE && !SALVAGE.error
-  ? [...arr(SALVAGE.additions).map(a => a.id), ...arr(SALVAGE.old).filter(o => o.verdict !== "added").map(o => o.id)] : [];
-const salvageLeft = () => salvageItems().filter(id => !SALVAGE.reviews?.[id]).length;
-
-function verdictBox(id) {
-  const r = SALVAGE.reviews?.[id];
-  if (ui.svEditing === id) return `<div class="rejectbox"><b>Disagree</b>
-      <div class="muted small">Say what's wrong and what you want instead. The agent reads this.</div>
-      <textarea id="sv-note" placeholder="For example: keep this case, it catches …">${esc(ui.svDraft)}</textarea>
-      <div class="actions"><button class="reject solid" data-sv-send="${esc(id)}" ${ui.busy ? "disabled" : ""}>Send <kbd class="on-solid">Ctrl+Enter</kbd></button>
-        <button class="ghost" data-sv-cancel>Cancel <kbd>Esc</kbd></button></div></div>`;
-  const done = r ? (r.verdict === "agree"
-      ? `<span class="tag-ok">✓ Agreed</span> <span class="muted small">${esc(r.when)}</span>`
-      : `<div class="yournote"><b>You disagreed:</b> ${esc(r.note)} <span class="muted small">${esc(r.when)}</span></div>`) : "";
-  return `<div class="actions">${done}
-    <button class="${r?.verdict === "agree" ? "on" : "approve"}" data-sv-agree="${esc(id)}" ${ui.busy ? "disabled" : ""}>Agree</button>
-    <button class="reject" data-sv-disagree="${esc(id)}" ${ui.busy ? "disabled" : ""}>${r?.verdict === "disagree" ? "Edit note…" : "Disagree…"}</button></div>`;
-}
-
-function salvageView() {
-  if (!SALVAGE) { loadSalvage().then(render); return `<p class="muted">Loading…</p>`; }
-  if (SALVAGE.error) return `<div class="head"><h2>Salvage audit</h2></div><div class="error">${esc(SALVAGE.error)}</div>`;
-  const adds = arr(SALVAGE.additions), old = arr(SALVAGE.old);
-  const by = v => old.filter(o => o.verdict === v);
-  const caseChip = c => `<span class="chip" data-case="${esc(c)}">${esc(c)}</span>`;
-  const entry = id => ENTRIES[id] ? `<li>${esc(ENTRIES[id].principle)} <span class="mono muted">${esc(id)}</span></li>` : `<li class="tag-bad">${esc(id)} isn't in the inventory.</li>`;
-  const outputOf = (a, t) => OUT[`${a.case}/${t.name}`];
-  const addCard = a => `<div class="card" id="sv-${esc(a.id)}">
-      <div class="head"><h3 style="margin:0">${esc(a.id)}</h3>${SALVAGE.reviews?.[a.id] ? "" : `<span class="pill s-you">to review</span>`}</div>
-      <p style="margin:6px 0">${esc(a.why)}</p>
-      <div class="small muted">In ${caseChip(a.case)} · from the old suite: ${arr(a.from).map(x => `<span class="mono">${esc(x)}</span>`).join(", ") || "none"}</div>
-      <div class="expect" style="margin-top:8px"><b>Principles it covers</b><ul>${arr(a.entries).map(entry).join("")}</ul></div>
-      ${arr(a.tests).map(t => {
-        const o = outputOf(a, t);
-        return `<details open style="margin-top:8px"><summary>${o ? "Judged output" : "Test"}: <b>${esc(t.name)}</b>${o ? ` · also in your queue as <a href="?output=${esc(o.id)}" data-pick="${esc(o.id)}">${esc(o.id)}</a> (${STATUS_LABEL[key(o)]})` : ""}</summary>
-          <div class="console">${esc(t.code)}</div></details>`;
-      }).join("")}
-      <div style="margin-top:10px">${verdictBox(a.id)}</div></div>`;
-  const row = o => `<tr id="sv-${esc(o.id)}"><td class="mono">${esc(o.id)}</td>
-      <td>${esc(o.note)}${arr(o.by).length ? `<div>${arr(o.by).map(caseChip).join("")}</div>` : ""}</td>
-      <td style="width:34%">${verdictBox(o.id)}</td></tr>`;
-  const reviewed = salvageItems().length - salvageLeft();
-  return `<div class="head"><h2>Salvage audit</h2><span class="muted small mono">${esc(SALVAGE.file)}</span></div>
-    <p class="muted">Ticket 4 read the old suite and asked of each case what situation it put the functions in, and whether the new suite puts them there too.
-      Agree or disagree with every addition and every discard. Covered lines are there to check the claim. A disagreement needs a note: the agent reads it next.
-      Judged outputs from the additions also wait in your queue as usual.</p>
-    <div class="stats"><div class="stat"><b>${adds.length}</b><span class="muted small">tests added</span></div>
-      <div class="stat"><b>${by("discarded").length}</b><span class="muted small">discarded</span></div>
-      <div class="stat"><b>${by("covered").length}</b><span class="muted small">already covered</span></div>
-      <div class="stat"><b class="${salvageLeft() ? "tag-warn" : "tag-ok"}">${reviewed} of ${salvageItems().length}</b><span class="muted small">reviewed</span></div></div>
-    ${ui.error ? `<div class="error">${esc(ui.error)}</div>` : ""}
-    <h3>Added tests</h3>${adds.map(addCard).join("")}
-    <h3>Discarded</h3><div class="card"><table><tr><th style="width:24%">Old</th><th>Why</th><th>Your verdict</th></tr>${by("discarded").map(row).join("")}</table></div>
-    <details ${ui.svCoveredOpen ? "open" : ""} data-sv-covered><summary><h3 style="display:inline">Already covered (${by("covered").length})</h3></summary>
-      <div class="card"><table><tr><th style="width:24%">Old</th><th>Covered by</th><th>Your verdict</th></tr>${by("covered").map(row).join("")}</table></div></details>`;
-}
-
-async function salvageVerdict(id, verdict, note) {
-  if (ui.busy) return;
-  if (verdict === "disagree" && !note.trim()) { ui.error = "Disagreeing needs a note for the agent."; render(); return; }
-  ui.busy = true; ui.error = null; render();
-  try {
-    const r = await fetch("/api/salvage", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, verdict, note }) });
-    if (!r.ok) { ui.error = (await r.json()).error || "The server refused the verdict."; return; }
-    ui.svEditing = null; ui.svDraft = "";
-    await loadSalvage();
-  } catch (e) {
-    ui.error = "Couldn't reach the review server: " + e.message;
-  } finally {
-    ui.busy = false; render();
-  }
-}
-
 // ---- guide ----
 function guideView(name) {
   const html = GUIDE[name];
@@ -536,9 +404,8 @@ function guideView(name) {
 function render() {
   const app = document.getElementById("app");
   const focusFind = document.activeElement?.id === "find";
-  const body = ui.view === "overview" ? overview() : ui.view === "wording" ? wordingView() : ui.view === "situations" ? situationsView()
-    : ui.view === "inventory" ? inventoryView() : ui.view === "health" ? healthView()
-    : ui.view === "principles" || ui.view === "structure" ? guideView(ui.view) : ui.view === "salvage" ? salvageView() : caseView();
+  const body = ui.view === "overview" ? overview() : ui.view === "wording" ? wordingView() : ui.view === "situations" ? situationsView() : ui.view === "health" ? healthView()
+    : ui.view === "principles" || ui.view === "structure" ? guideView(ui.view) : caseView();
   const scroll = document.querySelector("main")?.scrollTop || 0;
   app.innerHTML = `<div class="shell ${ui.collapsed ? "collapsed" : ""}">${sidebar()}<main>${body}</main></div>`;
   app.querySelector("main").scrollTop = scroll;
@@ -561,23 +428,6 @@ function render() {
     });
     if (!focusFind) { note.focus(); note.setSelectionRange(note.value.length, note.value.length); }
   }
-  const svNote = app.querySelector("#sv-note");
-  if (svNote) {
-    svNote.addEventListener("input", e => ui.svDraft = e.target.value);
-    svNote.addEventListener("keydown", e => {
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); salvageVerdict(ui.svEditing, "disagree", ui.svDraft); }
-      if (e.key === "Escape") { ui.svEditing = null; render(); }
-    });
-    if (!focusFind) { svNote.focus(); svNote.setSelectionRange(svNote.value.length, svNote.value.length); }
-  }
-  app.querySelectorAll("[data-sv-agree]").forEach(b => b.addEventListener("click", () => salvageVerdict(b.dataset.svAgree, "agree", "")));
-  app.querySelectorAll("[data-sv-disagree]").forEach(b => b.addEventListener("click", () => {
-    const id = b.dataset.svDisagree, r = SALVAGE.reviews?.[id];
-    ui.svEditing = id; ui.svDraft = r?.verdict === "disagree" ? r.note : ""; ui.error = null; render();
-  }));
-  app.querySelectorAll("[data-sv-send]").forEach(b => b.addEventListener("click", () => salvageVerdict(b.dataset.svSend, "disagree", ui.svDraft)));
-  app.querySelectorAll("[data-sv-cancel]").forEach(b => b.addEventListener("click", () => { ui.svEditing = null; render(); }));
-  app.querySelectorAll("details[data-sv-covered]").forEach(d => d.addEventListener("toggle", () => ui.svCoveredOpen = d.open));
   app.querySelectorAll("[data-chip]").forEach(b => b.addEventListener("click", () => {
     ui.draft = (ui.draft ? ui.draft.replace(/\s*$/, "") + " " : "") + b.dataset.chip + ". "; render();
   }));
@@ -587,10 +437,9 @@ function render() {
     e.preventDefault(); go("case", d.dataset.pick);
   }));
   app.querySelectorAll("[data-tip]").forEach(t => {
-    t.addEventListener("mouseenter", () => showTip(t));
-    t.addEventListener("mouseleave", () => { document.getElementById("tip").hidden = true; });
+    ["mouseenter", "focus"].forEach(e => t.addEventListener(e, () => showTip(t)));
+    ["mouseleave", "blur"].forEach(e => t.addEventListener(e, () => { document.getElementById("tip").hidden = true; }));
   });
-  app.querySelectorAll("[data-case]").forEach(d => d.addEventListener("click", () => { const id = firstOutputOf(d.dataset.case); if (id) go("case", id); }));
   app.querySelectorAll("[data-go]").forEach(d => d.addEventListener("click", e => { e.preventDefault(); go(d.dataset.go); }));
   app.querySelectorAll("[data-compare]").forEach(b => b.addEventListener("click", () => { ui.compare = b.dataset.compare; render(); }));
   app.querySelectorAll("[data-detail]").forEach(b => b.addEventListener("click", () => { ui.detail[b.dataset.detail] = !ui.detail[b.dataset.detail]; render(); }));
@@ -673,7 +522,7 @@ document.addEventListener("keydown", e => {
 
 (async () => {
   try {
-    await Promise.all([load(), loadGuide(), loadSalvage()]);
+    await Promise.all([load(), loadGuide()]);
     readUrl(); syncUrl(); render();
   } catch (e) {
     document.getElementById("app").innerHTML = `<p class="loading">Couldn't load the review state: ${esc(e.message)}. Is the review server running?</p>`;

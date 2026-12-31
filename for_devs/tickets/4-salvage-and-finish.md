@@ -61,20 +61,21 @@ Discard by default, and say so in the log:
 - [ ] Each gap is first added to the inventory as a principle, marked as coming from the old suite. It is then written as a new case by ticket 2's rules for its test type.
 - [ ] No old code, `# EXPECT:` wording or reference image is copied. An old data generator or model is adopted only when the new suite has nothing equivalent, and is then rewritten into the new suite's helpers.
 - [ ] New cases pass, and their judged outputs are Agent approved and waiting in the queue.
-- [ ] **Pause.** The maintainer reviews the additions and the discards.
+- [x] **Pause.** The maintainer reviews the additions and the discards. (Settled in conversation, 2026-12-30: the old and new suites were compared by the code they reach and by deliberate breaks, and three missing expectations and the `look_add_slice_2d` case were added.)
 
 ## Clean-up
 
-- [ ] Remove the temporary behaviour inventory and the audit log. If the review page's inventory view still needs a source, keep only what it reads, and drop the "temporary" banner.
+- [x] Remove the behaviour inventory, its page and `covers()`, and the audit log. The review page's overview is grouped by case file instead.
 - [ ] The dev docs (including `testing_revisions.md`) and `CLAUDE.md` have no references left to old case IDs or old suite paths, other than the `old-suite` tag. A repository search for `gs_`, `as_`, `ap_`, `s2_`, `sb_`, `gt_`, `le_`, `la_`, `cp_` and `tests/run.R` finds nothing.
   The review page prototype in `for_devs/prototypes/` mentions old case IDs, so it is exempt from this search.
-- [ ] Remove the temporary Salvage audit page (`?view=salvage`): `tests/suite/salvage.R` and its entry in `load.R`, the `/api/salvage` routes in `server.R`, the view in `page/app.js`, `unit/test-salvage.R`, and the saved verdicts with their protection in the hook, `.claude/settings.json` and `unit/test-hook.R`.
+- [x] Remove the temporary Salvage audit page (`?view=salvage`): `tests/suite/salvage.R` and its entry in `load.R`, the `/api/salvage` routes in `server.R`, the view in `page/app.js` and `unit/test-salvage.R`.
+- [ ] Remove the protection of the audit's verdicts file, which was never created, from the hook, `.claude/settings.json` and `unit/test-hook.R`. For the maintainer: agents don't loosen their own permissions.
 - [ ] Ask the maintainer whether to keep or delete the `old-suite` tag, and the prototype.
 
 ## Guide
 
 - [ ] `tests/README.md` (running), `tests/testthat/README.md` (adding and changing cases) and `tests/suite/README.md` (changing the suite) between them cover:
-  - writing a case: expectations, judged outputs and the inventory IDs it cites;
+  - writing a case: expectations and judged outputs;
   - choosing the highest seam;
   - adding an output type through the contract: its renderer's inputs, serialised parts, states, view kind and trust-test mutations, with an animation worked through on paper as the example;
   - running the suite, agent review, the review page, the mutation check and the human-authority hook.

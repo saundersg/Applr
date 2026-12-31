@@ -9,11 +9,6 @@ cameras <- list(
 curved <- scatter_3d(lm(mpg ~ wt + I(wt^2) + hp, mtcars), n = 25, colors = c("purple", "orange"))
 twisted <- scatter_3d(lm(Sepal.Length ~ Sepal.Width * Petal.Length, iris), n = 25)
 
-covers("scatter_3d.surface-style", "scatter_3d.twisted-surface",
-       "scatter_3d.readable-from-any-angle", "scatter_3d.transformed-response",
-       "scatter_3d.points-are-data", "scatter_3d.raw-predictors", "scatter_3d.marker-colours",
-       "scatter_3d.axis-titles", "autoplot.type-3d")
-
 judged_output("curved", curved, states = cameras,
               title = "Curved surface",
               checks = "A squared term bends the surface, and the points show through it in the colours you chose.")

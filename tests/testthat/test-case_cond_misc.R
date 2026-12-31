@@ -8,9 +8,6 @@ on_device <- function(code) function() {
   code()
 }
 
-covers("lm_equation.bad-style", "diagnose.not-lm", "diagnose.few-rows", "geom_fit.errors-with-pointer",
-       "drawit.warns-and-forwards", "drawit.no-xaxis")
-
 raises("equation_bad_style", function() lm_equation(lm(mpg ~ wt, mtcars), style = "fancy"), "warning",
        'so "prettier" was used',
        purpose = "lm_equation() given an unknown style warns and falls back to prettier.")

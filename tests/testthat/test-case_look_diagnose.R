@@ -1,8 +1,6 @@
 # CASE: look_diagnose
 # diagnose()'s three residual plots.
 
-covers("diagnose.three-panels", "diagnose.restores-par")
-
 judged_output("diagnose", function() diagnose(lm(dist ~ speed, data = cars)), type = "base_graphics",
               title = "Diagnose residual panels",
               checks = "The three plots sit side by side, with the largest residuals labelled.")

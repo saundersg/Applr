@@ -20,7 +20,7 @@ A fingerprint never decides correctness. It only decides whether an output keeps
 
 Agents take the first pass on every Unreviewed output (static plots, wording, and sampled states of interactive outputs and animations). Every judged output states what it checks in its case file. Every agent approval carries a note and moves the output to the human queue; for a new output the note also says why it exists and how it differs from the outputs already there. Only a person can grant Human approved, through a local review page: an inbox of queued cases, swipe or side-by-side comparison against the last approved render, live interactive widgets, a whole-suite overview, deep links to any one case, and rejection with a note for the agent.
 
-How CI (GitHub Actions) treats each review status, and whether fingerprints can match across operating systems, are decided by a cross-platform experiment that comes first. A temporary, principle-based behaviour inventory of what each function must do and which edge cases come up is written from the docs and the source. Cases are written from that inventory, organised by test type rather than by function.
+How CI (GitHub Actions) treats each review status, and whether fingerprints can match across operating systems, are decided by a cross-platform experiment that comes first. Cases are written from the docs and the source, organised by test type rather than by function.
 
 ## User Stories
 
@@ -43,7 +43,7 @@ How CI (GitHub Actions) treats each review status, and whether fingerprints can 
 17. As the maintainer, I want to reject with a note written for the agent, with quick starter phrases, so that a rejection is actionable.
 18. As the maintainer, I want approve/reject and queue navigation on keyboard shortcuts, so that working through the queue is fast.
 19. As the maintainer, I want to see queue progress, so that I know when I'm done.
-20. As the maintainer, I want a whole-suite overview grouped by function and coloured by review status, so that I can see the health of the suite at once.
+20. As the maintainer, I want a whole-suite overview grouped by case file and coloured by review status, so that I can see the health of the suite at once.
 21. As the maintainer, I want a collapsible sidebar, so that the plot gets the whole screen when I need it.
 22. As the maintainer, I want only my approvals to grant Human approved, and agents blocked from writing it, so that the extra authority is real.
 23. As the maintainer, I want my local fingerprints to be the main loop, so that I can iterate quickly on my own machine.
@@ -191,7 +191,7 @@ An output's review status is derived from both files. A human approval for the c
 - **The numeric tests page** lists the numeric tests in plain words: each `num_` file's top comment as a heading, and each test's `# Title:` line and `test_that()` description, with its code one click away.
 
 **Review page.** A small local server started from R (httpuv) serves the review page and records decisions. Layout from the review page prototype (v2), with the item page, wording page and numeric tests page from the 2026-11-17 mockups (`for_devs/prototypes/PROTOTYPE_review_ui` on branch `claude/review-ui-prototypes-da94cc`, version A of each):
-- the suite overview (tiles by function family) is the default view (changed from the inbox at the Part B review, 2026-11-10);
+- the suite overview (tiles by case file) is the default view (changed from the inbox at the Part B review, 2026-11-10; grouped by case file since 2026-12-30);
 - a collapsible sidebar groups cases by review status, with search, and the inbox of Agent approved outputs heads it;
 - the page follows the system's light or dark setting;
 - an inbox item ("Stage") shows its title and behaviour line, then the agent's note in an orange box headed "Why it was made" or "Why it changed" (two lines until clicked), then the output large on the left (with swipe or side-by-side comparison when changed, or sampled states plus the live widget) and the user's code on the right, kept in view with Approve and Send back under it. Code details, Fingerprint, Serialised form, and Who and when open from buttons below;
@@ -247,10 +247,7 @@ What this says about the hypotheses:
 
 **Built** (ticket 3): the workflow `judged-outputs` runs `tests/suite/ci.R` on all three platforms with the versions in `tests/suite/pins/versions.csv`. A variant's approval is stored in `review_state.json` under the output's `variants.<platform>`, with the variant's fingerprint and the original fingerprint it was approved against, so it lapses when the original changes. The release check, `tests/suite/release.R`, runs on the maintainer's machine, because the release audit compares with screenshots kept there.
 
-**Behaviour inventory.** A temporary **behaviour inventory** next to this spec records what each function must do, written from the docs (roxygen, vignettes, README, glossary), the dev docs and the source, where every condition raised and every branch on the kind of input is a candidate edge case. It uses a file format the review page reads, with a stable ID per behaviour. Cases cite the IDs they cover, so the page can show coverage, deferrals and each case's expected behaviour. For each function it records:
-- **what the function must do**: its behaviours, stated as principles;
-- **the edge cases that come up**: each with the principle at stake, where it comes from, and workable options for testing it;
-- **shared behaviours** that cut across functions (input validation, back-transforms, imputation, facet/group slicing), so each is tested once.
+**The case files are the record of what is tested.** Each opens with a comment saying what it is about, and the review page lists what it checks. What each function promises is in its help page. A separate behaviour inventory guided the writing of the first cases and was removed on 2026-12-30, because it repeated those two.
 
 Cases are split by test type, not by function: **numeric** expectations, **condition** expectations with message wording as judged outputs, **static appearance** judged outputs, and **interactive** states. Tickets: `for_devs/tickets/README.md`.
 
@@ -275,5 +272,5 @@ Cases are split by test type, not by function: **numeric** expectations, **condi
 ## Further Notes
 
 - Prototype: `for_devs/prototypes/review_page_v2.html`, the accepted review page layout. The superseded logic-ladder prototype was not kept.
-- Decided locations: this spec and the temporary behaviour inventory live in `for_devs/`; tickets live in `for_devs/tickets/`, because issues are disabled on the repository.
+- Decided locations: this spec lives in `for_devs/`; tickets live in `for_devs/tickets/`, because issues are disabled on the repository.
 - The work happens on a dedicated branch. Until ticket 2 lands, R CMD check on it covers little, so package code changes belong on `main`.

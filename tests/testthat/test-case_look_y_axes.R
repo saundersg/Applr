@@ -7,9 +7,6 @@ raw <- ggplot(mtcars, aes(disp, mpg)) + geom_point() + geom_slice(model)
 expression <- ggplot(mtcars, aes(disp, log(mpg))) + geom_point() + geom_slice(model)
 log_scale <- ggplot(mtcars, aes(disp, mpg)) + geom_point() + geom_slice(model) + scale_y_log10()
 
-covers("shared.back-transform.auto", "shared.back-transform.axis-expression",
-       "geom_slice.scale-transforms")
-
 judged_output("raw", raw,
               title = "Raw y-axis",
               checks = "On a plain mpg axis, the line is turned back into mpg, which makes it a curve.")

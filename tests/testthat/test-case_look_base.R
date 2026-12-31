@@ -3,10 +3,6 @@
 
 logged <- lm(log(mpg) ~ disp + hp, data = mtcars)
 
-covers("slice_2d.plot-labels", "slice_2d.ylim-covers-band", "slice_2d.graphical-params",
-       "slice_2d.caption", "slice_2d.caption-nothing-held", "add_slice_2d.adds-to-plot",
-       "add_slice_2d.caption-off", "add_slice_2d.line-is-prediction")
-
 judged_output("slice_2d_default", function() slice_2d(logged), type = "base_graphics",
               title = "slice_2d() defaults",
               checks = "Given only a model, slice_2d() picks the x-axis, holds the rest at their means, and draws the line as a curve in the response's original units.")

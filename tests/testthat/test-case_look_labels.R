@@ -23,14 +23,6 @@ manual_hjust <- two_lines + geom_slice_text(hjust = 0.5, vjust = -0.5)
 no_expand <- two_lines + geom_slice_text(expand = FALSE)
 dev.off()
 
-covers("geom_slice_text.label-predict-vars", "geom_slice_text.label-group",
-       "geom_slice_text.style", "geom_slice_text.colour-follows-line",
-       "geom_slice_text.legend-key-colour", "geom_slice_text.legend-headroom",
-       "geom_slice_text.offset-points", "geom_slice_text.expand-fits-labels",
-       "geom_slice_text.label-per-line", "geom_slice_text.location",
-       "geom_slice_text.one-layer-per-slice", "geom_slice_text.expand-keeps-scale",
-       "geom_slice_text.date-or-log-axis", "geom_slice_text.facets")
-
 judged_output("default", default,
               title = "Default labels",
               checks = "Each line is labelled at its right end with the values you chose for it, and the plot widens to fit.")

@@ -24,10 +24,6 @@ judged_output <- function(name, object, type = NULL, states = NULL, title = NULL
   invisible(object)
 }
 
-# Names the behaviour inventory entries a case covers, as string literals.
-# The review page reads them from the case file; running the case does nothing.
-covers <- function(...) invisible(NULL)
-
 # Readers for returned text: each takes a plot as a user built it and returns
 # the text they'd see on it. The review page shows the plot code with the
 # reader's name as a label, so keep these to one plain job each.

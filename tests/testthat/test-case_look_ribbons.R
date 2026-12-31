@@ -12,9 +12,6 @@ colour_set <- base + geom_slice(model, interval = "confidence", colour = "firebr
 ribbon_per_group <- coloured + geom_slice(grouped, interval = "confidence")
 fill_set <- coloured + geom_slice(grouped, interval = "confidence", fill = "grey50")
 
-covers("geom_slice.ribbon-follows-line", "shared.intervals.look",
-       "shared.intervals.match-predict", "shared.back-transform.ribbons-upright")
-
 judged_output("confidence", confidence,
               title = "Confidence ribbon",
               checks = "A confidence ribbon hugs the line: narrow where there's plenty of data, wider where there's little.")

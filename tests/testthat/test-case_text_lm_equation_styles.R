@@ -9,8 +9,6 @@ equations <- c(
   raw = lm_equation(model, style = "raw")
 )
 
-covers("lm_equation.style", "lm_equation.terms-from-coefficients", "lm_equation.response-and-term-names")
-
 judged_output("equations", equations, type = "returned_text",
               title = "Equation styles",
               checks = "A factor term reads (Species=\"virginica\") with \"prettier\", which is the default, [virginica] with \"brackets\", and as R names it with \"raw\".")
