@@ -59,12 +59,16 @@ with_measuring_device <- function(expr) {
 }
 
 # Width of each string in inches, as drawn in `gp`.
+#
+# stringWidth(), not the grobWidth() of a textGrob(): grid locks the device
+# while it measures a grob, and R 4.6 (to at least 4.6.2) leaves it locked if
+# an error escapes. pad_glyphs() catches such errors, and dev.off() would then
+# warn "Killing locked device".
 annotation_width <- function(strings, gp) {
-  vapply(strings, function(s) {
-    if (!nzchar(s)) return(0)
-    grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp)), "in",
-                       valueOnly = TRUE)
-  }, numeric(1), USE.NAMES = FALSE)
+  if (length(strings) == 0) return(numeric(0))
+  grid::pushViewport(grid::viewport(gp = gp))
+  on.exit(grid::popViewport())
+  grid::convertWidth(grid::stringWidth(strings), "in", valueOnly = TRUE)
 }
 
 # The gp the theme will draw this annotation with, plus the hjust that decides
