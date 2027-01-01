@@ -1,8 +1,8 @@
 # CASE: cond_back_transform
 # GROUP: Several functions
 # What each engine says about a transformed response: geom_slice() announces
-# the back-transformation and warns when it can't do one; slice_2d() is
-# silent, except for an unformatted message when no inverse exists.
+# the back-transformation and warns when it can't do one, and slice_2d() says
+# the same.
 
 on_mpg <- function(model, y = quote(mpg), ...) function() {
   ggplot2::ggplot(mtcars, ggplot2::aes(disp, !!y)) + geom_slice(model, ...)
@@ -24,10 +24,9 @@ raises("y_axis_not_response", on_mpg(lm(mpg ~ disp, mtcars), quote(hp)), "warnin
 raises("no_inverse", on_mpg(lm(abs(mpg) ~ disp, mtcars)), "warning",
        "Could not infer the inverse of the model's response `abs(mpg)`",
        purpose = "A response transform with no known inverse, abs(mpg), warns and plots the predictions on the transformed scale.")
-# Only the x-axis choice is announced; the back-transformation is silent.
-raises("slice_2d_back_transform_silent", base_slice(lm(log(mpg) ~ disp, mtcars)), "message",
-       "X-axis not specified",
-       purpose = "slice_2d() back-transforms log(mpg) without a word, unlike geom_slice(); only its x-axis choice is announced.")
-raises("slice_2d_no_inverse", base_slice(lm(abs(mpg) ~ disp, mtcars), x_axis = "disp"), "message",
-       "Error creating inverse", format = FALSE,
-       purpose = "slice_2d() given a response with no inverse lets an unformatted 'Error creating inverse' message through.")
+raises("slice_2d_back_transformed", base_slice(lm(log(mpg) ~ disp, mtcars), x_axis = "disp"), "message",
+       "were back-transformed to match the `mpg` axis",
+       purpose = "slice_2d() announces a back-transformation in the same words as geom_slice().")
+raises("slice_2d_no_inverse", base_slice(lm(abs(mpg) ~ disp, mtcars), x_axis = "disp"), "warning",
+       "Could not infer the inverse of the model's response `abs(mpg)`",
+       purpose = "slice_2d() given a response with no inverse warns as geom_slice() does.")

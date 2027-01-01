@@ -1,0 +1,3 @@
+error
+`color_by` must be the name of one model predictor that is not on the x-axis.
+    Use one of `hp`.

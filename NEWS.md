@@ -1,3 +1,31 @@
+# Applr (development version)
+
+## New features
+
+* `slice_2d()` and `add_slice_2d()` catch up with `geom_slice()`, and now use
+  the same code to work out their lines:
+    * Giving a predictor several values, such as `hp = c(100, 200)`, draws one
+      line per value.
+    * `color_by` draws one line per group, each in its own color.
+    * `band` draws a projection band, and `full_range` extends every line
+      across the plot.
+    * `y_axis` puts an expression of the response, such as `"log(mpg)"`, on the
+      y-axis, and lines are drawn correctly on log axes.
+    * `predict_vars` takes held values as a list, as in `geom_slice()`.
+    * `legend` labels the lines when there are several.
+* `slice_2d()` accepts `main`, `sub`, `xlab`, `ylab`, `xlim`, `ylim` and `log`
+  for its plot.
+
+## Changes to slice_2d() and add_slice_2d()
+
+* A factor you don't give a value for is held at its most common level, as in
+  `geom_slice()`, not its first. **This can move the line in existing plots.**
+  To keep the old line, name the level, such as `Species = "setosa"`.
+* Character predictors are supported.
+* Back-transforming a response is announced in a message, and a response that
+  can't be back-transformed gives a warning.
+* The y-axis is tall enough to show the whole line.
+
 # Applr 1.1.1
 
 ## Bug fixes

@@ -175,21 +175,37 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "cond_back_transform/slice_2d_no_inverse": {
-    "agent_note": "FORMAT VIOLATION: slice_2d() lets get_inverse_function()'s raw 'Error creating inverse: ...' message through. It's a message, says 'Error', has no hint and doesn't follow decisions.Rmd. Approving so you see it; it likely wants rejecting.",
+  "cond_back_transform/slice_2d_back_transformed": {
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:08-0700",
+    "who": "runner",
+    "when": "2027-01-01T09:29:22-0700",
     "case": "cond_back_transform",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "e16a6a29804d",
+    "fingerprint": "8552c1b140b5",
     "parts": {
-      "main": "e16a6a29804d"
+      "main": "8552c1b140b5"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_back_transform/slice_2d_no_inverse": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:22-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "57cd8feb776c",
+    "parts": {
+      "main": "57cd8feb776c"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_back_transform/y_axis_not_response": {
     "agent_note": "One warning naming the axis and the response. The hint ends at 'back_transform =' with no value, so it isn't quite copy-pasteable.",
@@ -927,21 +943,37 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "cond_imputation/slice_2d_wording": {
-    "agent_note": "slice_2d()'s imputation message for a factor: the first level, not the most common (engines differ). Wording differs from geom_slice()'s: 'Used first value: a' has no quotes, and the hint 'f = a' isn't copy-pasteable (needs \"a\"); no final period.",
+  "cond_imputation/slice_2d_unsupported": {
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:15-0700",
+    "who": "runner",
+    "when": "2027-01-01T09:29:28-0700",
     "case": "cond_imputation",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "cb91cfecbd8c",
+    "fingerprint": "7de5ba5df137",
     "parts": {
-      "main": "cb91cfecbd8c"
+      "main": "7de5ba5df137"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_imputation/slice_2d_wording": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:28-0700",
+    "case": "cond_imputation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e3adac07fb60",
+    "parts": {
+      "main": "e3adac07fb60"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_misc/diagnose_not_lm": {
     "agent_note": "FORMAT VIOLATION: a bare stop() with no backticks, no hint and no 'received a ...'. Approving so you see it; it likely wants rejecting.",
@@ -1151,6 +1183,54 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_slice_2d/band_on_factor": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "b55853c26d13",
+    "parts": {
+      "main": "b55853c26d13"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/band_with_interval": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "9e8f089734f7",
+    "parts": {
+      "main": "9e8f089734f7"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/color_by_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "f2c1813ecec1",
+    "parts": {
+      "main": "f2c1813ecec1"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_slice_2d/data_changed": {
     "agent_note": "One error naming `m` with a refit example using the model's own name. Reads well.",
     "rejection_note": "",
@@ -1166,6 +1246,54 @@
     },
     "engine_version": "",
     "status": "Agent approved"
+  },
+  "cond_slice_2d/held_not_level": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "fb25280c9223",
+    "parts": {
+      "main": "fb25280c9223"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/held_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "8c1aa1172326",
+    "parts": {
+      "main": "8c1aa1172326"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/legend_position": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "64da7f22a96f",
+    "parts": {
+      "main": "64da7f22a96f"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_slice_2d/no_plot_open": {
     "agent_note": "add_slice_2d() with no plot: first Applr's 'outside the plot range' warning (the blank device's range), then base R's 'plot.new has not been called yet'. Neither says to draw a plot first.",
@@ -1294,6 +1422,22 @@
     },
     "engine_version": "",
     "status": "Agent approved"
+  },
+  "cond_slice_2d/y_axis_not_response": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0e1947f1195b",
+    "parts": {
+      "main": "0e1947f1195b"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_validation/back_transform_arity": {
     "agent_note": "One error with a one-argument example. Reads well.",
@@ -1819,6 +1963,70 @@
     "fingerprint": "0096a49a7b49",
     "parts": {
       "main": "0096a49a7b49"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/band": {
+    "agent_note": "Two edges with shading per drv, caption gives cyl 5 to 7, no middle line. The only base plot of a projection band.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:31:46-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "f5646f1c1260",
+    "parts": {
+      "main": "f5646f1c1260"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/groups": {
+    "agent_note": "Points, lines and legend agree on drv's colors, lines stop at their group's points, dashes are cyl 8. Catches color and line type being mixed up when groups and held values combine.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:31:43-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "122d038f8b27",
+    "parts": {
+      "main": "122d038f8b27"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/log_axes": {
+    "agent_note": "The line is smooth on log axes and the ribbon runs off the bottom where its edge goes below 0, without stretching the axis. The only base plot with log axes or plot labels given.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:31:50-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "138a1ffd4723",
+    "parts": {
+      "main": "138a1ffd4723"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/several_values": {
+    "agent_note": "Three curves in order of hp, matching the legend's colors, which sits in the empty corner. Unlike add_slice_2d_overlay, catches styles and legend made for several values in one call.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:31:40-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "194d8381f75d",
+    "parts": {
+      "main": "194d8381f75d"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2739,11 +2947,7 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "d9ce10a86df1",
     "parts": {
       "figure": "02e2e057a8fa",
@@ -2761,11 +2965,7 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "ce0725f6ae52",
     "parts": {
       "figure": "ca1c298ff9e6",

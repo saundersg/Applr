@@ -35,5 +35,6 @@ test_that("None of these mismatches gives a warning, because part of each line i
   plot(Sepal.Length ~ Sepal.Width, data = iris)
   expect_silent(add_slice_2d(sepal, x_axis = "Petal.Length"))
   plot(log(Petal.Width) ~ Petal.Length, data = iris)
-  expect_silent(add_slice_2d(logged, x_axis = "Petal.Length"))
+  # Only the message that it's drawn in plain y
+  expect_equal(conditions_of(function() add_slice_2d(logged, x_axis = "Petal.Length"))$kinds, "message")
 })

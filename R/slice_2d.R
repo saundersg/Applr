@@ -1,11 +1,12 @@
-# slice_2d() / add_slice_2d() — draw a 2D slice of a fitted lm() in base R.
+# slice_2d() / add_slice_2d() — draw 2D slices of a fitted lm() in base R.
 #
 # Both functions share prepare_slice_data(), which resolves the slice (which
-# predictor varies along x, which are held constant and at what values),
-# predicts along it, and back-transforms predictions onto the y-axis. The
-# validation helpers (check_slice_model(), check_back_transform(),
-# check_slice_interval()) are shared with geom_slice() and live in
-# R/geom_slice.R.
+# predictor varies along x, which are pinned per group, which are held and at
+# what values) and predicts along it. The resolving and predicting are
+# geom_slice()'s own: impute_value(), coerce_like(), resolve_slice_band(),
+# resolve_y_fn() and compute_slice_group() live in R/geom_slice.R, so the two
+# engines draw the same lines. This file adds only what ggplot2 would
+# otherwise supply: the plot, colors, line types, legend and caption.
 
 
 #' 2D Slicer
@@ -14,30 +15,63 @@
 #' a new plot comparing the response y variable with one predictor x variable
 #' and displaying a linear model line with all other predictor variables
 #' held at constant values. For unspecified variables, the x_axis is assumed
-#' to be the first predictor in the model and all other variable are imputed
-#' (mean for numeric, first level for factors).
+#' to be the first predictor in the model and all other variables are imputed
+#' (mean for numeric, most common value for factor or character), as in
+#' [geom_slice()].
 #'
 #' @param model A linear model
 #' @param x_axis A non-required specification of the x-axis variable; default
 #'   is the first x var in the lm. May also be an expression of the model's
 #'   predictors, such as `x_axis = "x * x_pos"`, in which case predictions are
 #'   made at the model's own data points and placed at the expression's value.
-#' @param n Number of displayed points; default is 100
+#' @param n Number of points along each line; default is 100
 #' @param caption Boolean to include caption with values of predictor variables not shown in the chart, TRUE by default
 #' @param back_transform How to map predictions onto the y-axis when the
 #'   model's response is transformed. Default `TRUE` auto-detects from the
-#'   model formula; `FALSE` turns back-transformation off; a one-argument
-#'   function (e.g. `exp`) or a name (`"log"`, `"log10"`, `"log2"`, `"sqrt"`,
-#'   `"exp"`, `"inverse"`) applies that transformation.
-#' @param interval Draw a shaded band around the line: `"none"` (default), or
+#'   model formula (and says so in a message); `FALSE` turns
+#'   back-transformation off; a one-argument function (e.g. `exp`) or a name
+#'   (`"log"`, `"log10"`, `"log2"`, `"sqrt"`, `"exp"`, `"inverse"`) applies
+#'   that transformation.
+#' @param interval Draw a shaded band around each line: `"none"` (default), or
 #'   `"confidence"` / `"prediction"` for the corresponding [predict.lm()]
-#'   interval.
-#' @param ... Remaining vars (color, linetype, etc.)
+#'   interval. Cannot be combined with `band`.
+#' @param ... Values to hold predictors at, such as `hp = 110`, and graphical
+#'   parameters for the lines (`col`, `lty`, `lwd`, etc.). Giving a predictor
+#'   several values draws one line per value, and several such predictors are
+#'   crossed: `hp = c(100, 200), wt = c(2, 3)` draws 4 lines. Give `col`,
+#'   `lty` or `lwd` several values to style the lines one by one; with
+#'   `color_by`, `col` takes one color per group.
+#'   The plot's own `main`, `sub`, `xlab`, `ylab`, `xlim`, `ylim` and `log`
+#'   are also accepted here.
+#' @param predict_vars A named list of values to hold predictors at, as in
+#'   [geom_slice()]. The same as naming them in `...`, but also works for a
+#'   predictor that shares its name with an argument, such as `n`.
+#' @param color_by The name of one predictor to group by. Draws one line per
+#'   value of it, in its own color, each spanning its own group's data,
+#'   and colors the points to match.
+#'   The same as mapping `color` in a ggplot with [geom_slice()].
+#' @param band Draw a *projection band*, two edge lines with shading between
+#'   them, instead of a single line. `band = "variable"` spans that predictor:
+#'   between the values you hold it at (e.g. `hp = c(100, 200)`), or its range
+#'   in the data when you give none. `band = TRUE` infers the variable: the
+#'   one given several values, or the single predictor not otherwise shown.
+#' @param full_range If `TRUE`, every line spans the plot's whole x range
+#'   instead of stopping at its own group's data. Has no effect when `x_axis`
+#'   is an expression.
+#' @param y_axis What the y-axis shows: `NULL` (default) for the response
+#'   variable itself, or an expression of it such as `"log(mpg)"`.
+#' @param legend Label the lines when there are several. `TRUE` puts the legend
+#'   in the emptiest corner, a position such as `"topright"` puts it there, and
+#'   `FALSE` leaves it out. Default `TRUE`.
 #' @param xaxis Deprecated; use `x_axis` instead.
 #'
 #' @returns A 2D graph of a sliced model
 #'
-#' @importFrom grDevices adjustcolor
+#' @seealso [add_slice_2d()] to add slices to a plot you already have, such as
+#'   the panels of `par(mfrow = )`; [geom_slice()] for the ggplot2 version.
+#'
+#' @importFrom grDevices adjustcolor hcl.colors
+#' @importFrom graphics legend grconvertX grconvertY
 #'
 #' @examples
 #' model <- lm(log(mpg) ~ disp + hp, data = mtcars)
@@ -49,52 +83,72 @@
 #' # With a 95% confidence band around the line
 #' slice_2d(model, interval = "confidence")
 #'
+#' # Several values draw one line each
+#' slice_2d(model, x_axis = "disp", hp = c(75, 150, 300))
+#'
+#' # A projection band shows the reach of a predictor
+#' slice_2d(model, x_axis = "disp", band = "hp", hp = c(75, 300))
+#'
+#' # One line and color per group
+#' iris_model <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+#' slice_2d(iris_model, x_axis = "Petal.Length", color_by = "Species")
+#'
+#' # On a log axis, or with the response itself logged
+#' slice_2d(model, x_axis = "disp", log = "x")
+#' slice_2d(model, x_axis = "disp", y_axis = "log(mpg)")
+#'
 #' @export
 slice_2d <- function(model, x_axis = NULL, n = 100, caption = TRUE,
-                     back_transform = TRUE, interval = "none", ..., xaxis = NULL) {
+                     back_transform = TRUE, interval = "none", ...,
+                     predict_vars = list(), color_by = NULL, band = FALSE,
+                     full_range = FALSE, y_axis = NULL, legend = TRUE,
+                     xaxis = NULL) {
   x_axis <- resolve_deprecated_xaxis(x_axis, xaxis, "slice_2d")
   model_expr <- substitute(model)
   model_name <- if (is.symbol(model_expr)) as.character(model_expr) else "model"
+  check_slice_legend(legend)
+
+  # Arguments for plot() rather than for the lines
+  dots <- list(...)
+  for_plot <- names(dots) %in% c("main", "sub", "xlab", "ylab", "xlim", "ylim", "log")
+  new_plot <- dots[for_plot]
+  log_axes <- new_plot$log %||% ""
 
   # Prepare data (dots are passed as a list so a held variable named `x`
   # cannot partially match the `x_axis` formal)
   prep <- prepare_slice_data(model = model, x_axis = x_axis, n = n,
                              back_transform = back_transform,
-                             interval = interval, dots = list(...),
-                             model_name = model_name, fn = "slice_2d")
+                             interval = interval, dots = dots[!for_plot],
+                             model_name = model_name, fn = "slice_2d",
+                             predict_vars = predict_vars, color_by = color_by,
+                             band = band, full_range = full_range,
+                             y_axis = y_axis, xlim = new_plot$xlim,
+                             xlog = grepl("x", log_axes))
 
-  # PLOT
-
-  # With an interval band, the y range must cover the band, not just the data
-  ylim <- NULL
-  if (!is.null(prep$line$lwr)) {
-    ylim <- range(prep$y_obs, prep$line$lwr, prep$line$upr, na.rm = TRUE)
+  # The y range covers the lines and bands, not just the data
+  y_values <- list(prep$y_obs, prep$line$fit, prep$line$lwr, prep$line$upr)
+  if (grepl("y", log_axes)) {
+    # On a log axis, a line or edge that crosses 0 would stretch the plot
+    # without limit, so it runs off the bottom instead
+    crosses <- vapply(y_values, function(v) any(v <= 0, na.rm = TRUE), logical(1))
+    y_values <- c(y_values[!crosses], list(prep$y_obs[prep$y_obs > 0]))
   }
+  y_values <- unlist(y_values)
+  y_values <- y_values[is.finite(y_values)]
 
-  # Create the base plot with original data points
-  plot(prep$y_obs ~ prep$x_obs,
-       xlab = prep$x_label,
-       ylab = prep$y_name,
-       main = deparse(formula(model)),
-       pch = 19,
-       col = "steelblue",
-       ylim = ylim)
-
-  # Add the interval band (if any) and the prediction line
-  draw_slice_line(prep$line, prep$plot_args)
-
-  # Add a caption with predictor values that aren't visible in the plot
-  # While this is functional to some extent, it has a clear complex problem,
-  # which is detailed at the bottom of the file.
-  if (caption) {
-    # Add the caption to the plot
-    mtext(prep$caption_text, # text
-          side = 3, # Top margin
-          line = 0.5, # Just under the title (line 0.5)
-          adj = 0, # Left-align
-          # cex = 0.8, # Smaller text size
-          col = "gray40")
+  point_col <- "steelblue"
+  if (!is.null(color_by)) {
+    point_col <- prep$styles$group_col[match(as.character(prep$orig_data[[color_by]]),
+                                             as.character(prep$groups))]
+    # Points in no group still show
+    point_col[is.na(point_col)] <- "gray60"
   }
+  defaults <- list(xlab = prep$x_label, ylab = prep$y_label,
+                   main = deparse(formula(model)), ylim = range(y_values))
+  do.call(plot, c(list(x = prep$x_obs, y = prep$y_obs, pch = 19, col = point_col),
+                  new_plot, defaults[setdiff(names(defaults), names(new_plot))]))
+
+  draw_slices(prep, caption, legend)
 }
 
 
@@ -110,20 +164,47 @@ slice_2d <- function(model, x_axis = NULL, n = 100, caption = TRUE,
 #'   is the first x var in the lm. May also be an expression of the model's
 #'   predictors, such as `x_axis = "x * x_pos"`, in which case predictions are
 #'   made at the model's own data points and placed at the expression's value.
-#' @param n Number of displayed points; default is 100
+#' @param n Number of points along each line; default is 100
 #' @param caption Boolean to include caption with values of predictor variables not shown in the chart, FALSE by default
 #' @param back_transform How to map predictions onto the y-axis when the
 #'   model's response is transformed. Default `TRUE` auto-detects from the
-#'   model formula; `FALSE` turns back-transformation off; a one-argument
-#'   function (e.g. `exp`) or a name (`"log"`, `"log10"`, `"log2"`, `"sqrt"`,
-#'   `"exp"`, `"inverse"`) applies that transformation.
-#' @param interval Draw a shaded band around the line: `"none"` (default), or
+#'   model formula (and says so in a message); `FALSE` turns
+#'   back-transformation off; a one-argument function (e.g. `exp`) or a name
+#'   (`"log"`, `"log10"`, `"log2"`, `"sqrt"`, `"exp"`, `"inverse"`) applies
+#'   that transformation.
+#' @param interval Draw a shaded band around each line: `"none"` (default), or
 #'   `"confidence"` / `"prediction"` for the corresponding [predict.lm()]
-#'   interval.
-#' @param ... Remaining vars (color, linetype, etc.)
+#'   interval. Cannot be combined with `band`.
+#' @param ... Values to hold predictors at, such as `hp = 110`, and graphical
+#'   parameters for the lines (`col`, `lty`, `lwd`, etc.). Giving a predictor
+#'   several values draws one line per value, and several such predictors are
+#'   crossed: `hp = c(100, 200), wt = c(2, 3)` draws 4 lines. Give `col`,
+#'   `lty` or `lwd` several values to style the lines one by one; with
+#'   `color_by`, `col` takes one color per group.
+#' @param predict_vars A named list of values to hold predictors at, as in
+#'   [geom_slice()]. The same as naming them in `...`, but also works for a
+#'   predictor that shares its name with an argument, such as `n`.
+#' @param color_by The name of one predictor to group by. Draws one line per
+#'   value of it, in its own color, each spanning its own group's data.
+#'   The same as mapping `color` in a ggplot with [geom_slice()].
+#' @param band Draw a *projection band*, two edge lines with shading between
+#'   them, instead of a single line. `band = "variable"` spans that predictor:
+#'   between the values you hold it at (e.g. `hp = c(100, 200)`), or its range
+#'   in the data when you give none. `band = TRUE` infers the variable: the
+#'   one given several values, or the single predictor not otherwise shown.
+#' @param full_range If `TRUE`, every line spans the plot's whole x range
+#'   instead of stopping at its own group's data. Has no effect when `x_axis`
+#'   is an expression.
+#' @param y_axis What the y-axis shows: `NULL` (default) for the response
+#'   variable itself, or an expression of it such as `"log(mpg)"`.
+#' @param legend Label the lines when there are several. `TRUE` puts the legend
+#'   in the emptiest corner, a position such as `"topright"` puts it there, and
+#'   `FALSE` leaves it out. Default `FALSE`.
 #' @param xaxis Deprecated; use `x_axis` instead.
 #'
 #' @returns A line added to a preexisting R plot displaying a 2D graphable slice of an HD model
+#'
+#' @seealso [slice_2d()] to draw the plot as well.
 #'
 #' @examples
 #' model <- lm(log(mpg) ~ disp + hp, data = mtcars)
@@ -132,27 +213,52 @@ slice_2d <- function(model, x_axis = NULL, n = 100, caption = TRUE,
 #'
 #' # Multiple slices on one plot
 #' plot(mpg ~ disp, data = mtcars)
-#' add_slice_2d(model, hp = min(mtcars$hp), col = "blue")
-#' add_slice_2d(model, hp = max(mtcars$hp), col = "red", lty = 2)
+#' add_slice_2d(model, x_axis = "disp", hp = range(mtcars$hp),
+#'              col = c("blue", "red"), lty = 1:2, legend = TRUE)
+#'
+#' # On a plot of the logged response
+#' plot(log(mpg) ~ disp, data = mtcars)
+#' add_slice_2d(model, x_axis = "disp", y_axis = "log(mpg)")
+#'
+#' # One panel per group, like facets
+#' iris_model <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+#' old <- par(mfrow = c(1, 3))
+#' for (s in levels(iris$Species)) {
+#'   plot(Sepal.Length ~ Petal.Length, data = iris[iris$Species == s, ], main = s)
+#'   add_slice_2d(iris_model, x_axis = "Petal.Length", Species = s)
+#' }
+#' par(old)
 #'
 #' @export
 add_slice_2d <- function(model, x_axis = NA, n = 100, caption = FALSE,
-                         back_transform = TRUE, interval = "none", ..., xaxis = NULL) {
+                         back_transform = TRUE, interval = "none", ...,
+                         predict_vars = list(), color_by = NULL, band = FALSE,
+                         full_range = FALSE, y_axis = NULL, legend = FALSE,
+                         xaxis = NULL) {
   x_axis <- resolve_deprecated_xaxis(x_axis, xaxis, "add_slice_2d")
   model_expr <- substitute(model)
   model_name <- if (is.symbol(model_expr)) as.character(model_expr) else "model"
+  check_slice_legend(legend)
 
-  # Prepare data (dots are passed as a list so a held variable named `x`
-  # cannot partially match the `x_axis` formal)
+  # Only look at the plot when it matters here: par() opens a device if there
+  # is none, and an invalid call should fail without one.
+  on_plot <- grDevices::dev.cur() > 1L
   prep <- prepare_slice_data(model = model, x_axis = x_axis, n = n,
                              back_transform = back_transform,
                              interval = interval, dots = list(...),
-                             model_name = model_name, fn = "add_slice_2d")
+                             model_name = model_name, fn = "add_slice_2d",
+                             predict_vars = predict_vars, color_by = color_by,
+                             band = band, full_range = full_range,
+                             y_axis = y_axis,
+                             xlim = if (on_plot) open_plot_xlim(),
+                             xlog = on_plot && par("xlog"))
 
   # Warn if the slice is outside the current plot window
   usr <- try(par("usr"), silent = TRUE)
   if (!inherits(usr, "try-error") && is.numeric(usr)) {
-    xlim <- usr[1:2]; ylim <- usr[3:4]
+    # On a log axis, usr holds powers of 10
+    xlim <- if (par("xlog")) 10^usr[1:2] else usr[1:2]
+    ylim <- if (par("ylog")) 10^usr[3:4] else usr[3:4]
     xr <- range(prep$line$x, na.rm = TRUE)
     yr <- range(prep$line$fit, prep$line$lwr, prep$line$upr, na.rm = TRUE)
     if (xr[2] < xlim[1] || xr[1] > xlim[2] || yr[2] < ylim[1] || yr[1] > ylim[2]) {
@@ -162,13 +268,26 @@ add_slice_2d <- function(model, x_axis = NA, n = 100, caption = FALSE,
     }
   }
 
-  # Add the interval band (if any) and the prediction line to the existing
-  # plot. This assumes a plot already exists - it will error if none is active.
-  draw_slice_line(prep$line, prep$plot_args)
+  # This assumes a plot already exists - it will error if none is active.
+  draw_slices(prep, caption, legend)
+}
+
+
+# ---------------------------------------------------------------------------
+# Drawing
+# ---------------------------------------------------------------------------
+
+# Draw every prepared line onto the active plot, then the caption and legend.
+draw_slices <- function(prep, caption, legend) {
+  lines <- split(prep$line, prep$line$id)
+  for (i in seq_along(lines)) {
+    draw_slice_line(lines[[i]], c(prep$styles$lines[[i]], prep$plot_args))
+  }
 
   # Add a caption with predictor values that aren't visible in the plot
+  # While this is functional to some extent, it has a clear complex problem,
+  # which is detailed at the bottom of the file.
   if (caption) {
-    # Add the caption to the plot
     mtext(prep$caption_text, # text
           side = 3, # Top margin
           line = 0.5, # Just under the title (line 0.5)
@@ -176,21 +295,142 @@ add_slice_2d <- function(model, x_axis = NA, n = 100, caption = FALSE,
           # cex = 0.8, # Smaller text size
           col = "gray40")
   }
+  if (!isFALSE(legend)) draw_slice_legend(prep, legend)
+  invisible()
 }
 
 
-# Draw one prepared slice onto the active plot: the interval band first (when
-# the line has lwr/upr columns), then the prediction line on top. The band
-# takes a translucent version of the line's color so custom-colored slices
-# get matching bands.
+# Draw one line of a slice: the shading first (when it has lwr/upr columns),
+# then the line on top, or for a projection band (no fit column) the two edges.
+# The shading takes a translucent version of the line's color so
+# custom-colored slices get matching bands.
 draw_slice_line <- function(line, plot_args) {
+  if (par("ylog")) {
+    # A log axis has no place for 0 or below. Shading that reaches there runs
+    # off the bottom of the plot; anything else is a gap.
+    if (!is.null(line$lwr)) {
+      below <- !is.na(line$lwr) & line$lwr <= 0
+      line$lwr[below] <- ifelse(line$upr[below] > 0, 10^par("usr")[3], NA)
+    }
+    if (!is.null(line$fit)) line$fit[!is.na(line$fit) & line$fit <= 0] <- NA
+  }
   if (!is.null(line$lwr)) {
     line_col <- if (!is.null(plot_args$col)) plot_args$col else par("col")
-    polygon(c(line$x, rev(line$x)), c(line$lwr, rev(line$upr)),
-            col = adjustcolor(line_col, alpha.f = 0.2), border = NA)
+    # One polygon per unbroken stretch: NAs would otherwise join up wrongly
+    ok <- is.finite(line$x) & is.finite(line$lwr) & is.finite(line$upr)
+    for (run in split(which(ok), cumsum(!ok)[ok])) {
+      polygon(c(line$x[run], rev(line$x[run])), c(line$lwr[run], rev(line$upr[run])),
+              col = adjustcolor(line_col, alpha.f = 0.2), border = NA)
+    }
   }
   # do.call used for lines function to allow a list "plot_args" in place of ...
-  do.call(lines, c(list(x = line$x, y = line$fit), plot_args))
+  for (edge in if (is.null(line$fit)) c("lwr", "upr") else "fit") {
+    do.call(lines, c(list(x = line$x, y = line[[edge]]), plot_args))
+  }
+}
+
+
+# The color, line type and width of every line, in the order of line$id (held
+# combinations within groups). `col` tells groups apart, or the combinations
+# when there are no groups; `lty` tells the combinations apart when color
+# doesn't; several lines are drawn thicker. A single line keeps base R's defaults. The styles given in `...`
+# are recycled over the lines the same way.
+slice_line_styles <- function(groups, n_combos, given) {
+  n_groups <- max(length(groups), 1)
+  grouped <- length(groups) > 0
+  col <- given$col
+  if (is.null(col) && (grouped || n_combos > 1)) {
+    col <- hcl.colors(if (grouped) n_groups else n_combos, "Dark 3")
+  }
+  lty <- given$lty
+  if (is.null(lty) && n_combos > 1 && (grouped || length(unique(col)) == 1)) {
+    lty <- seq_len(n_combos)
+  }
+  # Thin lines are hard to tell apart by color, above all in the legend
+  lwd <- given$lwd %||% if (grouped || n_combos > 1) 2
+  pick <- function(values, i) values[(i - 1) %% length(values) + 1]
+  lines <- lapply(seq_len(n_groups * n_combos), function(id) {
+    group <- (id - 1) %/% n_combos + 1
+    combo <- (id - 1) %% n_combos + 1
+    other <- if (n_combos > 1) combo else group
+    style <- list(col = pick(col, if (grouped) group else combo),
+                  lty = pick(lty, other), lwd = pick(lwd, other))
+    style[lengths(style) > 0]
+  })
+  list(lines = lines, group_col = if (grouped) pick(col, seq_len(n_groups)))
+}
+
+
+check_slice_legend <- function(legend) {
+  corners <- c("bottomright", "bottom", "bottomleft", "left", "topleft", "top",
+               "topright", "right", "center")
+  if (length(legend) != 1 || is.na(legend) ||
+      !(is.logical(legend) || legend %in% corners)) {
+    slice_abort(
+      what = "`legend` must be TRUE, FALSE, or a position in the plot.",
+      hint = paste0("Use one of ", paste0('"', corners, '"', collapse = ", "), ".")
+    )
+  }
+}
+
+
+# Label the lines when there are several: one entry per group, and one per
+# combination of held values. With both, color reads as the group and line
+# type as the combination.
+draw_slice_legend <- function(prep, position) {
+  n_combos <- length(prep$combo_labels)
+  n_groups <- length(prep$groups)
+  lines <- prep$styles$lines
+  entry <- function(label, style, col = style$col) {
+    data.frame(label = label, col = col %||% par("col"),
+               lty = style$lty %||% par("lty"), lwd = style$lwd %||% par("lwd"))
+  }
+  entries <- list()
+  if (n_groups > 0) {
+    entries <- lapply(seq_len(n_groups), function(g) {
+      entry(paste0(prep$color_by, ": ", slice_value_text(prep$groups[g])),
+            lines[[(g - 1) * n_combos + 1]])
+    })
+  }
+  if (n_combos > 1) {
+    entries <- c(entries, lapply(seq_len(n_combos), function(i) {
+      if (n_groups > 0) entry(prep$combo_labels[i], lines[[i]], "gray30")
+      else entry(prep$combo_labels[i], lines[[i]])
+    }))
+  }
+  if (length(entries) == 0) return(invisible())
+  entries <- do.call(rbind, entries)
+
+  if (isTRUE(position)) {
+    # The corner with the fewest points, the top right on a tie
+    x <- grconvertX(prep$x_obs, "user", "npc")
+    y <- grconvertY(prep$y_obs, "user", "npc")
+    third <- 1 / 3
+    points_in <- c(topright = sum(x > 1 - third & y > 1 - third, na.rm = TRUE),
+                   topleft = sum(x < third & y > 1 - third, na.rm = TRUE),
+                   bottomright = sum(x > 1 - third & y < third, na.rm = TRUE),
+                   bottomleft = sum(x < third & y < third, na.rm = TRUE))
+    position <- names(which.min(points_in))
+  }
+  legend(position, legend = entries$label, col = entries$col, lty = entries$lty,
+         lwd = entries$lwd, bg = "white", box.col = "gray80", cex = 0.9)
+}
+
+
+# The x range of the plot that's open, without the 4% R adds on each side, so
+# that full_range = TRUE gives the same line here as in slice_2d().
+open_plot_xlim <- function() {
+  usr <- par("usr")[1:2]
+  if (par("xaxs") == "r") usr <- usr + c(1, -1) * diff(usr) * 0.04 / 1.08
+  if (par("xlog")) 10^usr else usr
+}
+
+
+# Held values as the caption and legend show them
+slice_value_text <- function(value) {
+  if (!is.numeric(value)) return(as.character(value))
+  vapply(value, function(v) format(if (abs(v) < 1000) signif(v, 4) else round(v, 1), digits = 15),
+         character(1))
 }
 
 
@@ -232,14 +472,24 @@ check_slice_fit_data <- function(model, orig_data, model_name = "model") {
 
 # This data preparation is shared by both slice_2d and add_slice_2d.
 # `dots` is list(...) from the caller: held-variable values plus any base
-# plotting arguments for lines().
+# plotting arguments for lines(). `xlim` is the x range full_range = TRUE fills
+# (NULL for the data's own), and `xlog` whether the x-axis is logged.
+#
+# In the result, `line` stacks every line: `id` counts them, held combinations
+# within groups. A projection band has lwr/upr but no fit.
 prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
-                               dots, model_name = "model", fn = "slice_2d") {
+                               dots, model_name = "model", fn = "slice_2d",
+                               predict_vars = list(), color_by = NULL,
+                               band = FALSE, full_range = FALSE, y_axis = NULL,
+                               xlim = NULL, xlog = FALSE) {
   # Validate the model and the simple arguments (helpers shared with
   # geom_slice; back_transform becomes NULL (auto), FALSE, or a function)
   check_slice_model(model, fn = fn)
   interval <- check_slice_interval(interval)
   back_transform <- check_back_transform(back_transform)
+  check_predict_vars(predict_vars, model)
+  band <- check_slice_band(band, interval, fn = fn)
+  check_slice_full_range(full_range)
   if (!is.numeric(n) || length(n) != 1 || is.na(n) || n < 2) {
     slice_abort(
       what = "`n` must be a single number of at least 2.",
@@ -283,6 +533,28 @@ prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
     )
   }
 
+  # The y-axis is the response variable, or an expression of it
+  y_expr <- if (is.null(y_axis)) as.name(y_name) else {
+    tryCatch(str2lang(y_axis), error = function(e) NULL)
+  }
+  if (is.null(y_expr) || !identical(all.vars(y_expr), y_name)) {
+    slice_abort(
+      what = "`y_axis` must be an expression of the model's response, as a string.",
+      hint = paste0("For example, 'y_axis = \"log(", y_name, ")\"'.")
+    )
+  }
+
+  if (!is.null(color_by) &&
+      (!is.character(color_by) || length(color_by) != 1 ||
+       !color_by %in% setdiff(predictor_vars, x_vars))) {
+    slice_abort(
+      what = "`color_by` must be the name of one model predictor that is not on the x-axis.",
+      hint = if (length(setdiff(predictor_vars, x_vars)) > 0) {
+        paste0("Use one of ", backticked(setdiff(predictor_vars, x_vars)), ".")
+      }
+    )
+  }
+
   # Extract original data (raw variables, not the model's transformed terms)
   orig_data <- slice_model_frame(model)
 
@@ -290,7 +562,10 @@ prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
   check_slice_fit_data(model, orig_data, model_name)
 
   # Validate x-axis values are numeric
-  x_obs <- eval(x_expr, orig_data)
+  env <- environment(formula(model))
+  x_quo <- rlang::new_quosure(x_expr, env)
+  y_quo <- rlang::new_quosure(y_expr, env)
+  x_obs <- rlang::eval_tidy(x_quo, data = orig_data)
   if (!is.numeric(x_obs)) {
     slice_abort(
       what = paste0("`x_axis` must be numeric; the class \"", class(x_obs)[1],
@@ -299,109 +574,113 @@ prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
     )
   }
 
-  # Find all other variables in the model
-  other_vars <- setdiff(predictor_vars, x_vars)
+  # Values given for predictors, in `...` or in predict_vars
+  given <- dots[names(dots) %in% predictor_vars & lengths(dots) > 0]
+  given[names(predict_vars)] <- predict_vars
+  check_predict_vars(given, model)
+  plot_args <- dots[!names(dots) %in% predictor_vars]
+  on_axis <- intersect(names(given), x_vars)
+  if (length(on_axis) > 0) {
+    slice_warn(
+      what = paste0("The value given for ", backticked(on_axis),
+                    " is ignored because it is on the x-axis."),
+      hint = "The x-axis variable varies along the line and cannot be held."
+    )
+  }
 
-  # For each "other" variable, determine what value to hold it at
-  other_vals <- lapply(other_vars, function(var) {
-    if (!is.null(dots[[var]])) {
-      dots[[var]]
-    } else {
-      col <- orig_data[[var]]
-      if (is.numeric(col)) {
-        m <- mean(col, na.rm = TRUE)
-        slice_inform(
-          what = paste0("Value for `", var, "` not specified - Used mean: ", round(m, 1)),
-          hint = paste0("To specify, use 'var_name = value', such as '",
-                        var, " = ", round(m, 1), "'")
-        )
-        m
-      } else if (is.factor(col)) {
-        l <- levels(col)[1]
-        slice_inform(
-          what = paste0("Value for `", var, "` not specified - Used first value: ", l),
-          hint = paste0("To specify, use 'var_name = value', such as '",
-                        var, " = ", l, "'")
-        )
-        l
-      } else {
-        slice_abort(
-          what = paste0("The model variable `", var, "` has unsupported class \"",
-                        class(col)[1], "\"."),
-          hint = paste0(fn, "() supports numeric and factor predictors.")
-        )
-      }
-    }
+  # A given value beats the grouping, as in geom_slice()
+  pinned_var <- setdiff(color_by, names(given))
+  band <- resolve_slice_band(band, given, predictor_vars, x_vars, pinned_var,
+                             orig_data, fn = fn)
+
+  # Every other predictor is held, at the values given or an imputed one
+  other_vars <- setdiff(predictor_vars, c(x_vars, pinned_var, band$var))
+  other_vals <- lapply(setNames(nm = other_vars), function(var) {
+    if (!is.null(given[[var]])) coerce_like(given[[var]], orig_data[[var]], var)
+    else impute_value(orig_data[[var]], var, fn = fn)
   })
-  other_vals <- setNames(other_vals, other_vars)
 
-  if (x_simple) {
-    # One predictor varies: an evenly spaced sequence across its data range
-    x_line <- seq(min(x_obs, na.rm = TRUE), max(x_obs, na.rm = TRUE), length.out = n)
-    newdata <- setNames(data.frame(x_line), x_axis)
-    for (var in other_vars) newdata[[var]] <- other_vals[[var]]
-  } else {
-    # The x-axis is an expression of several predictors: predict at the
-    # model's own data points, and place each prediction at the row's
-    # expression value. Held variables are never part of the x expression,
-    # so overwriting them does not move the points along x. `n` is unused.
-    newdata <- orig_data
-    for (var in other_vars) newdata[[var]] <- other_vals[[var]]
-    ord <- order(x_obs)
-    newdata <- newdata[ord, , drop = FALSE]
-    x_line <- x_obs[ord]
-  }
+  spec <- list(
+    model = model, raw_data = orig_data, x_quo = x_quo, x_simple = x_simple,
+    group_aes = if (length(pinned_var) > 0) list(colour = color_by) else list(),
+    facet_vars = character(0), facet_layout = data.frame(PANEL = 1),
+    held = other_vals, band = band,
+    y_fn = resolve_y_fn(model, y_quo, back_transform)
+  )
 
-  # Predict along the slice (a matrix of fit/lwr/upr when a confidence or
-  # prediction interval is requested, a plain vector otherwise)
-  preds <- predict(model, newdata = newdata, interval = interval)
+  # compute_slice_group() reads the x-axis from a ggplot2 scale; this stands in
+  to_axis <- if (xlog) log10 else identity
+  from_axis <- if (xlog) function(v) 10^v else identity
+  x_drawn <- if (xlog) x_obs[!is.na(x_obs) & x_obs > 0] else x_obs
+  x_scale <- list(
+    is_discrete = function() FALSE,
+    get_transformation = function() list(transform = to_axis, inverse = from_axis),
+    dimension = function() to_axis(range(xlim %||% x_drawn, na.rm = TRUE))
+  )
 
-  # Back-transform predictions onto the y-axis: FALSE means never, a function
-  # is applied directly, NULL (the default) infers from the model formula
-  inverse <- if (isFALSE(back_transform)) {
-    identity
-  } else if (is.function(back_transform)) {
-    back_transform
-  } else {
-    get_inverse_function(formula(model)) %||% identity
-  }
-
-  if (is.matrix(preds)) {
-    lo <- inverse(preds[, "lwr"])
-    hi <- inverse(preds[, "upr"])
-    # pmin/pmax keep the band upright when the inverse is decreasing (e.g. 1/x)
-    line <- data.frame(x = x_line, fit = inverse(preds[, "fit"]),
-                       lwr = pmin(lo, hi), upr = pmax(lo, hi))
-  } else {
-    line <- data.frame(x = x_line, fit = inverse(preds))
-  }
-
-  # Separate model values from plotting arguments in dots
-  plot_args <- dots[!names(dots) %in% other_vars]
-
-  # Generate caption
-  caption_text <- ""
-  for (i in seq_along(other_vars)) {
-    if (i > 1) {
-      caption_text <- paste0(caption_text, "; ")
+  # One set of lines per group, in the order of the variable's levels
+  groups <- if (!is.null(color_by)) sort(unique(orig_data[[color_by]][!is.na(x_obs)]))
+  n_combos <- max(prod(lengths(other_vals)), 1)
+  line <- do.call(rbind, lapply(seq_len(max(length(groups), 1)), function(g) {
+    rows <- if (is.null(groups)) rep(TRUE, length(x_obs)) else {
+      !is.na(orig_data[[color_by]]) & orig_data[[color_by]] == groups[g]
     }
-    if (is.numeric(other_vals[[i]])) {
-      caption_text <- paste0(caption_text, other_vars[i], ": ", round(other_vals[[i]], 1))
+    rows <- rows & !is.na(x_obs) & (!xlog | x_obs > 0)
+    if (!any(rows)) return(NULL)
+    group_data <- data.frame(x = to_axis(x_obs[rows]), y = NA_real_, PANEL = 1, group = g)
+    if (!is.null(groups)) group_data$colour <- groups[g]
+    drawn <- compute_slice_group(group_data, list(x = x_scale, y = NULL), spec,
+                                 n, interval, full_range)
+    out <- data.frame(
+      x = from_axis(drawn$x),
+      id = (g - 1) * n_combos + match(drawn$group, unique(drawn$group))
+    )
+    if (is.null(band)) out$fit <- drawn$y
+    out$lwr <- drawn$ymin
+    out$upr <- drawn$ymax
+    out
+  }))
+  # As a factor, so a group with nothing to draw still keeps its place
+  line$id <- factor(line$id, levels = seq_len(max(length(groups), 1) * n_combos))
+
+  # Label each combination by the variables that differ between them
+  several <- other_vals[lengths(other_vals) > 1]
+  combo_labels <- ""
+  if (length(several) > 0) {
+    combos <- expand.grid(lapply(several, slice_value_text), stringsAsFactors = FALSE)
+    combo_labels <- do.call(paste, c(Map(function(var, values) paste0(var, ": ", values),
+                                         names(combos), combos), sep = "; "))
+  }
+
+  # Caption the held values, in the model's order. Imputed values are rounded
+  # to 1 decimal; values the user gave are shown as they gave them.
+  caption_parts <- vapply(intersect(predictor_vars, c(other_vars, band$var)), function(var) {
+    values <- if (identical(var, band$var)) {
+      paste(slice_value_text(band$values), collapse = " to ")
+    } else if (is.null(given[[var]]) && is.numeric(other_vals[[var]])) {
+      round(other_vals[[var]], 1)
     } else {
-      caption_text <- paste0(caption_text, other_vars[i], ": ", other_vals[[i]])
+      paste(slice_value_text(other_vals[[var]]), collapse = ", ")
     }
-  }
+    paste0(var, ": ", values)
+  }, character(1))
 
+  styled <- names(plot_args) %in% c("col", "lty", "lwd")
   list(
     orig_data = orig_data,
     x_obs = x_obs,
-    y_obs = orig_data[[y_name]],
+    y_obs = rlang::eval_tidy(y_quo, data = orig_data),
     line = line,
     x_axis = x_axis,
     x_label = x_axis,
     y_name = y_name,
-    plot_args = plot_args,
-    caption_text = caption_text,
+    y_label = y_axis %||% y_name,
+    plot_args = plot_args[!styled],
+    styles = slice_line_styles(groups, n_combos, plot_args[styled]),
+    caption_text = paste(caption_parts, collapse = "; "),
+    color_by = color_by,
+    groups = groups,
+    combo_labels = combo_labels,
     other_vars = other_vars,
     other_vals = other_vals
   )

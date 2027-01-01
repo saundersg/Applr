@@ -17,8 +17,6 @@ output: html_document
 
 - (noted 2026-08-18) An invalid `style` through `geom_slice_subtitle(...)` warns and falls back to `"prettier"`, but `annotation_equation_args()` has already read it as a pinned style and dropped the `"brackets"` wrap fallback, so the subtitle can run off a narrow plot. Detecting it would put `style` validation back inside the annotation, which is what `...` exists to avoid — and the warning names the typo, which is the fix.
 
-- (noted 2026-11-11) **The two slicing engines disagree.** `geom_slice()` (`impute_value()`, `resolve_y_fn()`) and `slice_2d()`/`add_slice_2d()` (`prepare_slice_data()`) each resolve the slice their own way. For an unheld factor, `geom_slice()` uses the most common level and `slice_2d()` the first (`?drawit` promises the most common). For a character predictor, `geom_slice()` imputes it and `slice_2d()` stops. Imputation messages differ in wording and rounding (4 significant figures against 1 decimal). `geom_slice()` announces a back-transformation and `slice_2d()` doesn't, and when no inverse can be built, `slice_2d()` lets an unformatted "Error creating inverse: ..." message through. `slice_2d()` doesn't coerce `...` values the way `predict_vars` is coerced. A large fix: probably one shared slice resolver for both engines. The test suite pins each engine's current behaviour (cases `num_imputation`, `cond_imputation` and `cond_back_transform`).
-
 - (noted 2026-11-10) **A predictor converted inside the formula is imputed as a mean.** In `lm(mpg ~ wt + factor(cyl), mtcars)`, the raw `cyl` is numeric, so `geom_slice()` imputes 6.1875 and `predict()` fails because that isn't a level of `factor(cyl)`. The fix is to impute a level for any predictor the formula turns into a factor. The test suite has a case that expects the current failure (`num_imputation`); it will fail once this is fixed, and should then be rewritten to expect a level.
 
 - (noted 2026-11-11) **Found while writing the test cases.** Each has a case that pins today's behaviour and says so in a `KNOWN BUG` comment, so it fails once the bug is fixed:
@@ -40,6 +38,8 @@ output: html_document
   - A font or text size set *after* `geom_slice_subtitle()` or `geom_slice_caption()` isn't seen, because the text is wrapped when it is added. ggplot2 gives no simple point to warn from, so the `geom_slice_subtitle()` help page says to set the theme first.
 
 ## Resolved
+
+- ~~The two slicing engines disagree~~ — resolved 2027-01-01. `prepare_slice_data()` now resolves and predicts through `geom_slice()`'s own helpers (`impute_value()`, `coerce_like()`, `resolve_slice_band()`, `resolve_y_fn()`, `compute_slice_group()`), so unheld factors use the most common level in both and the messages match. `num_engines_agree` compares the two.
 
 - Resolved 2026-12-31, all from the lists found while writing the test cases:
   - ~~A `box_cox(y, lambda)` response was inverted at the first point only~~ and ~~a response wrapped in `I()` wasn't inverted~~ (`get_inverse_function()`; parentheses inside a response are now seen through too).

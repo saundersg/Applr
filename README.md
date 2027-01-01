@@ -457,7 +457,7 @@ arguments are sent to `lm_equation()`, including `style`.
 Create a new base-R plot showing a 2-D slice of a linear model.
 Unspecified `x_axis` defaults to the first variable in the model;
 unspecified predictor values are held at sensible defaults (numeric →
-mean, factor → first level) and reported in the caption.
+mean, factor → most common value) and reported in the caption.
 
 ``` r
 model <- lm(log(mpg) ~ disp + hp, data = mtcars)
@@ -467,6 +467,16 @@ slice_2d(model, x_axis = "hp", disp = 250, n = 150, col = "blue", lwd = 2)
 ```
 
 <img src="man/figures/README-slice-2d-1.png" alt="Base-R plot of mpg against disp with the back-transformed slice line and the held hp value in the caption"  />
+
+It draws the same slices as `geom_slice()`: several held values, one
+line per group (`color_by`), intervals and projection bands (`band`).
+
+``` r
+model <- lm(hwy ~ displ * drv + cyl, data = ggplot2::mpg)
+slice_2d(model, x_axis = "displ", color_by = "drv", cyl = c(4, 8))
+```
+
+<img src="man/figures/README-slice-2d-groups-1.png" alt="Base-R plot of hwy against displ with a colored line per drive type, solid for 4 cylinders and dashed for 8, and a legend"  />
 
 ### `add_slice_2d()`
 

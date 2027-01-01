@@ -1,8 +1,8 @@
 # CASE: cond_slice_2d
 # GROUP: slice_2d() and add_slice_2d()
 # Conditions from the base graphics functions: the x-axis, data changed
-# since the fit, a slice outside the plot, no plot open, and the deprecated
-# xaxis argument.
+# since the fit, a slice outside the plot, no plot open, the deprecated xaxis
+# argument, and bad values for color_by, band, y_axis and legend.
 
 model <- lm(mpg ~ wt + hp, data = mtcars)
 on_device <- function(code) function() {
@@ -47,6 +47,29 @@ raises("xaxis_deprecated_add", on_device(function() {
   add_slice_2d(model, xaxis = "wt", hp = 100)
 }), "warning", "The `xaxis` argument of `add_slice_2d()` is deprecated.",
        purpose = "add_slice_2d()'s old `xaxis` argument still works and warns in its own name.")
+raises("held_on_axis", on_device(function() slice_2d(model, x_axis = "wt", wt = 3, hp = 100)),
+       "warning", "The value given for `wt` is ignored because it is on the x-axis.",
+       purpose = "A value given for the x-axis predictor can't be held, so slice_2d() warns and draws the line anyway.")
+raises("held_not_level", function() {
+  slice_2d(lm(Sepal.Length ~ Petal.Length + Species, iris), x_axis = "Petal.Length", Species = "rosa")
+}, "error", '"rosa" is not a level of the model\'s factor `Species`',
+       purpose = "A misspelled factor level given in `...` stops slice_2d(), listing the real levels.")
+raises("color_by_on_axis", function() slice_2d(model, x_axis = "wt", color_by = "wt"), "error",
+       "`color_by` must be the name of one model predictor that is not on the x-axis.",
+       purpose = "slice_2d() refuses to group by the x-axis predictor, listing the others.")
+raises("band_with_interval", function() slice_2d(model, x_axis = "wt", band = TRUE, interval = "confidence"),
+       "error", "cannot be combined in one slice_2d() call",
+       purpose = "slice_2d() refuses a band and an interval together, as geom_slice() does, in its own name.")
+raises("band_on_factor", on_device(function() {
+  slice_2d(lm(Sepal.Length ~ Petal.Length + Species, iris), x_axis = "Petal.Length", band = "Species")
+}), c("warning", "message"), "is not numeric, so it has no range",
+       purpose = "A band over a factor warns and draws the plain line, pointing slice_2d() users to color_by.")
+raises("y_axis_not_response", function() slice_2d(model, x_axis = "wt", y_axis = "log(hp)"), "error",
+       "`y_axis` must be an expression of the model's response",
+       purpose = "slice_2d() refuses a y_axis that isn't made from the response, with an example that is.")
+raises("legend_position", function() slice_2d(model, x_axis = "wt", legend = "outside"), "error",
+       "`legend` must be TRUE, FALSE, or a position in the plot.",
+       purpose = "slice_2d() refuses an unknown legend position, listing the ones it knows.")
 
 test_that("when both x_axis and xaxis are given, x_axis wins", {
   prep <- suppressWarnings(suppressMessages(resolve_deprecated_xaxis("hp", "wt", "slice_2d")))

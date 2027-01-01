@@ -54,7 +54,7 @@ date: "2026-07-11"
 
 ## slice_2d
 
-- [ ] Allow character type
+- [x] Allow character type — DONE 2027-01-01
 - [ ] Subtitle/caption more similar to geom_slice_subtitle
 - [ ] Add `caption` and `subtitle` arguments. Default to `subtitle=TRUE` and `caption=FALSE`. If `caption=TRUE`, make `subtitle=FALSE` unless both are set to true explicitly
 

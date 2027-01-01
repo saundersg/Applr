@@ -12,6 +12,12 @@ add_slice_2d(
   back_transform = TRUE,
   interval = "none",
   ...,
+  predict_vars = list(),
+  color_by = NULL,
+  band = FALSE,
+  full_range = FALSE,
+  y_axis = NULL,
+  legend = FALSE,
   xaxis = NULL
 )
 }
@@ -23,21 +29,52 @@ is the first x var in the lm. May also be an expression of the model's
 predictors, such as \code{x_axis = "x * x_pos"}, in which case predictions are
 made at the model's own data points and placed at the expression's value.}
 
-\item{n}{Number of displayed points; default is 100}
+\item{n}{Number of points along each line; default is 100}
 
 \item{caption}{Boolean to include caption with values of predictor variables not shown in the chart, FALSE by default}
 
 \item{back_transform}{How to map predictions onto the y-axis when the
 model's response is transformed. Default \code{TRUE} auto-detects from the
-model formula; \code{FALSE} turns back-transformation off; a one-argument
-function (e.g. \code{exp}) or a name (\code{"log"}, \code{"log10"}, \code{"log2"}, \code{"sqrt"},
-\code{"exp"}, \code{"inverse"}) applies that transformation.}
+model formula (and says so in a message); \code{FALSE} turns
+back-transformation off; a one-argument function (e.g. \code{exp}) or a name
+(\code{"log"}, \code{"log10"}, \code{"log2"}, \code{"sqrt"}, \code{"exp"}, \code{"inverse"}) applies
+that transformation.}
 
-\item{interval}{Draw a shaded band around the line: \code{"none"} (default), or
+\item{interval}{Draw a shaded band around each line: \code{"none"} (default), or
 \code{"confidence"} / \code{"prediction"} for the corresponding \code{\link[=predict.lm]{predict.lm()}}
-interval.}
+interval. Cannot be combined with \code{band}.}
 
-\item{...}{Remaining vars (color, linetype, etc.)}
+\item{...}{Values to hold predictors at, such as \code{hp = 110}, and graphical
+parameters for the lines (\code{col}, \code{lty}, \code{lwd}, etc.). Giving a predictor
+several values draws one line per value, and several such predictors are
+crossed: \verb{hp = c(100, 200), wt = c(2, 3)} draws 4 lines. Give \code{col},
+\code{lty} or \code{lwd} several values to style the lines one by one; with
+\code{color_by}, \code{col} takes one color per group.}
+
+\item{predict_vars}{A named list of values to hold predictors at, as in
+\code{\link[=geom_slice]{geom_slice()}}. The same as naming them in \code{...}, but also works for a
+predictor that shares its name with an argument, such as \code{n}.}
+
+\item{color_by}{The name of one predictor to group by. Draws one line per
+value of it, in its own color, each spanning its own group's data.
+The same as mapping \code{color} in a ggplot with \code{\link[=geom_slice]{geom_slice()}}.}
+
+\item{band}{Draw a \emph{projection band}, two edge lines with shading between
+them, instead of a single line. \code{band = "variable"} spans that predictor:
+between the values you hold it at (e.g. \code{hp = c(100, 200)}), or its range
+in the data when you give none. \code{band = TRUE} infers the variable: the
+one given several values, or the single predictor not otherwise shown.}
+
+\item{full_range}{If \code{TRUE}, every line spans the plot's whole x range
+instead of stopping at its own group's data. Has no effect when \code{x_axis}
+is an expression.}
+
+\item{y_axis}{What the y-axis shows: \code{NULL} (default) for the response
+variable itself, or an expression of it such as \code{"log(mpg)"}.}
+
+\item{legend}{Label the lines when there are several. \code{TRUE} puts the legend
+in the emptiest corner, a position such as \code{"topright"} puts it there, and
+\code{FALSE} leaves it out. Default \code{FALSE}.}
 
 \item{xaxis}{Deprecated; use \code{x_axis} instead.}
 }
@@ -57,7 +94,23 @@ add_slice_2d(model)
 
 # Multiple slices on one plot
 plot(mpg ~ disp, data = mtcars)
-add_slice_2d(model, hp = min(mtcars$hp), col = "blue")
-add_slice_2d(model, hp = max(mtcars$hp), col = "red", lty = 2)
+add_slice_2d(model, x_axis = "disp", hp = range(mtcars$hp),
+             col = c("blue", "red"), lty = 1:2, legend = TRUE)
 
+# On a plot of the logged response
+plot(log(mpg) ~ disp, data = mtcars)
+add_slice_2d(model, x_axis = "disp", y_axis = "log(mpg)")
+
+# One panel per group, like facets
+iris_model <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+old <- par(mfrow = c(1, 3))
+for (s in levels(iris$Species)) {
+  plot(Sepal.Length ~ Petal.Length, data = iris[iris$Species == s, ], main = s)
+  add_slice_2d(iris_model, x_axis = "Petal.Length", Species = s)
+}
+par(old)
+
+}
+\seealso{
+\code{\link[=slice_2d]{slice_2d()}} to draw the plot as well.
 }

@@ -3,6 +3,8 @@
 # The base graphics plots slice_2d() draws and add_slice_2d() adds to.
 
 logged <- lm(log(mpg) ~ disp + hp, data = mtcars)
+by_drive <- lm(hwy ~ displ * drv + cyl, data = mpg)
+below_zero <- lm(mpg ~ hp, data = mtcars)
 
 judged_output("slice_2d_default", function() slice_2d(logged), type = "base_graphics",
               title = "slice_2d() defaults",
@@ -19,6 +21,25 @@ judged_output("add_slice_2d_overlay", function() {
 }, type = "base_graphics",
               title = "Two overlaid slices",
               checks = "add_slice_2d() adds lines to a plot you already have, each in its own style, and leaves the rest alone.")
+judged_output("several_values", function() slice_2d(logged, x_axis = "disp", hp = c(75, 150, 300)),
+              type = "base_graphics",
+              title = "Several held values",
+              checks = "Giving a predictor several values draws one line for each, told apart by color and named in a legend that keeps clear of the points.")
+judged_output("groups", function() {
+  slice_2d(by_drive, x_axis = "displ", color_by = "drv", cyl = c(4, 8))
+}, type = "base_graphics",
+              title = "Groups and held values",
+              checks = "color_by gives each group its own line, color and matching points, and lines stop where their group's points do. Line type tells held values apart.")
+judged_output("band", function() {
+  slice_2d(by_drive, x_axis = "displ", color_by = "drv", band = "cyl", cyl = c(5, 7))
+}, type = "base_graphics",
+              title = "Bands per group",
+              checks = "A band is two edge lines with shading between, one band per group in the group's color, and the caption gives its range.")
+judged_output("log_axes", function() {
+  slice_2d(below_zero, x_axis = "hp", log = "xy", interval = "prediction", xlab = "Horsepower", main = "Log axes")
+}, type = "base_graphics",
+              title = "Log axes",
+              checks = "On log axes the line stays smooth, a ribbon that goes below 0 runs off the bottom, and your own title and label are used.")
 
 test_that("With a ribbon, the y-axis is tall enough to show all of it.", {
   grDevices::pdf(NULL)
@@ -56,4 +77,16 @@ test_that("add_slice_2d() draws exactly the line slice_2d() would, and doesn't m
   b <- prepare_slice_data(m, "disp", 100, TRUE, "none", list(hp = 150), fn = "slice_2d")
   expect_equal(a$line, b$line)
   expect_equal(a$line$fit, expected_line(m, list(disp = a$line$x), list(hp = 150)))
+})
+
+test_that("You can give each line its own style, or each group its own color.", {
+  styles <- function(...) suppressMessages(
+    prepare_slice_data(by_drive, "displ", 10, TRUE, "none", list(cyl = c(4, 8), ...)))$styles$lines
+  drawn <- styles(drv = "f", col = c("blue", "red"), lty = 2)
+  expect_equal(drawn, list(list(col = "blue", lty = 2, lwd = 2), list(col = "red", lty = 2, lwd = 2)))
+  grouped <- suppressMessages(prepare_slice_data(by_drive, "displ", 10, TRUE, "none",
+                                                 list(cyl = 6, col = c("red", "green", "blue")), color_by = "drv"))
+  expect_equal(vapply(grouped$styles$lines, `[[`, "", "col"), c("red", "green", "blue"))
+  # One color for every line leaves line type to tell them apart
+  expect_equal(vapply(styles(drv = "f", col = "blue"), `[[`, 1L, "lty"), 1:2)
 })
