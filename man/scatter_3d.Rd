@@ -20,7 +20,8 @@ scatter_3d(
   back_transform = NULL,
   full_range = FALSE,
   opacity = 0.6,
-  subtitle = TRUE
+  subtitle = TRUE,
+  surface = TRUE
 )
 }
 \arguments{
@@ -81,6 +82,10 @@ stopping at its own group's data range.}
 
 \item{subtitle}{If \code{TRUE} (default), describe the model above the plot: its
 equation, any held values and a single slice.}
+
+\item{surface}{If \code{FALSE}, leave the surfaces out and keep everything else
+where it was. Useful with \code{slice} when an axis variable takes only a few
+values, because a surface also fills the gaps between them.}
 }
 \value{
 A plotly object (an interactive 3D plot). When printed — e.g. at

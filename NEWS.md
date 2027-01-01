@@ -6,7 +6,8 @@
   `geom_slice()`. Choose variables with plotly-style formulas, such as
   `scatter_3d(model, x = ~wt, y = ~hp, color = ~factor(cyl))`. New arguments:
   `x`, `y`, `z`, `color`, `predict_vars`, `interval`, `band`, `slice`,
-  `residuals`, `back_transform`, `full_range`, `opacity` and `subtitle`.
+  `residuals`, `back_transform`, `full_range`, `opacity`, `subtitle` and
+  `surface`.
 * `scatter_3d()`'s points are plain by default, as in the 2D plots, instead of
   shaded blue to yellow by the response. `colors` or a continuous
   `color` shades them.

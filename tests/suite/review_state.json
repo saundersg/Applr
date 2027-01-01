@@ -2969,6 +2969,28 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "widget_scatter_3d_more/hidden_surface": {
+    "agent_note": "Three lines, each through its own cylinder count's points, with no surface over the gaps and the axes still full length. slice shows a line on its surface; only this one shows a plot without one.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T12:39:43-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "505dea35ac81",
+    "parts": {
+      "figure": "74f709084da1",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "widget_scatter_3d_more/interval": {
     "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",

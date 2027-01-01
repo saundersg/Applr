@@ -447,8 +447,9 @@ slice_heading <- function(slice) paste0("slice at: ", slice$var, " = ", format_v
 SLICE_LINE_COLOR <- "black"
 
 # The surfaces, and what surface_heights() gives each: an interval or a band is a
-# closed shape, its two sheets joined by a wall.
-add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
+# closed shape, its two sheets joined by a wall. Hidden, they leave their lines
+# and labels behind.
+add_surfaces <- function(plot, spec, surfaces, interval, opacity, hidden) {
   x_axis <- spec$axes$x
   y_axis <- spec$axes$y
   band <- spec$band
@@ -477,6 +478,15 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
     group <- if (pinned) surface$level else paste("surface", i)
     name <- if (pinned) escape_html(surface$level) else ""
     add_sheet <- function(plot, x, y, z, opacity, ...) {
+      if (hidden) {
+        # Empty text at the extremes keeps the axes as long as the surface made
+        # them. A see-through surface would also block hovering over the points.
+        return(add_trace(
+          plot, type = "scatter3d", mode = "text", x = range(x_axis$show(x)),
+          y = range(y_axis$show(y)), z = range(z, na.rm = TRUE), text = "",
+          name = name, legendgroup = group, showlegend = FALSE, hoverinfo = "skip"
+        ))
+      }
       add_trace(plot, type = "surface", x = x_axis$show(x), y = y_axis$show(y), z = z,
                 opacity = opacity, colorscale = as_colorscale(surface$color),
                 showscale = FALSE, name = name, legendgroup = group,
@@ -690,6 +700,9 @@ add_points <- function(plot, spec, colors, residuals) {
 #'   line [geom_slice()] draws in 2D. Several lines are labelled with their
 #'   values; a single one is named above the plot. A surface that doesn't reach the value gets
 #'   no line.
+#' @param surface If `FALSE`, leave the surfaces out and keep everything else
+#'   where it was. Useful with `slice` when an axis variable takes only a few
+#'   values, because a surface also fills the gaps between them.
 #' @param residuals If `TRUE`, join each point to its own prediction. Needs every
 #'   predictor to be on an axis or pinned by the colour, because otherwise the
 #'   surface isn't the point's own prediction.
@@ -736,7 +749,8 @@ scatter_3d <- function(model, n = 50, colors = NULL,
                        x = NULL, y = NULL, z = NULL, color = NULL,
                        predict_vars = list(), interval = "none", band = FALSE,
                        slice = list(), residuals = FALSE, back_transform = NULL,
-                       full_range = FALSE, opacity = 0.6, subtitle = TRUE) {
+                       full_range = FALSE, opacity = 0.6, subtitle = TRUE,
+                       surface = TRUE) {
   check_slice_model(model, "scatter_3d")
   mapping <- list(x = surface_quosure(x, "x"), y = surface_quosure(y, "y"),
                   z = surface_quosure(z, "z"), colour = surface_quosure(color, "color"))
@@ -777,7 +791,7 @@ scatter_3d <- function(model, n = 50, colors = NULL,
 
   surfaces <- color_surfaces(surfaces, spec, colors)
   plot <- plot_ly() |>
-    add_surfaces(spec, surfaces, interval, opacity) |>
+    add_surfaces(spec, surfaces, interval, opacity, hidden = !surface) |>
     add_points(spec, colors, residuals)
 
   title <- if (subtitle) surface_subtitle(spec)

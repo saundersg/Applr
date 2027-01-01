@@ -18,6 +18,8 @@ held_slices_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
 interval_plot <- scatter_3d(curved, n = 15, interval = "prediction")
 band_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp")
 solid_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp", opacity = 1)
+few <- lm(mpg ~ wt * cyl, mtcars)
+hidden_plot <- scatter_3d(few, n = 15, x = ~wt, y = ~cyl, slice = list(cyl = c(4, 6, 8)), surface = FALSE)
 far_held <- lm(Sepal.Length ~ Sepal.Width + Petal.Width + Petal.Length + Species, iris)
 far_held_plot <- scatter_3d(far_held, n = 15, x = ~Sepal.Width, y = ~Petal.Width)
 
@@ -45,6 +47,9 @@ judged_output("slice", slice_plot,
 judged_output("held_slices", held_slices_plot,
               title = "Several slice lines on several surfaces",
               checks = "Each value of `slice` draws a line on every surface, straight above one another. Lines and surfaces are both labelled with their values.")
+judged_output("hidden_surface", hidden_plot,
+              title = "Slice lines without the surface",
+              checks = "With surface = FALSE, each cylinder count's line runs through that count's own points, with no surface over the counts in between.")
 judged_output("levels_held_at_overall_mean", far_held_plot,
               title = "Every level held at the overall mean",
               checks = "Petal.Length is held at its overall mean for every species, so the surfaces sit away from their own points: setosa's far above, virginica's below.")
@@ -158,6 +163,28 @@ test_that("Opacity sets how solid a surface is, and a band's two sides together 
   band <- opacities(band = "hp", opacity = 0.3)
   expect_equal(1 - (1 - band[1]) * (1 - band[2]), 0.3)
   expect_equal(opacities(band = "hp", opacity = 1), c(1, 1, 1))
+})
+
+test_that("Hiding the surface leaves everything else exactly as it was.", {
+  cases <- list(
+    list(few, x = ~wt, y = ~cyl, slice = list(cyl = c(4, 6, 8)), residuals = TRUE),
+    list(curved, interval = "prediction", slice = list(hp = 200)),
+    list(three, x = ~wt, y = ~qsec, band = "hp", slice = list(qsec = c(16, 20))),
+    list(species)
+  )
+  for (args in cases) {
+    shown <- figure(do.call(scatter_3d, c(args, n = 5)))
+    hidden <- figure(do.call(scatter_3d, c(args, n = 5, surface = FALSE)))
+    is_blank <- function(t) identical(t$mode, "text") && all(t$text == "")
+    expect_false(any(vapply(hidden$data, function(t) t$type == "surface", NA)))
+    expect_equal(Filter(Negate(is_blank), hidden$data), Filter(function(t) t$type != "surface", shown$data))
+    expect_equal(hidden$layout, shown$layout)
+    # The axes still have to reach as far as the surface did
+    for (axis in c("x", "y", "z")) {
+      reach <- function(figure) range(unlist(lapply(figure$data, `[[`, axis)), na.rm = TRUE)
+      expect_equal(reach(hidden), reach(shown))
+    }
+  }
 })
 
 # The labels from the lowest to the highest, and that each sits on a surface.
