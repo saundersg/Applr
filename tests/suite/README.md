@@ -29,7 +29,7 @@ sections; read it with `git show 8cccb4d:for_devs/test_suite_spec.md`.
 Rscript tests/suite/test.R    # the suite's own unit tests, about 2 min
 ```
 
-CI runs them too, on pushes to `test-suite-revision` that change what they test
+CI runs them too, on pushes to `main` that change what they test
 (`suite-unit-tests.yaml`), so while working you can run only the files that matter:
 `testthat::test_file("tests/suite/unit/test-server.R")`.
 
@@ -261,7 +261,7 @@ itself, a demo case, or a type.
 ## CI and the release check
 
 `.github/workflows/judged-outputs.yaml` runs `ci.R` on pushes to
-`test-suite-revision`, on Windows, macOS and Ubuntu. Each
+`main`, on Windows, macOS and Ubuntu. Each
 runner installs `pins/versions.csv` (record it again with `pins/record.R`
 after updating packages locally, then re-run the suite). `ci.R` runs every
 case, fingerprints its outputs without writing the review state, and compares

@@ -1,11 +1,11 @@
 # The judged-output suite's CI check (tests/suite/ci.R, spec: "CI"). Runs on
-# pushes to the test-suite branch, on saundersg/Applr only. Each
+# pushes to main, on saundersg/Applr only. Each
 # platform installs the pinned versions, compares every fingerprint with the
 # committed review state, and fails, warns or passes by review status. Forms
 # and views of any platform variant are uploaded as the run's artifact.
 on:
   push:
-    branches: [test-suite-revision]
+    branches: [main]
   workflow_dispatch:
 
 name: judged-outputs

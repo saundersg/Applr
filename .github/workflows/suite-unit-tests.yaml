@@ -1,9 +1,9 @@
 # The test suite's own unit tests (tests/suite/test.R): the inbox, fingerprints
-# and review rules, not Applr itself. Runs only when a push changes something
-# they test. The setup is mutation-check.yaml's, and shares its package cache.
+# and review rules, not Applr itself. Runs only when a push to main changes
+# something they test. The setup is mutation-check.yaml's, and shares its package cache.
 on:
   push:
-    branches: [test-suite-revision]
+    branches: [main]
     paths:
       - 'tests/suite/**.R'
       - 'tests/suite/pins/versions.csv'

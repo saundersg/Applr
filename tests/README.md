@@ -81,6 +81,6 @@ maintainer. They decide on the review page (`Rscript tests/suite/review.R`),
 the only thing that may write their decisions. A hook blocks any other edit,
 and any shell command that names those files.
 
-On `test-suite-revision`, CI runs every case on each push. Unreviewed or
-Rejected fails; Agent approved only warns. Pull requests into `main` run the
+On each push to `main`, CI runs every case. Unreviewed or Rejected fails,
+except for messages; Agent approved only warns. Pull requests into `main` run the
 expectations alone, as CRAN does.
