@@ -1,5 +1,34 @@
 # Changelog
 
+## Applr 1.1.0
+
+### Changes to equations
+
+- [`lm_equation()`](https://saundersg.github.io/Applr/reference/lm_equation.md),
+  [`lm_latex()`](https://saundersg.github.io/Applr/reference/lm_latex.md)
+  and the annotations built on them leave out
+  [`I()`](https://rdrr.io/r/base/AsIs.html),
+  [`factor()`](https://rdrr.io/r/base/factor.html) and
+  [`as.factor()`](https://rdrr.io/r/base/factor.html): `I(wt^2)` reads
+  `wt^2` and `factor(cyl)6` reads `(cyl="6")`. Parentheses stay where
+  the equation needs them. `style = "raw"` still prints the names
+  exactly as R writes them.
+- [`lm_latex()`](https://saundersg.github.io/Applr/reference/lm_latex.md)
+  typesets powers as superscripts, and escapes characters LaTeX treats
+  specially, such as `_`.
+
+### Clearer warnings and errors
+
+- [`geom_slice_subtitle()`](https://saundersg.github.io/Applr/reference/geom_slice_subtitle.md)
+  and
+  [`geom_slice_caption()`](https://saundersg.github.io/Applr/reference/geom_slice_caption.md)
+  warn when their text can’t fit the plot even after wrapping, since a
+  cut-off equation can read as a different one.
+- [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md)
+  stops with an explanation when given more than one color, and points
+  to
+  [`scale_color_manual()`](https://ggplot2.tidyverse.org/reference/scale_manual.html).
+
 ## Applr 1.0.0
 
 CRAN release: 2026-10-22

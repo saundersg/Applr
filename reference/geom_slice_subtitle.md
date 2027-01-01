@@ -58,7 +58,8 @@ geom_slice_subtitle(model = TRUE, prepend = "", append = "", ..., wrap = TRUE)
   sign. `FALSE` leaves the text as one line per item, however far it
   runs off the plot. A number is a width in inches to wrap to instead of
   measuring — useful when the plot will be drawn at a size other than
-  the current device, as with `ggsave(width = )`.
+  the current device, as with `ggsave(width = )`. When a line can't be
+  made to fit, a warning says so.
 
 ## Value
 

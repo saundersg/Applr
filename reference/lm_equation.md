@@ -5,7 +5,12 @@ showing the relationship between the response variable and predictors.
 Coefficients are rounded to 3 significant figures for readability. Terms
 are named as in the fitted coefficients, so factor predictors show one
 term per dummy level (e.g. `2.1*gB`) and models without an intercept
-print no intercept.
+print no intercept. [`I()`](https://rdrr.io/r/base/AsIs.html) is left
+out, so `I(wt^2)` reads `wt^2`; its parentheses stay only where the
+equation needs them, as in `2.1*(wt + hp)`.
+[`factor()`](https://rdrr.io/r/base/factor.html) and
+[`as.factor()`](https://rdrr.io/r/base/factor.html) are left out too, so
+`factor(cyl)` reads `(cyl="6")`.
 
 ## Usage
 
@@ -24,7 +29,9 @@ lm_equation(model, style = c("prettier", "brackets", "raw"))
   How factor terms are named. `"prettier"` (the default) spells out the
   factor name and level (e.g. `4.09*(Species="setosa")`), `"brackets"`
   shows the level alone (e.g. `4.09*[setosa]`), and `"raw"` keeps the
-  design-matrix names (e.g. `4.09*Speciessetosa`).
+  design-matrix names (e.g. `4.09*Speciessetosa`),
+  [`I()`](https://rdrr.io/r/base/AsIs.html) and
+  [`factor()`](https://rdrr.io/r/base/factor.html) included.
 
 ## Value
 
@@ -61,7 +68,7 @@ lm_equation(model, style = "raw")
 
 # Transformed terms and interactions
 lm_equation(lm(mpg ~ wt + I(wt^2), data = mtcars))
-#> [1] "mpg = 49.9 - 13.4*wt + 1.17*I(wt^2)"
+#> [1] "mpg = 49.9 - 13.4*wt + 1.17*wt^2"
 lm_equation(lm(Sepal.Length ~ Sepal.Width * Species, data = iris))
 #> [1] "Sepal.Length = 2.64 + 0.69*Sepal.Width + 0.901*(Species=\"versicolor\") + 1.27*(Species=\"virginica\") + 0.175*Sepal.Width:(Species=\"versicolor\") + 0.211*Sepal.Width:(Species=\"virginica\")"
 

@@ -5,7 +5,10 @@ equation suitable for inclusion in R Markdown documents, academic
 papers, or presentations. The output includes underbrace notation to
 clearly label predicted values and predictor variables, making it ideal
 for educational or presentation purposes. Coefficients are rounded to 3
-significant figures.
+significant figures. Terms are named as in
+[`lm_equation()`](https://saundersg.github.io/Applr/reference/lm_equation.md),
+with powers typeset as superscripts, and characters LaTeX treats
+specially, such as `_`, are escaped.
 
 ## Usage
 
@@ -24,7 +27,9 @@ lm_latex(model, style = c("prettier", "brackets", "raw"))
   How factor terms are labelled. `"prettier"` (the default) spells out
   the factor name and level (e.g. `(Species="setosa")`), `"brackets"`
   shows the level alone (e.g. `[setosa]`), and `"raw"` keeps the
-  design-matrix names (e.g. `Speciessetosa`).
+  design-matrix names (e.g. `Speciessetosa`),
+  [`I()`](https://rdrr.io/r/base/AsIs.html) and
+  [`factor()`](https://rdrr.io/r/base/factor.html) included.
 
 ## Value
 
@@ -46,7 +51,7 @@ lm_latex(lm(mpg ~ wt, data = mtcars))
 
 # Multiple predictors and a transformed term
 lm_latex(lm(mpg ~ disp + hp + I(hp^2), data = mtcars))
-#> $$\underbrace{\hat{Y_i}}_{\text{Pred. mpg}} = 37.4 - 0.0189\underbrace{X_{1i}}_{\text{disp}} - 0.138\underbrace{X_{2i}}_{\text{hp}} + 0.00028\underbrace{X_{3i}}_{\text{I(hp^2)}}$$
+#> $$\underbrace{\hat{Y_i}}_{\text{Pred. mpg}} = 37.4 - 0.0189\underbrace{X_{1i}}_{\text{disp}} - 0.138\underbrace{X_{2i}}_{\text{hp}} + 0.00028\underbrace{X_{3i}}_{\text{hp}^2}$$
 
 # Factor predictor with interactions, spelled out by default
 model <- lm(Sepal.Length ~ Sepal.Width * Species, data = iris)
