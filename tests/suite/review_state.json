@@ -1171,14 +1171,14 @@
     "agent_note": "",
     "rejection_note": "",
     "who": "runner",
-    "when": "2026-12-31T13:03:52-0700",
+    "when": "2027-01-01T09:50:15-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "bdf6cf2435bc",
+    "fingerprint": "96e859c7fa49",
     "parts": {
-      "main": "bdf6cf2435bc"
+      "main": "96e859c7fa49"
     },
     "engine_version": "",
     "status": "Unreviewed"
@@ -1211,38 +1211,6 @@
     "fingerprint": "0e07e27efe06",
     "parts": {
       "main": "0e07e27efe06"
-    },
-    "engine_version": "",
-    "status": "Unreviewed"
-  },
-  "cond_scatter_3d/slider_nothing_to_move": {
-    "agent_note": "",
-    "rejection_note": "",
-    "who": "runner",
-    "when": "2026-12-31T13:03:52-0700",
-    "case": "cond_scatter_3d",
-    "type": "conditions",
-    "view": "text",
-    "states": "conditions",
-    "fingerprint": "45d225f137fc",
-    "parts": {
-      "main": "45d225f137fc"
-    },
-    "engine_version": "",
-    "status": "Unreviewed"
-  },
-  "cond_scatter_3d/slider_unknown": {
-    "agent_note": "",
-    "rejection_note": "",
-    "who": "runner",
-    "when": "2026-12-31T13:03:52-0700",
-    "case": "cond_scatter_3d",
-    "type": "conditions",
-    "view": "text",
-    "states": "conditions",
-    "fingerprint": "d075cbe00258",
-    "parts": {
-      "main": "d075cbe00258"
     },
     "engine_version": "",
     "status": "Unreviewed"
@@ -2213,6 +2181,22 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
+  "look_groups/held_overall": {
+    "agent_note": "Right for the current default: with Petal.Length at 3.758 for every species, setosa's line is far above its points and virginica's below. The other outputs here hold nothing so far from a group's data.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:53:36-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ed5769283ecc",
+    "parts": {
+      "main": "ed5769283ecc"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
   "look_groups/unused_facet": {
     "agent_note": "The three lines lie along the same line, each cut to its panel's data. New: the only plot faceted by something outside the model.",
     "rejection_note": "",
@@ -2903,6 +2887,28 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "widget_scatter_3d_more/band": {
+    "agent_note": "One closed skyblue shape with one legend entry and every point readable through it. Unlike interval, it has no surface inside: its two faces are the model at hp = 52 and 335.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:53:30-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "f9e54db1b334",
+    "parts": {
+      "figure": "91e1f28105d5",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "widget_scatter_3d_more/held": {
     "agent_note": "Unlike levels, the surfaces differ by a held value: two surfaces named hp = 100 and hp = 300 in the legend, points neutral grey.",
     "rejection_note": "",
@@ -2926,10 +2932,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/interval": {
-    "agent_note": "The only output with an interval: two fainter surfaces above and below the fit, flaring at the edges, enclosing the points.",
+    "agent_note": "The interval's two edges are now joined at the sides into one faint shell, light enough to read the surface and points through it from every angle.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-31T13:08:50-0700",
+    "when": "2027-01-01T09:53:28-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -2938,9 +2944,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "471f7b96e894",
+    "fingerprint": "aa58d0209675",
     "parts": {
-      "figure": "0141047f1714",
+      "figure": "453e746b0c44",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2969,6 +2975,28 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "widget_scatter_3d_more/levels_held_at_overall_mean": {
+    "agent_note": "Right for the current default: Petal.Length is 3.758 for every species, so setosa's surface floats above its points and virginica's sits below. levels can't show this, as it holds nothing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:53:33-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "ad999cd3f6fa",
+    "parts": {
+      "figure": "2672743f34fb",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "widget_scatter_3d_more/slice": {
     "agent_note": "The slice line lies on the twisted surface at qsec = 18 and runs from edge to edge; unlike held, it shows a cut through one surface.",
     "rejection_note": "",
@@ -2985,28 +3013,6 @@
     "fingerprint": "b5478e37bdbc",
     "parts": {
       "figure": "e19f0d1cec08",
-      "presets": "4d0746003d0e",
-      "shell": "3634b05d2a92"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
-  "widget_scatter_3d_more/slider": {
-    "agent_note": "The only output with a slider: it opens near hp's mean, and dragging it to 335 in the playground lowered the surface and slice line together while points and axis stayed still.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-12-31T13:08:50-0700",
-    "case": "widget_scatter_3d_more",
-    "type": "plotly_3d",
-    "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
-    "fingerprint": "e563e66fe70e",
-    "parts": {
-      "figure": "37cb7641f4f1",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },

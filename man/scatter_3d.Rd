@@ -39,11 +39,14 @@ response. Each axis may be an expression of one variable, such as
 aren't on an axis, such as \code{predict_vars = list(hp = 110)}. Several values
 draw one surface per value, and several such variables are crossed.}
 
-\item{interval}{Draw the edges of an interval as two fainter surfaces: \code{"none"}
-(default), \code{"confidence"} or \code{"prediction"}. Cannot be combined with \code{band}.}
+\item{interval}{Draw an interval as a fainter closed shape around the surface:
+\code{"none"} (default), \code{"confidence"} or \code{"prediction"}. Cannot be combined
+with \code{band}.}
 
-\item{band}{Draw the reach of one predictor as two surfaces, one at each end of
-its range. Takes the same values as in \code{\link[=geom_slice]{geom_slice()}}.}
+\item{band}{Draw the reach of one predictor as a closed shape between the
+surfaces at each end of its range. Takes the same values as in
+\code{\link[=geom_slice]{geom_slice()}}. Raise \code{opacity} to 1 for a solid, which hides the points
+inside it.}
 
 \item{slice}{A named list of values for the predictors on the axes, such as
 \code{slice = list(hp = 110)}. Each value draws a line on the surface: the same

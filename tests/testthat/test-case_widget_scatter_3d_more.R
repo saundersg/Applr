@@ -1,7 +1,7 @@
 # CASE: widget_scatter_3d_more
 # GROUP: scatter_3d()
 # scatter_3d() with more than two predictors, and what it can add to a surface:
-# levels, held values, intervals, slices and residuals.
+# levels, held values, bands, intervals, slices and residuals.
 
 species <- lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris)
 three <- lm(mpg ~ wt * qsec + hp, mtcars)
@@ -13,6 +13,9 @@ slice_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec),
 held_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec),
                         predict_vars = list(hp = c(100, 300)))
 interval_plot <- scatter_3d(curved, n = 15, interval = "prediction")
+band_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec), band = "hp")
+far_held <- lm(Sepal.Length ~ Sepal.Width + Petal.Width + Petal.Length + Species, iris)
+far_held_plot <- scatter_3d(far_held, n = 15, mapping = aes(x = Sepal.Width, y = Petal.Width))
 
 judged_output("levels", levels_plot,
               title = "One surface per level",
@@ -22,10 +25,16 @@ judged_output("held", held_plot,
               checks = "Two values of a predictor that isn't on an axis draw two surfaces, told apart by the legend.")
 judged_output("interval", interval_plot,
               title = "Prediction interval",
-              checks = "A prediction interval is two fainter surfaces, one above and one below, with nearly every point between them.")
+              checks = "A prediction interval is a fainter closed shape around the surface, with nearly every point inside it.")
+judged_output("band", band_plot,
+              title = "Band",
+              checks = "A band is one closed shape in one colour, with one legend entry and the points visible inside it.")
 judged_output("slice", slice_plot,
               title = "Slice line",
               checks = "The slice line lies on the surface at one value of qsec, from edge to edge.")
+judged_output("levels_held_at_overall_mean", far_held_plot,
+              title = "Every level held at the overall mean",
+              checks = "Petal.Length is held at its overall mean for every species, so the surfaces sit away from their own points: setosa's far above, virginica's below.")
 
 # plotly tags built vectors with an apiSrc attribute; the values are what count.
 strip_api <- function(x) {
@@ -76,11 +85,39 @@ test_that("A slice line is drawn only on the surfaces that reach its value.", {
 })
 
 test_that("An interval's surfaces are exactly the interval predict() gives.", {
-  s <- traces_of(interval_plot, "surface")
+  s <- traces_of(interval_plot, "surface")[1:3]
   grid <- setNames(expand.grid(as.vector(s[[1]]$x), as.vector(s[[1]]$y)), c("wt", "hp"))
   e <- expected_line(curved, grid, interval = "prediction")
   as_z <- function(v) t(matrix(v, nrow = 15))
   expect_equal(lapply(s, function(t) unname(t$z)), list(as_z(e$y), as_z(e$ymin), as_z(e$ymax)))
+})
+
+test_that("The sides of an interval or a band run exactly from one sheet's edge to the other's.", {
+  for (plot in list(interval_plot, band_plot)) {
+    s <- traces_of(plot, "surface")
+    wall <- s[[length(s)]]
+    sheets <- s[length(s) - 2:1]
+    for (i in 1:2) {
+      sheet <- sheets[[i]]
+      z <- mapply(function(x, y) sheet$z[sheet$y == y, sheet$x == x], wall$x[i, ], wall$y[i, ])
+      expect_equal(unname(wall$z[i, ]), z)
+    }
+    # All the way round: every edge point of the grid, ending where it began
+    rim <- expand.grid(x = as.vector(sheet$x), y = as.vector(sheet$y))
+    rim <- rim[rim$x %in% range(rim$x) | rim$y %in% range(rim$y), ]
+    expect_setequal(paste(wall$x[1, ], wall$y[1, ]), paste(rim$x, rim$y))
+    expect_equal(wall$z[, 1], wall$z[, ncol(wall$z)])
+  }
+})
+
+test_that("A band runs between the model at each end of its range, under one legend entry.", {
+  s <- traces_of(band_plot, "surface")
+  for (i in 1:2) {
+    expect_equal(unname(s[[i]]$z), expected_surface(three, s[[i]], "wt", "qsec", list(hp = range(mtcars$hp)[i])))
+  }
+  expect_equal(vapply(s, function(t) isTRUE(t$showlegend), NA), c(TRUE, FALSE, FALSE))
+  expect_equal(s[[1]]$name, "hp from 52 to 335")
+  expect_true(figure(band_plot)$layout$showlegend)
 })
 
 test_that("A number the formula turns into levels, factor(cyl), gets a surface per level.", {
@@ -94,7 +131,7 @@ test_that("autoplot(type = \"3d\") passes on its mapping, and an interval only w
   auto <- function(...) autoplot(three, aes(x = wt, y = qsec), type = "3d", summary = FALSE,
                                  predict_vars = list(hp = 110), n = 5, ...)
   expect_length(traces_of(auto(), "surface"), 1)
-  expect_length(traces_of(auto(interval = "confidence"), "surface"), 3)
+  expect_length(traces_of(auto(interval = "confidence"), "surface"), 4)
   expect_equal(figure(auto())$layout$scene$yaxis$title, "qsec")
 })
 

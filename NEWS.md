@@ -6,6 +6,7 @@
   `geom_slice()`. New arguments: `mapping`, `predict_vars`, `interval`, `band`,
   `slice`, `residuals`, `back_transform`, `full_range`, `opacity` and
   `subtitle`.
+* `scatter_3d()` draws an interval or a band as a closed shape.
 * `scatter_3d()` back-transforms a transformed response, so the surface and the
   points share a scale. Before, `lm(log(y) ~ ...)` drew them on different ones.
 * `scatter_3d()`'s default grid is now 50 points per axis instead of 100.
