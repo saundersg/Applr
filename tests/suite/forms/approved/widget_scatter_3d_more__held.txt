@@ -81,7 +81,7 @@
       "showlegend": false,
       "text": "hp: 100",
       "textfont": {
-        "color": "#4A7181FF",
+        "color": "#87CEEB",
         "size": 13
       },
       "textposition": "top right",
@@ -114,7 +114,7 @@
       "showlegend": false,
       "text": "hp: 300",
       "textfont": {
-        "color": "#4A7181FF",
+        "color": "#87CEEB",
         "size": 13
       },
       "textposition": "bottom right",

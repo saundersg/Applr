@@ -670,5 +670,47 @@
     "decision": "approve",
     "note": "",
     "when": "2027-01-01T11:48:07-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held_slices",
+    "fingerprint": "7da920c4be38",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:10-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held",
+    "fingerprint": "f8981fc2c82b",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:24-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/interval_slice",
+    "fingerprint": "478c6dff31d7",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:48-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/band",
+    "fingerprint": "a6cdad4f8ab2",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:56-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/solid",
+    "fingerprint": "78a6fc11785d",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:01:01-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/slice",
+    "fingerprint": "1af64af04361",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:01:09-0700"
   }
 ]
