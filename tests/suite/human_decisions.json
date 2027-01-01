@@ -558,5 +558,75 @@
     "decision": "approve",
     "note": "",
     "when": "2026-12-30T17:24:12-0700"
+  },
+  {
+    "id": "look_exact_fit/scatter_3d",
+    "fingerprint": "4c23fde39024",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:01:29-0700"
+  },
+  {
+    "id": "look_groups/held_overall",
+    "fingerprint": "ed5769283ecc",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:01:48-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/levels",
+    "fingerprint": "aa37b6b54c58",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:02:26-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/interval",
+    "fingerprint": "e7976bc868c5",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:03:17-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/band",
+    "fingerprint": "f9e54db1b334",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:04:03-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/slice",
+    "fingerprint": "5c616566a56d",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:04:51-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/levels_held_at_overall_mean",
+    "fingerprint": "ad999cd3f6fa",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:05:11-0700"
+  },
+  {
+    "id": "widget_scatter_3d/curved",
+    "fingerprint": "76106bca190c",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:05:39-0700"
+  },
+  {
+    "id": "widget_scatter_3d/twisted",
+    "fingerprint": "7316e6416605",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:06:11-0700"
+  },
+  {
+    "id": "scatter_3d_two_predictors/widget",
+    "fingerprint": "dae7e8387dee",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:06:30-0700"
   }
 ]
