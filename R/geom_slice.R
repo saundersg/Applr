@@ -264,6 +264,20 @@ check_slice_interval <- function(interval) {
   interval
 }
 
+# A fixed color overrides the plot's color mapping, so one color per group would
+# lose the very groups it was meant for.
+check_slice_color <- function(params) {
+  for (arg in intersect(c("color", "colour", "col"), names(params))) {
+    if (length(params[[arg]]) > 1) {
+      slice_abort(
+        what = paste0("`", arg, "` must be a single color."),
+        hint = paste0("To choose each group's color, use 'aes(color = ...)' in the plot ",
+                      "and add 'scale_color_manual(values = ...)'.")
+      )
+    }
+  }
+}
+
 # Validate `band` at construction time; returns FALSE, TRUE, or the variable
 # name. Whether a named variable can actually band (it must be a model
 # predictor the plot doesn't already show) is only knowable once the plot's
@@ -1145,6 +1159,7 @@ geom_slice <- function(model,
       hint = "For example, 'n = 100'."
     )
   }
+  check_slice_color(list(...))
   # How the user referred to the model, for messages about it ("model" if the
   # call was too complex to name it).
   model_expr <- substitute(model)

@@ -1,3 +1,22 @@
+# Applr 1.1.0
+
+## Changes to equations
+
+* `lm_equation()`, `lm_latex()` and the annotations built on them leave out
+  `I()`, `factor()` and `as.factor()`: `I(wt^2)` reads `wt^2` and
+  `factor(cyl)6` reads `(cyl="6")`. Parentheses stay where the equation needs
+  them. `style = "raw"` still prints the names exactly as R writes them.
+* `lm_latex()` typesets powers as superscripts, and escapes characters LaTeX
+  treats specially, such as `_`.
+
+## Clearer warnings and errors
+
+* `geom_slice_subtitle()` and `geom_slice_caption()` warn when their text can't
+  fit the plot even after wrapping, since a cut-off equation can read as a
+  different one.
+* `geom_slice()` stops with an explanation when given more than one color, and
+  points to `scale_color_manual()`.
+
 # Applr 1.0.0
 
 First stable release. The public API documented here is covered by a

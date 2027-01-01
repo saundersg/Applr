@@ -37,7 +37,8 @@ continuation lines hanging under the right-hand side of the equal sign.
 \code{FALSE} leaves the text as one line per item, however far it runs off the
 plot. A number is a width in inches to wrap to instead of measuring —
 useful when the plot will be drawn at a size other than the current
-device, as with \code{ggsave(width = )}.}
+device, as with \code{ggsave(width = )}. When a line can't be made to fit, a
+warning says so.}
 }
 \value{
 An object that sets the plot caption when added to a ggplot.

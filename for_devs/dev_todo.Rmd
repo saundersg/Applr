@@ -11,7 +11,7 @@ date: "2026-07-11"
 - [ ] **priority: high** — `devtools::check()` clean, then bump Version to 1.0.0 and tag (see `release_plan_1.0.md` Phase 4)
 - [ ] Fix remaining errors in `known_issues.Rmd`
 - [ ] Simplify context in CLAUDE.md - move to either skill or tests/README.md
-- [ ] Refactor test suite following `for_devs/testing_revisions.md`
+- [x] Refactor test suite
 - [ ] Consider a refactor that moves shared logic across all plotting functions to a common location
   - [ ] This in connection with sliders, animations, and improved scatter_3d
 - [ ] Fix folder generation on render README.Rmd
@@ -34,7 +34,6 @@ date: "2026-07-11"
 
 ## lm_equation/lm_latex
 
-- [ ] Remove "I()" when prettier=TRUE
 - [ ] Add "threshold" or "round" that sets very small numbers to 0; has a default, but can be specified or set to FALSE
 - [ ] Can this display in a report without copy/paste?
 - [ ] Additional styles
@@ -77,41 +76,37 @@ date: "2026-07-11"
 ## Complete
 
 - [x] Get geom_slice working under the most common conditions
-  - [x] Any y transformation (incl. inline `aes(x, log(y))` and `scale_y_log10()` — gs_09–11, gs_25, gs_26)
+  - [x] Any y transformation (incl. inline `aes(x, log(y))` and `scale_y_log10()`)
   - [x] An x axis matching its first variable
-  - [x] An x axis expression (`aes(x * x_pos, y)`, `aes(log(x), y)` — gs_19–23) and `scale_x_log10()` (gs_24)
-  - [x] Grouping (gs_07, gs_17)
-  - [x] Faceting (gs_08, gs_14, gs_17)
-  - [x] A third invisible variable (y ~ x + x2) — imputed with a message (gs_02, gs_18)
-- [x] Add ground truth reference for gs_39
+  - [x] An x axis expression (`aes(x * x_pos, y)`, `aes(log(x), y)`) and `scale_x_log10()`
+  - [x] Grouping
+  - [x] Faceting
+  - [x] A third invisible variable (y ~ x + x2) — imputed with a message
 - [x] geom_slice test cases 
-  - [x] explicit / string / disabled `back_transform`, transformed-axis, and exp/square y-transforms — gs_40–gs_45 (2026-07-07)
-  - [x] both intervals on one plot — gs_46 (2026-07-07)
-  - [x] real-data interaction with grouping and natural colors — gs_47 (2026-07-07)
-  - [x] error on a discrete x-axis — gs_48 (2026-07-07)
+  - [x] explicit / string / disabled `back_transform`, transformed-axis, and exp/square y-transforms (2026-07-07)
+  - [x] both intervals on one plot (2026-07-07)
+  - [x] real-data interaction with grouping and natural colors (2026-07-07)
+  - [x] error on a discrete x-axis (2026-07-07)
 - [x] Separate multi-plot test files
 - [x] deprecate geom_fit — removed 2026-07-07 (courtesy error stub in `R/deprecated.R`); `geom_add_slice_2d` deleted outright
-- [x] Refactor report.Rmd and related renderers to single render everything (currently renders everything twice to accomodate the snapshot)
-- [x] Test use case of ggplot(data, aes(x, log(y))) + geom_slice(lm) — gs_26
-- [x] Also test ggplot(...) + ... + scale_y_log() or something like that — gs_24 / gs_25
+- [x] Test use case of ggplot(data, aes(x, log(y))) + geom_slice(lm)
+- [x] Also test ggplot(...) + ... + scale_y_log() or something like that
 - [x] Add error to check if the data being plotted is the same as the data the lm was fit to
   - [x] `geom_slice` 
 - [x] Remove %>% in favor of |>
-- [x] `autoplot(lm)` (takes minimal arguments, feasts/ggtime is a good example) — DONE 2026-07-07 (`autoplot.lm(object, ..., x_axis =)`: scatter + geom_slice from the model's own data, first numeric predictor on x, `...` forwarded to geom_slice, `autoplot` generic re-exported; cases ap_01–ap_11)
-- [x] Add confidence and prediction interval to `geom_slice` — DONE 2026-07-07 (`interval = "confidence"/"prediction"`, GeomSlice now inherits GeomSmooth; cases gs_33/gs_34)
+- [x] `autoplot(lm)` (takes minimal arguments, feasts/ggtime is a good example) — DONE 2026-07-07 (`autoplot.lm(object, ..., x_axis =)`: scatter + geom_slice from the model's own data, first numeric predictor on x, `...` forwarded to geom_slice, `autoplot` generic re-exported)
+- [x] Add confidence and prediction interval to `geom_slice` — DONE 2026-07-07 (`interval = "confidence"/"prediction"`, GeomSlice now inherits GeomSmooth)
 - [x] Add standards to `decisions.Rmd` (like error format)
-- [x] Make sure existing ground truth tests are accurate
 - [x] Refactor geom_slice for cleanness, consistency, and readability - full rewrite 2026-07-07, see `for_devs/geom_slice_progress.Rmd`
   - [x] Follows ggplot conventions - proper `Layer` subclass via `layer(layer_class = ...)`
   - [x] Solid error handling
     - [x] Error messages consistent with style guide in decisions.Rmd
-- [x] Allow passing a range of values for a slice, plotting multiple lines in one function (ie x2=c(1,2,3),x3=c(1,4) plots 6 lines) — DONE 2026-07-07 (multi-value `predict_vars`, values crossed with `expand.grid`; cases gs_35/gs_36). All lines currently use the default color; per-value styling/labeling still undesigned.
+- [x] Allow passing a range of values for a slice, plotting multiple lines in one function (ie x2=c(1,2,3),x3=c(1,4) plots 6 lines) — DONE 2026-07-07 (multi-value `predict_vars`, values crossed with `expand.grid`). All lines currently use the default color; per-value styling/labeling still undesigned.
 - [x] band function - is it separate or does it live within geom_slice?
 - [x] geom_slice_text labels end of lines
 - [x] geom_slice_subtitle creates a subtitle showing the model and held values
 - [x] Consider fancy formatter for lm_equation and geom_slice_subtitle that communicates factors clearer such as `4.09*(g="B")` instead of `gB`
 - [x] Edit naming conditions in `decisions.Rmd`
-- [x] Fix gs_53-56 to render a plot (most if not all)
 - [x] `autoplot(model, type = "3d")` delegates to `scatter_3d()` (2-D slice remains the default); non-numeric predictors get a clean error rather than a broken plot.
 - [x] Tidy repo functions that haven't been visited since geom_slice refactor
 - [x] delete `global.R`
@@ -123,21 +118,20 @@ date: "2026-07-11"
 - [x] **priority: high** — `@return` + rich `@examples` on every exported function — DONE 2026-07-12 (utility + geom_slice family + autoplot; `get_inverse_function` now `@noRd`; examples smoke-tested. `slice_2d`/`add_slice_2d` kept their existing briefer examples — enrich if desired)
 - [x] **priority: high** — "Getting started" vignette — DONE 2026-07-12 (`vignettes/Applr.Rmd`: lm → autoplot → geom_slice with slices/intervals/labels on mtcars; knitr/rmarkdown added to Suggests)
 - [x] **priority: high** — Narrow blanket `@import` roxygen tags to `@importFrom` across `R/` — DONE 2026-07-12 (central block in `Applr-package.R`; `@import ggplot2` kept — standard for ggplot2 extensions; tidyr dropped entirely, it was unused; stale per-file tags removed; `devtools::document()` run, package loads clean)
-- [x] Thin testthat shim over `tests/` — DONE 2026-07-12 (`tests/testthat/test-suite.R` re-runs `tests/run.R` and asserts every case is OK; skips inside R CMD check on the tarball, where tests/ is buildignored; `devtools::test()` green)
 - [x] pkgdown site + CI — DONE 2026-07-12 (`_pkgdown.yml` grouped reference index validated by `pkgdown::check_pkgdown()`; `.github/workflows/pkgdown.yaml` deploys to gh-pages; `R-CMD-check.yaml` checks 4 platforms plus a job running the real tests/ suite)
-- [x] Check for comprehensiveness of testing suite and edge cases: see `for_devs/testing_revisions.md`
+- [x] Check for comprehensiveness of testing suite and edge cases
 - [x] Add labels to autoplot by default (`geom_slice_subtitle`, maybe `geom_slice_text`)
 - [x] **priority: high** — Document well — DONE 2026-07-12 (runnable examples incl. `x_axis`, forwarded `predict_vars`/`interval`; `@seealso` cross-links)
 - [x] Add aes() and data mapping
 - [x] Add a `full_range` boolean argument to `geom_slice` which plots lines to the edge of the panel, not the end of the group
 - [x] **priority: high** — Deprecate it — DONE 2026-07-12 (deprecation shim in `R/deprecated.R` warns and forwards to `slice_2d()`)
-- [x] Either add functionality for fancy x-axes, or deprecate fancy x axis test cases — DONE 2026-07-12 (added: `x_axis` may be an expression of the model's predictors, e.g. `x_axis = "x * x_pos"`; composite mode predicts at the model's own data points like geom_slice. Also fixed the `...` partial-matching bug that broke `slice_2d(model, x_axis = "x_pos", x = 0)`. Cases s2_03/s2_06/as_03 now pass.)
-- [x] Roll out the `slice_*()` condition helpers to `slice_2d.R` and related — DONE 2026-07-12 (full rewrite of `prepare_slice_data`; validation now shares geom_slice's `check_slice_model`/`check_back_transform`/`check_slice_interval`; error wording harmonized to decisions.Rmd format, snapshots for s2_15–21/as_12–22 updated.)
+- [x] Either add functionality for fancy x-axes, or deprecate fancy x axis test cases — DONE 2026-07-12 (added: `x_axis` may be an expression of the model's predictors, e.g. `x_axis = "x * x_pos"`; composite mode predicts at the model's own data points like geom_slice. Also fixed the `...` partial-matching bug that broke `slice_2d(model, x_axis = "x_pos", x = 0)`.)
+- [x] Roll out the `slice_*()` condition helpers to `slice_2d.R` and related — DONE 2026-07-12 (full rewrite of `prepare_slice_data`; validation now shares geom_slice's `check_slice_model`/`check_back_transform`/`check_slice_interval`; error wording harmonized to decisions.Rmd format.)
 - [x] **priority: high** (blocked on ULTRA naming decision above) — Fix argument-name and other naming violations to match `decisions.Rmd` (e.g. axis args like `x_axis`), adding deprecation aliases for any public arguments that change. (`geom_slice`'s public args — `predict_vars`, `back_transform`, `n` — now conform; `slice_2d`/`drawit` still use `x_axis`, which `decisions.Rmd` currently permits.)
 - [x] **priority: high** (blocked on ULTRA naming decision above) — Migrate fully to snake_case (e.g. `x_axis` → `x_axis`), dropping the current public-argument exceptions in `decisions.Rmd`. Requires: (1) a deprecation plan for renamed public arguments (aliases + warning/`lifecycle`, removal timeline), and (2) updating the naming-conventions standard once settled.
-- [x] Add error to check if the data being plotted is the same as the data the lm was fit to — DONE 2026-07-12 (`check_slice_fit_data()` compares the model's stored fitted frame against the data its call currently points to, catching post-fit mutation; conservative — skips when `model = FALSE` or `subset` was used. Case s2_25. For `add_slice_2d` onto an arbitrary base plot the range warning remains the practical check, since base R plots keep no data.)
-- [x] Add an interval to `slice_2d` (like `geom_slice`) — DONE 2026-07-12 (`interval = "none"/"confidence"/"prediction"` on both `slice_2d` and `add_slice_2d`: translucent polygon band in the line's color, y-axis extended to fit; cases s2_23/s2_24/as_23.)
-- [x] priority low; investigate usefulness of back_transform = "log" — RESOLVED 2026-07-12: adopted. `slice_2d`/`add_slice_2d` now accept the same names as `geom_slice` ("log", "log10", "log2", "sqrt", "exp", "inverse") via the shared `check_back_transform()`; mostly redundant with auto-detect but useful for explicitness and API parity (case s2_26). Invalid values now error up front instead of warning-and-inferring.
+- [x] Add error to check if the data being plotted is the same as the data the lm was fit to — DONE 2026-07-12 (`check_slice_fit_data()` compares the model's stored fitted frame against the data its call currently points to, catching post-fit mutation; conservative — skips when `model = FALSE` or `subset` was used. For `add_slice_2d` onto an arbitrary base plot the range warning remains the practical check, since base R plots keep no data.)
+- [x] Add an interval to `slice_2d` (like `geom_slice`) — DONE 2026-07-12 (`interval = "none"/"confidence"/"prediction"` on both `slice_2d` and `add_slice_2d`: translucent polygon band in the line's color, y-axis extended to fit.)
+- [x] priority low; investigate usefulness of back_transform = "log" — RESOLVED 2026-07-12: adopted. `slice_2d`/`add_slice_2d` now accept the same names as `geom_slice` ("log", "log10", "log2", "sqrt", "exp", "inverse") via the shared `check_back_transform()`; mostly redundant with auto-detect but useful for explicitness and API parity. Invalid values now error up front instead of warning-and-inferring.
 - [x] scatter_3d breaks on models with I() terms — DONE 2026-07-12 (axes now read from `all.vars(formula)` + `slice_model_frame()` for the raw predictors, not `model$model`'s columns, so transformed terms like `I(wt^2)` graph over their raw variables; predict() failures are caught with a `slice_abort`).
 - [x] scatter_3d's colors argument appears ineffective in practice — DONE 2026-07-12 (`add_markers(color = ~z, colors = colors)` now maps the response to the gradient so it shows).
 - [x] scatter_3d builds its plotly call via eval(parse(text = ...))) — DONE 2026-07-12 (rewritten with a safe-named `~x/~y/~z` frame and direct plotly calls; no `eval(parse())`, no unusual-name fragility).
@@ -151,7 +145,7 @@ date: "2026-07-11"
 - [x] Change "clearer" to "prettier"; default to TRUE.
 - [x] `mapping =` resolves against the model's full data, not just the formula
   variables, so `autoplot(lm(mpg ~ log(disp), mtcars), mapping = aes(color = cyl))`
-  works (used to error with `cyl` not found) — case ap_14
+  works (used to error with `cyl` not found)
 - [x] Move `...` to the last argument so `mapping` is second and positional
   (`autoplot(model, aes(...))`), matching convention
 - [x] Remove the `x_axis`/`xaxis` arguments entirely (redundant with

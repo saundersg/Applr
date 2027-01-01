@@ -12,7 +12,8 @@ lm_equation(model, style = c("prettier", "brackets", "raw"))
 \item{style}{How factor terms are named. \code{"prettier"} (the default)
 spells out the factor name and level (e.g. \code{4.09*(Species="setosa")}),
 \code{"brackets"} shows the level alone (e.g. \verb{4.09*[setosa]}), and \code{"raw"}
-keeps the design-matrix names (e.g. \code{4.09*Speciessetosa}).}
+keeps the design-matrix names (e.g. \code{4.09*Speciessetosa}), \code{I()} and
+\code{factor()} included.}
 }
 \value{
 A character string of length 1 containing the fitted equation,
@@ -24,7 +25,9 @@ showing the relationship between the response variable and predictors.
 Coefficients are rounded to 3 significant figures for readability. Terms
 are named as in the fitted coefficients, so factor predictors show one term
 per dummy level (e.g. \code{2.1*gB}) and models without an intercept print no
-intercept.
+intercept. \code{I()} is left out, so \code{I(wt^2)} reads \code{wt^2}; its parentheses
+stay only where the equation needs them, as in \code{2.1*(wt + hp)}. \code{factor()}
+and \code{as.factor()} are left out too, so \code{factor(cyl)} reads \code{(cyl="6")}.
 }
 \details{
 Use it when you want to report or sanity-check a fitted model as an

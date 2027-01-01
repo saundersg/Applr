@@ -59,12 +59,16 @@ with_measuring_device <- function(expr) {
 }
 
 # Width of each string in inches, as drawn in `gp`.
+#
+# stringWidth(), not the grobWidth() of a textGrob(): grid locks the device
+# while it measures a grob, and R 4.6 (to at least 4.6.2) leaves it locked if
+# an error escapes. pad_glyphs() catches such errors, and dev.off() would then
+# warn "Killing locked device".
 annotation_width <- function(strings, gp) {
-  vapply(strings, function(s) {
-    if (!nzchar(s)) return(0)
-    grid::convertWidth(grid::grobWidth(grid::textGrob(s, gp = gp)), "in",
-                       valueOnly = TRUE)
-  }, numeric(1), USE.NAMES = FALSE)
+  if (length(strings) == 0) return(numeric(0))
+  grid::pushViewport(grid::viewport(gp = gp))
+  on.exit(grid::popViewport())
+  grid::convertWidth(grid::stringWidth(strings), "in", valueOnly = TRUE)
 }
 
 # The gp the theme will draw this annotation with, plus the hjust that decides
@@ -285,11 +289,12 @@ annotation_layouts <- function(styles, indent) {
 # the names out: the preferred style, no indent. Shortening the labels is not
 # offered as a consolation prize for a fit it did not achieve.
 #
-# Returns the text alongside WHICH candidate it came from, so the caller can
-# say so: a subtitle that quietly renames the reader's factor levels should
+# Returns the text alongside WHICH candidate it came from and whether it
+# `fits`, so the caller can say so: a subtitle that quietly renames the reader's factor levels should
 # mention that it did (slice_annotation_text()).
 wrap_annotation_text <- function(candidates, plot, element, wrap) {
-  unwrapped <- list(text = candidates[[1]], candidate = 1L)
+  # Text nobody measured counts as fitting: there is nothing to warn about.
+  unwrapped <- list(text = candidates[[1]], candidate = 1L, fits = TRUE)
   if (isFALSE(wrap)) return(unwrapped)
   with_measuring_device({
     avail <- if (is.numeric(wrap)) wrap else annotation_avail_width(plot, element)
@@ -306,6 +311,6 @@ wrap_annotation_text <- function(candidates, plot, element, wrap) {
     chosen <- if (any(!over)) which(!over)[1]
               else which(ladder$style == 1 & !ladder$indent)[1]
     list(text = paste(wrapped[[chosen]], collapse = "\n"),
-         candidate = ladder$style[chosen])
+         candidate = ladder$style[chosen], fits = any(!over))
   })
 }

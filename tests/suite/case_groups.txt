@@ -1,0 +1,9 @@
+geom_slice()
+geom_slice_text()
+geom_slice_subtitle() and geom_slice_caption()
+autoplot()
+slice_2d() and add_slice_2d()
+scatter_3d()
+lm_equation() and lm_latex()
+diagnose()
+Several functions

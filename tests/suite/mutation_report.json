@@ -1,0 +1,415 @@
+{
+  "when": "2026-12-31T19:51:39+0000",
+  "commit": "99492eb",
+  "code": "6708012428651424be46c0117355157b",
+  "tests": 102,
+  "full": false,
+  "caught": 45,
+  "breaks": [
+    {
+      "name": "A changed fingerprint keeps its status",
+      "file": "status.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: a variant of an output that isn't Human approved, or a stale bundle, is refused"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A part is dropped from the serialised form (core)",
+      "file": "fingerprint.R",
+      "caught": true,
+      "caught_by": [
+        "test-contract.R: plotly_3d: sensitivity"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A part is dropped from the serialised form (plotly_3d presets)",
+      "file": "types/plotly_3d.R",
+      "caught": true,
+      "caught_by": [
+        "test-contract.R: plotly_3d: sensitivity"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Negative-zero normalisation is skipped",
+      "file": "fingerprint.R",
+      "caught": true,
+      "caught_by": [
+        "test-normalise.R: negative zero loses its sign but real negatives do not"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "An agent's approval with no note is accepted",
+      "file": "status.R",
+      "caught": true,
+      "caught_by": [
+        "test-runner.R: list and diff work; approval requires a note and rejection stores it"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "An agent's rejection with no note is accepted",
+      "file": "status.R",
+      "caught": true,
+      "caught_by": [
+        "test-status.R: every row of the transition table holds"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "An agent writes Human approved",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: an agent approves a platform variant from a bundle, with a note"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A view is rendered from another output than the one hashed",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-contract.R: base_graphics: completeness"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A view is rendered from the declared object, not the hashed build",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-contract.R: base_graphics: completeness"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Views are rendered for outputs that are not Unreviewed",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-runner.R: views are rendered for Unreviewed outputs only"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Approved views are not kept for comparison",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: the release audit compares fresh views with those kept at approval"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A new fingerprint keeps the old agent note",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-runner.R: running records Unreviewed, unchanged re-runs keep status, changes reset it"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A case whose expectations fail still updates the review state",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-runner.R: breaking the line fails the expectation and leaves review state untouched"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A case with no expectations counts as passed",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-runner.R: a case with no expectations does not count as passed"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A part skips the common normalisation",
+      "file": "types.R",
+      "caught": true,
+      "caught_by": [
+        "test-types.R: every part goes through the common normalisation"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Absolute paths are not tokenised",
+      "file": "fingerprint.R",
+      "caught": true,
+      "caught_by": [
+        "test-normalise.R: absolute paths become tokens"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Compute steps run without the pinned options",
+      "file": "fingerprint.R",
+      "caught": true,
+      "caught_by": [
+        "test-normalise.R: compute steps run under the pinned options, whatever the session's"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Canonical JSON keeps key order",
+      "file": "fingerprint.R",
+      "caught": true,
+      "caught_by": [
+        "test-normalise.R: canonical JSON drops classes, sorts keys, rounds numbers and keeps array order"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Canonical JSON leaves numeric strings unrounded",
+      "file": "fingerprint.R",
+      "caught": true,
+      "caught_by": [
+        "test-normalise.R: canonical JSON rounds decimal strings like numbers and leaves other strings alone"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Condition text keeps curly quotes",
+      "file": "types/conditions.R",
+      "caught": true,
+      "caught_by": [
+        "test-type-conditions.R: ANSI codes are removed and curly quotes become straight"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Conditions raised while drawing are missed",
+      "file": "types/conditions.R",
+      "caught": true,
+      "caught_by": [
+        "test-type-conditions.R: every condition is captured in order, including those raised while drawing"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Returned text drops the names that head each example",
+      "file": "types/returned_text.R",
+      "caught": true,
+      "caught_by": [
+        "test-contract.R: returned_text: sensitivity"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A human decision for an old fingerprint still counts",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-decisions.R: a human decision for an old fingerprint has no effect"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Review status ignores human decisions",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: an agent approves a platform variant from a bundle, with a note"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "An agent command writes the decisions file",
+      "file": "store.R",
+      "caught": true,
+      "caught_by": [
+        "test-decisions.R: a human rejection needs a note, sets Rejected and holds against the agent"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A human approval writes Human approved into review_state.json",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-decisions.R: a human approval of the current fingerprint makes it Human approved, in the decisions file only"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The server accepts a human rejection without a note",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-decisions.R: a human rejection needs a note, sets Rejected and holds against the agent"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The server accepts a decision on an output no agent has approved",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-decisions.R: the human can't decide on an output no agent has approved, or on a stale page"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The server accepts a decision made on a stale page",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-decisions.R: the human can't decide on an output no agent has approved, or on a stale page"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A human approval doesn't keep the approved version for comparison",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: the release audit compares fresh views with those kept at approval"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The server accepts a decision that isn't JSON",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-server.R: only JSON from the page's own origin is accepted"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The server accepts a decision from another origin",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-server.R: only JSON from the page's own origin is accepted"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The server serves files outside its folders",
+      "file": "server.R",
+      "caught": true,
+      "caught_by": [
+        "test-server.R: R's own KaTeX is served for typesetting LaTeX, and nothing beside it"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "Automatic checks are left out of a case's checks",
+      "file": "cases.R",
+      "caught": true,
+      "caught_by": [
+        "test-cases.R: a case's checks are its outputs' lines, then its tests' descriptions"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The code hash leaves out the cases the unit tests read",
+      "file": "stamp.R",
+      "caught": true,
+      "caught_by": [
+        "test-fake-type.R: an unforeseen type goes from run to the review page's data"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "CI passes Agent approved without a warning",
+      "file": "check.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: CI shows each review status by the approved policy"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "CI passes an Unreviewed or Rejected output",
+      "file": "check.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: CI shows each review status by the approved policy"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A missing input passes the CI check",
+      "file": "check.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: an output the state records but no case produced stops the check"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A platform variant still counts after its original changed",
+      "file": "check.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: a variant counts only for its platform, fingerprint and a Human approved original"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A platform variant counts for an original that isn't Human approved",
+      "file": "check.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: a variant counts only for its platform, fingerprint and a Human approved original"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The release check accepts Agent approved",
+      "file": "check.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: wording's review status counts on neither CI nor the release check, but its case must pass"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The release audit misses a changed view",
+      "file": "check.R",
+      "caught": true,
+      "caught_by": [
+        "test-check.R: the release audit compares fresh views with those kept at approval"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A wording tick still counts after the wording changed",
+      "file": "wording.R",
+      "caught": true,
+      "caught_by": [
+        "test-wording.R: a tick counts until the wording changes, which shows what was ticked"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "A tick on wording that changed since the page loaded is accepted",
+      "file": "wording.R",
+      "caught": true,
+      "caught_by": [
+        "test-wording.R: a tick on stale wording, an unknown site or an unknown mark is refused"
+      ],
+      "crashed": false
+    },
+    {
+      "name": "The release check sees no unticked wording",
+      "file": "wording.R",
+      "caught": true,
+      "caught_by": [
+        "test-wording.R: a tick counts until the wording changes, which shows what was ticked"
+      ],
+      "crashed": false
+    }
+  ]
+}

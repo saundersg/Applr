@@ -1,0 +1,2786 @@
+{
+  "base_slice_2d/plot": {
+    "agent_note": "Demo: slice_2d(mpg ~ wt + hp) with hp held at 150: points, black line, formula title, 'hp: 150' caption.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:30-0700",
+    "case": "base_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "a0a963d29981",
+    "parts": {
+      "main": "a0a963d29981"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "cond_autoplot/announces_choices": {
+    "agent_note": "Four messages, in the order autoplot() decides: the x-axis (drv isn't numeric, so displ), colour by drv, facet by cyl, then year imputed. Each names the value and has a copy-pasteable hint. The facet hint ('drop `cyl` from the model') is advice rather than syntax; your call whether that fits the format.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:07-0700",
+    "case": "cond_autoplot",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bb88636ec7f2",
+    "parts": {
+      "main": "bb88636ec7f2"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_autoplot/mapping_not_aes": {
+    "agent_note": "One error naming `mapping` with an aes() example to copy. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:07-0700",
+    "case": "cond_autoplot",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "d924b560a380",
+    "parts": {
+      "main": "d924b560a380"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_autoplot/no_data_argument": {
+    "agent_note": "One error saying why autoplot() can't proceed and showing lm(..., data =) to refit. 'Refit model with' is missing a 'the'.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:07-0700",
+    "case": "cond_autoplot",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "84157c48f887",
+    "parts": {
+      "main": "84157c48f887"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_autoplot/no_numeric_predictor": {
+    "agent_note": "One error: no numeric predictor for the x-axis, with two ways out (refit, or aes(x = ...)). Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:07-0700",
+    "case": "cond_autoplot",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "d7e5fd6c6a69",
+    "parts": {
+      "main": "d7e5fd6c6a69"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_autoplot/no_predictors": {
+    "agent_note": "One error for lm(mpg ~ 1), with a one-predictor example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:07-0700",
+    "case": "cond_autoplot",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "499368e024e7",
+    "parts": {
+      "main": "499368e024e7"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_autoplot/two_response_variables": {
+    "agent_note": "One error naming the response `I(mpg/hp)`. The hint ('Build the plot yourself with ggplot() + geom_slice()') isn't copy-pasteable syntax; acceptable since there's no one-line fix.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:08-0700",
+    "case": "cond_autoplot",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "6f3847c2590a",
+    "parts": {
+      "main": "6f3847c2590a"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_back_transform/back_transform_off": {
+    "agent_note": "No conditions: with back_transform = FALSE nothing is announced, as expected.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:08-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bc562390ec41",
+    "parts": {
+      "main": "bc562390ec41"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_back_transform/back_transformed": {
+    "agent_note": "One message naming the response and the axis, with the off switch. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:08-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "8552c1b140b5",
+    "parts": {
+      "main": "8552c1b140b5"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_back_transform/identity_wrapper": {
+    "agent_note": "KNOWN ISSUE: I(1/mpg) isn't inverted, so this warns. The wording is fine for an unknown inverse, but the hint suggests 'back_transform = exp', which is wrong for 1/y. Approving the wording as shown; the bug is in known_issues.Rmd.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:08-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "c1456f4a58d6",
+    "parts": {
+      "main": "c1456f4a58d6"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_back_transform/no_inverse": {
+    "agent_note": "One warning naming `abs(mpg)`. The hint's example 'back_transform = exp' is a fixed example rather than one for this response; fine as a pointer, though a reader might paste it literally.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:08-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "57cd8feb776c",
+    "parts": {
+      "main": "57cd8feb776c"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_back_transform/slice_2d_back_transform_silent": {
+    "agent_note": "slice_2d() announces only its x-axis choice; the log(mpg) back-transformation is silent, unlike geom_slice() (the engines differ, known_issues.Rmd). The message lacks a final period and its hint repeats 'x_axis = \"var_name\"' before the real example.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:08-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bf07e29e53fe",
+    "parts": {
+      "main": "bf07e29e53fe"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_back_transform/slice_2d_no_inverse": {
+    "agent_note": "FORMAT VIOLATION: slice_2d() lets get_inverse_function()'s raw 'Error creating inverse: ...' message through. It's a message, says 'Error', has no hint and doesn't follow decisions.Rmd. Approving so you see it; it likely wants rejecting.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:08-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e16a6a29804d",
+    "parts": {
+      "main": "e16a6a29804d"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_back_transform/y_axis_not_response": {
+    "agent_note": "One warning naming the axis and the response. The hint ends at 'back_transform =' with no value, so it isn't quite copy-pasteable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:09-0700",
+    "case": "cond_back_transform",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "1913668d0a23",
+    "parts": {
+      "main": "1913668d0a23"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_companions_stay_quiet": {
+    "agent_note": "New: the band range message appears once although text, subtitle and caption layers are added too. band_range_message has no companions, so it can't notice them repeating it.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:40-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4540c835ce4f",
+    "parts": {
+      "main": "4540c835ce4f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_not_numeric": {
+    "agent_note": "A warning that drv can't band, with a hint to group instead, then drv's imputation message. Reads well; the hint is advice rather than syntax.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:09-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "c9dbad39bcd2",
+    "parts": {
+      "main": "c9dbad39bcd2"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_not_predictor": {
+    "agent_note": "A warning naming \"cty\" and listing the predictors that could band, then two imputation messages. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:09-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "5f56f9d681bb",
+    "parts": {
+      "main": "5f56f9d681bb"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_on_x": {
+    "agent_note": "A warning that displ already varies along the line, with the bandable predictors, then two imputation messages. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:09-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "9c791c26df04",
+    "parts": {
+      "main": "9c791c26df04"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_pinned": {
+    "agent_note": "A warning that drv is pinned by the colour grouping, with the bandable predictors, then two imputation messages. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:10-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4dc25e7d3e2b",
+    "parts": {
+      "main": "4dc25e7d3e2b"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_range_message": {
+    "agent_note": "One message giving the data range used (4 to 8) and the predict_vars to choose another. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:10-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4540c835ce4f",
+    "parts": {
+      "main": "4540c835ce4f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_true_no_candidate": {
+    "agent_note": "One warning. Typography slips: the hint wraps code in backticks instead of single quotes, and has no final period.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:10-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e1086efdc5a0",
+    "parts": {
+      "main": "e1086efdc5a0"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_true_several_candidates": {
+    "agent_note": "A warning listing the candidates (cyl, year) with a band = example, then two imputation messages. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:10-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "98dd1be3578d",
+    "parts": {
+      "main": "98dd1be3578d"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_band/band_true_several_multi": {
+    "agent_note": "One warning naming the multi-value predict_vars entries, with a band = example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:10-0700",
+    "case": "cond_band",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "f50dfadb3172",
+    "parts": {
+      "main": "f50dfadb3172"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_boundaries/interval_from_two_rows": {
+    "agent_note": "KNOWN ISSUE: a two-row model has no residual df, so predict() gives NaN intervals: base R's 'NaNs produced', then ggplot2's 'no non-missing arguments to max; returning -Inf' while drawing. Confusing for a student, but rare. The line itself still draws. Approve to pin it, reject if Applr should explain.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-13T18:27:56-0700",
+    "case": "cond_boundaries",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "6929811d5332",
+    "parts": {
+      "main": "6929811d5332"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_boundaries/log_of_negative_prediction": {
+    "agent_note": "KNOWN ISSUE: shows what users see today, not good wording. Applr's back-transform message, then base R's bare 'NaNs produced' and ggplot2's 'Removed 18 rows' when log() meets negative exp(y) predictions at small x. Nothing names the range with no value; known_issues.Rmd suggests an Applr warning. Approve to pin it, reject to ask for that warning.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-13T18:27:51-0700",
+    "case": "cond_boundaries",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0c165f75f7b3",
+    "parts": {
+      "main": "0c165f75f7b3"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/axis_unmapped": {
+    "agent_note": "One error, arriving inside ggplot2's 'Problem while computing stat' chain, so it reads three lines down. Applr's own text is fine.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:10-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4fa7ce724ae1",
+    "parts": {
+      "main": "4fa7ce724ae1"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/bare_group": {
+    "agent_note": "A warning that group = cyl can't pin cyl, suggesting colour, then cyl's imputation message. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "6cdaffd070d5",
+    "parts": {
+      "main": "6cdaffd070d5"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/continuous_colour": {
+    "agent_note": "A warning that color = hp is continuous, suggesting factor(hp), then hp's imputation message. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "6ccd99dcfc89",
+    "parts": {
+      "main": "6ccd99dcfc89"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/discrete_x": {
+    "agent_note": "ggplot2 downgrades this error to a 'Computation failed in stat_slice()' warning and the plot draws without the line (known_issues.Rmd). Applr's wording inside is fine; how it reaches the user is the question.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "2703ff7a7005",
+    "parts": {
+      "main": "2703ff7a7005"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/inherit_aes_false": {
+    "agent_note": "Same error as axis_unmapped, through ggplot2's chain. It doesn't say inherit.aes = FALSE is the cause, which would help here.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4fa7ce724ae1",
+    "parts": {
+      "main": "4fa7ce724ae1"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/model_data_gone": {
+    "agent_note": "One error through ggplot2's chain: the model's data can't be found, with a refit hint. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "5f9139611d33",
+    "parts": {
+      "main": "5f9139611d33"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/no_data_argument_recovered": {
+    "agent_note": "No conditions: a model fitted without data is recovered from its environment and drawn. As expected.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bc562390ec41",
+    "parts": {
+      "main": "bc562390ec41"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/plot_data_mismatch": {
+    "agent_note": "One error naming `model`, with two ways out. Reads well; the hint is long.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "20b235de6e49",
+    "parts": {
+      "main": "20b235de6e49"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/plot_data_reordered": {
+    "agent_note": "No conditions: the same rows in another order are accepted. As expected.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:11-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bc562390ec41",
+    "parts": {
+      "main": "bc562390ec41"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/predict_vars_on_x": {
+    "agent_note": "One warning that wt's held value is ignored. The hint explains rather than shows syntax; acceptable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:12-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "99c88545e229",
+    "parts": {
+      "main": "99c88545e229"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/raw_layer_no_mapping": {
+    "agent_note": "A raw layer() without mapping gets geom_slice()'s 'needs both x and y mapped' error, though the user called layer() and has x and y mapped; the real fix is 'mapping = aes(...)' in params. Misleading for this caller.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:12-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4fa7ce724ae1",
+    "parts": {
+      "main": "4fa7ce724ae1"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/unsupported_class": {
+    "agent_note": "One error naming `flag` and \"logical\", with what is supported. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:12-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "2da8a0914bfb",
+    "parts": {
+      "main": "2da8a0914bfb"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_build/x_uses_no_predictor": {
+    "agent_note": "A warning that drat isn't a predictor (flat line), listing the predictors, then wt's imputation message. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:12-0700",
+    "case": "cond_build",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "a040155eca9f",
+    "parts": {
+      "main": "a040155eca9f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/brackets_used": {
+    "agent_note": "A message showing one shortened term both ways and how to keep the full names, then the imputation message. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:12-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "8d427c15472f",
+    "parts": {
+      "main": "8d427c15472f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/caption_cannot_fit": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-30T13:41:04-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "a39a8bbf7f2a",
+    "parts": {
+      "main": "a39a8bbf7f2a"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_companions/caption_no_slice": {
+    "agent_note": "One warning with a copy-pasteable fix. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:12-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "874b7fb376aa",
+    "parts": {
+      "main": "874b7fb376aa"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/subtitle_append": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:12-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "7cbb44cd8bd2",
+    "parts": {
+      "main": "7cbb44cd8bd2"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/subtitle_bad_style": {
+    "agent_note": "One warning from lm_equation() naming the choices and the fallback. It doesn't say it came through geom_slice_subtitle(), and (known_issues.Rmd) the fallback has already disabled the brackets wrap.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "17d9905ede2f",
+    "parts": {
+      "main": "17d9905ede2f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/subtitle_model": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "603e4c6ae533",
+    "parts": {
+      "main": "603e4c6ae533"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/subtitle_no_slice": {
+    "agent_note": "One warning with a copy-pasteable fix. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "c05e7ccff5ed",
+    "parts": {
+      "main": "c05e7ccff5ed"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/subtitle_prepend": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "8ffa991f391e",
+    "parts": {
+      "main": "8ffa991f391e"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/subtitle_two_models": {
+    "agent_note": "One warning naming both models. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "ce7ccbfddfd2",
+    "parts": {
+      "main": "ce7ccbfddfd2"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/subtitle_wrap": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "6a569828065d",
+    "parts": {
+      "main": "6a569828065d"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/text_expand": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "23667b58fa74",
+    "parts": {
+      "main": "23667b58fa74"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/text_location": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:13-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "1207f3720eec",
+    "parts": {
+      "main": "1207f3720eec"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/text_no_slice": {
+    "agent_note": "One warning with a copy-pasteable fix. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "42c8efe444b5",
+    "parts": {
+      "main": "42c8efe444b5"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/text_offset": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "eddbd6ca2c2e",
+    "parts": {
+      "main": "eddbd6ca2c2e"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/text_style": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "1af49f0ae5a1",
+    "parts": {
+      "main": "1af49f0ae5a1"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/text_too_wide": {
+    "agent_note": "One warning, no number by design, with two ways out. Long first line, but clear.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "a3691e6b83ab",
+    "parts": {
+      "main": "a3691e6b83ab"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_companions/text_two_models": {
+    "agent_note": "One warning naming both models. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_companions",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "6a002ff31e13",
+    "parts": {
+      "main": "6a002ff31e13"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_imputation/companions_stay_quiet": {
+    "agent_note": "Only geom_slice()'s own message for cyl; the text, subtitle and caption layers add nothing. As expected.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_imputation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "b40cfbc9d3e2",
+    "parts": {
+      "main": "b40cfbc9d3e2"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_imputation/factor_and_character": {
+    "agent_note": "Two messages, most common level for a factor and for a character, quoted, with copy-pasteable hints. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_imputation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "1358cd4ec94f",
+    "parts": {
+      "main": "1358cd4ec94f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_imputation/once_per_layer": {
+    "agent_note": "Two messages, once each, despite three colour groups and seven facets. As expected.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:14-0700",
+    "case": "cond_imputation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "28b39d680ac9",
+    "parts": {
+      "main": "28b39d680ac9"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_imputation/slice_2d_character": {
+    "agent_note": "slice_2d() refuses a character predictor that geom_slice() would impute (engines differ, known_issues.Rmd). The wording is fine.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_imputation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "59444a042f17",
+    "parts": {
+      "main": "59444a042f17"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_imputation/slice_2d_wording": {
+    "agent_note": "slice_2d()'s imputation message for a factor: the first level, not the most common (engines differ). Wording differs from geom_slice()'s: 'Used first value: a' has no quotes, and the hint 'f = a' isn't copy-pasteable (needs \"a\"); no final period.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_imputation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "cb91cfecbd8c",
+    "parts": {
+      "main": "cb91cfecbd8c"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_misc/diagnose_not_lm": {
+    "agent_note": "FORMAT VIOLATION: a bare stop() with no backticks, no hint and no 'received a ...'. Approving so you see it; it likely wants rejecting.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_misc",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "47e950a363af",
+    "parts": {
+      "main": "47e950a363af"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_misc/diagnose_three_rows": {
+    "agent_note": "No conditions: diagnose() copes with a three-row model. As expected.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_misc",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bc562390ec41",
+    "parts": {
+      "main": "bc562390ec41"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_misc/drawit_deprecated": {
+    "agent_note": "One warning with the slice_2d() call to copy. Reads well (drawit is going away).",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_misc",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "c0eaec71adc4",
+    "parts": {
+      "main": "c0eaec71adc4"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_misc/drawit_no_xaxis": {
+    "agent_note": "The hint names x_axis = \"wt\" for a model whose predictor is disp: a hard-coded example. Low priority, since drawit is going away.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_misc",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e47ceebe1538",
+    "parts": {
+      "main": "e47ceebe1538"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_misc/equation_bad_style": {
+    "agent_note": "One warning naming the choices and the fallback. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_misc",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "17d9905ede2f",
+    "parts": {
+      "main": "17d9905ede2f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_misc/geom_fit_defunct": {
+    "agent_note": "One error with how the old arguments map to geom_slice(). Reads well; the hint is three sentences.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:15-0700",
+    "case": "cond_misc",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "ed05e050d27a",
+    "parts": {
+      "main": "ed05e050d27a"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_scatter_3d/builds_quietly": {
+    "agent_note": "No conditions: a good model builds with no plotly warnings. As expected.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bc562390ec41",
+    "parts": {
+      "main": "bc562390ec41"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_scatter_3d/factor_in_formula": {
+    "agent_note": "One error naming both predictors and the likely cause. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "2af493c2e3cd",
+    "parts": {
+      "main": "2af493c2e3cd"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_scatter_3d/factor_predictor": {
+    "agent_note": "One error naming `Species` and \"factor\", pointing to geom_slice(). Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0979f3ed98ab",
+    "parts": {
+      "main": "0979f3ed98ab"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_scatter_3d/not_a_model": {
+    "agent_note": "WRONG FUNCTION NAME: scatter_3d(NULL) says 'geom_slice() needs a fitted model' and suggests calling geom_slice(model). check_slice_model() isn't told the caller's name. Approving so you see it; likely wants rejecting.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "71999743c790",
+    "parts": {
+      "main": "71999743c790"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_scatter_3d/one_predictor": {
+    "agent_note": "One error with the count and an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "affb5f568286",
+    "parts": {
+      "main": "affb5f568286"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_scatter_3d/three_predictors": {
+    "agent_note": "One error with the count and an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "c8da4413de51",
+    "parts": {
+      "main": "c8da4413de51"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_scatter_3d/two_response_variables": {
+    "agent_note": "One error naming `I(mpg + hp)` and the count. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "7e78d7be199b",
+    "parts": {
+      "main": "7e78d7be199b"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/data_changed": {
+    "agent_note": "One error naming `m` with a refit example using the model's own name. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:16-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0389fb448660",
+    "parts": {
+      "main": "0389fb448660"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/no_plot_open": {
+    "agent_note": "add_slice_2d() with no plot: first Applr's 'outside the plot range' warning (the blank device's range), then base R's 'plot.new has not been called yet'. Neither says to draw a plot first.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:17-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "44cbe8f4fa46",
+    "parts": {
+      "main": "44cbe8f4fa46"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/outside_plot": {
+    "agent_note": "One warning, no hint. Clear, though it could suggest checking x_axis matches the plot.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:17-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "dae6c5c51b79",
+    "parts": {
+      "main": "dae6c5c51b79"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/x_axis_default": {
+    "agent_note": "One message. No final period, and the hint repeats 'x_axis = \"var_name\"' before the real example.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:17-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "dc5cf9e8463c",
+    "parts": {
+      "main": "dc5cf9e8463c"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/x_axis_not_found": {
+    "agent_note": "One error naming \"disp\" and listing the predictors. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:17-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "f6f63f8e6c79",
+    "parts": {
+      "main": "f6f63f8e6c79"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/x_axis_not_numeric": {
+    "agent_note": "One error naming the class. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:17-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e551245301aa",
+    "parts": {
+      "main": "e551245301aa"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/x_axis_not_string": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:17-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "f088e65661de",
+    "parts": {
+      "main": "f088e65661de"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/xaxis_deprecated": {
+    "agent_note": "One warning naming the function and the replacement. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:17-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "2eec3ef5311b",
+    "parts": {
+      "main": "2eec3ef5311b"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_slice_2d/xaxis_deprecated_add": {
+    "agent_note": "One warning naming add_slice_2d() and the replacement. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:18-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0f2744dcb175",
+    "parts": {
+      "main": "0f2744dcb175"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/back_transform_arity": {
+    "agent_note": "One error with a one-argument example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:18-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "003d41a3dc6e",
+    "parts": {
+      "main": "003d41a3dc6e"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/back_transform_class": {
+    "agent_note": "One error naming the class received, with two examples. Reads well; 'TRUE/FALSE' is a little terse.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:18-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "aeecb6558214",
+    "parts": {
+      "main": "aeecb6558214"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/back_transform_name": {
+    "agent_note": "One error naming \"ln\" and listing every known name. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:19-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e667a40d1fa3",
+    "parts": {
+      "main": "e667a40d1fa3"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/band_with_interval": {
+    "agent_note": "One error with both ways out. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:19-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0f45d98f7f65",
+    "parts": {
+      "main": "0f45d98f7f65"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/band_wrong_type": {
+    "agent_note": "One error with two examples; \"x2\" is a placeholder rather than this model's predictor.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:19-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "351361d8b93d",
+    "parts": {
+      "main": "351361d8b93d"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/color_per_group": {
+    "agent_note": "One error naming `color` as the user spelled it, pointing to aes() plus scale_color_manual(). It's here because a color vector used to draw nothing and warn that the grouping variable was not found. Closest is stray_aes, which is about where the mapping goes, not how to pick group colors.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-28T14:54:06-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "bf2070210e3d",
+    "parts": {
+      "main": "bf2070210e3d"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/dollar_names": {
+    "agent_note": "One error naming `cars$mpg`, with a refit example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:20-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "44f4c07e7eca",
+    "parts": {
+      "main": "44f4c07e7eca"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/full_range_not_logical": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:20-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "61d9d3345f15",
+    "parts": {
+      "main": "61d9d3345f15"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/full_range_twice": {
+    "agent_note": "One error naming both spellings. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:21-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "8e0793961852",
+    "parts": {
+      "main": "8e0793961852"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/interval_unknown": {
+    "agent_note": "One error listing the choices. It doesn't echo the value given (\"ci\"), which the format asks for.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:21-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "04f61100e3e7",
+    "parts": {
+      "main": "04f61100e3e7"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/n_too_small": {
+    "agent_note": "One error with an example. It doesn't echo the value given (1).",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:21-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "fc05d52cf004",
+    "parts": {
+      "main": "fc05d52cf004"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/no_model": {
+    "agent_note": "One error with a fit-then-call example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:21-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "71999743c790",
+    "parts": {
+      "main": "71999743c790"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/not_lm": {
+    "agent_note": "One error naming the class received (\"data.frame\"). Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:22-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e2c9b8e346d6",
+    "parts": {
+      "main": "e2c9b8e346d6"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/predict_vars_bad_level": {
+    "agent_note": "Through ggplot2's chain: \"rose\" isn't a level of `Species`, listing the levels. Applr's text reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:22-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4c3d374f0a74",
+    "parts": {
+      "main": "4c3d374f0a74"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/predict_vars_empty": {
+    "agent_note": "One error naming `hp`, with single- and multi-value examples. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:22-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "b12611428e8f",
+    "parts": {
+      "main": "b12611428e8f"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/predict_vars_not_number": {
+    "agent_note": "Through ggplot2's chain: \"fast\" isn't a number for `hp`. The hint 'hp = 146.7' isn't valid as written; it should be 'predict_vars = list(hp = 146.7)'.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:22-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "62673ad1f4bc",
+    "parts": {
+      "main": "62673ad1f4bc"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/predict_vars_response": {
+    "agent_note": "One error naming `mpg` as the response. The hint explains rather than shows syntax; fine.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:22-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "20d9b1eff811",
+    "parts": {
+      "main": "20d9b1eff811"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/predict_vars_unknown": {
+    "agent_note": "One error naming \"cyl\" and listing the predictors. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:23-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e55bdbee3869",
+    "parts": {
+      "main": "e55bdbee3869"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/predict_vars_unknown_character": {
+    "agent_note": "A bad value for a character predictor only fails in predict(), so ggplot2 turns it into a 'Computation failed' warning and the plot draws with no line (known_issues.Rmd). A factor gets the clear 'not a level' error instead; a character could too.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:23-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "b43bc9efba69",
+    "parts": {
+      "main": "b43bc9efba69"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/predict_vars_unnamed": {
+    "agent_note": "One error with an example. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:23-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "2f358d456eb0",
+    "parts": {
+      "main": "2f358d456eb0"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "cond_validation/stray_aes": {
+    "agent_note": "One error with where the mapping goes instead. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:23-0700",
+    "case": "cond_validation",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4cdbad9cb041",
+    "parts": {
+      "main": "4cdbad9cb041"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "condition_imputed_values/wording": {
+    "agent_note": "Two messages, one per imputed predictor, each with the mean and a copy-pasteable predict_vars. Reads well.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:23-0700",
+    "case": "condition_imputed_values",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "51d10577f115",
+    "parts": {
+      "main": "51d10577f115"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "look_add_slice_2d/logged_y_axis": {
+    "agent_note": "New: the red line is exp(fit) on a log(Petal.Width) axis and misses the points; the blue line, with back_transform = FALSE, goes through them. The other two outputs have no such fix, and look_base never overlays on a transformed y-axis.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:37-0700",
+    "case": "look_add_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "4d70be35e8a2",
+    "parts": {
+      "main": "4d70be35e8a2"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_add_slice_2d/other_data": {
+    "agent_note": "New: the mpg model's line crosses the cars plot below its points, with no warning. The nearest output, look_base's overlay, has the line on its own data; this shows add_slice_2d() can't tell when the data differs.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:30-0700",
+    "case": "look_add_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "2b53dccc74fe",
+    "parts": {
+      "main": "2b53dccc74fe"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_add_slice_2d/other_x_axis": {
+    "agent_note": "New: the line sits at Petal.Length values on a Sepal.Width axis, so it runs through the plot without following the points. Unlike other_data, the plot has the model's own data and only the x-axis is wrong.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T16:06:33-0700",
+    "case": "look_add_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "8946d392a175",
+    "parts": {
+      "main": "8946d392a175"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_autoplot/chosen": {
+    "agent_note": "autoplot() chose colour = drv and facets by cyl: four panels, lines and ribbons per drv. The cyl = 5 panel has two points at one displ, so no visible line. The subtitle is the equation only.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:28-0700",
+    "case": "look_autoplot",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "d4024c9af907",
+    "parts": {
+      "main": "d4024c9af907"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_autoplot/iris_quick": {
+    "agent_note": "You approved this plot before; only the subtitle changed. Each Sepal.Length^2 term has lost its I(), as you asked, and the lines, ribbons and wrapping are the same.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-28T21:52:42-0700",
+    "case": "look_autoplot",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "66dc5230888d",
+    "parts": {
+      "main": "66dc5230888d"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_autoplot/mapped": {
+    "agent_note": "aes(colour = factor(cyl)) + facet_wrap(~drv): three panels, one line per cyl in each, pinned to the panel's drv. Matches the README.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:28-0700",
+    "case": "look_autoplot",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "4128a1e046ac",
+    "parts": {
+      "main": "4128a1e046ac"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_autoplot/other_axis": {
+    "agent_note": "cyl on the x-axis, one bare line per drv, and displ listed as held. The f and r lines nearly overlap because their coefficients are 5.04 and 4.89. Same as before without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_autoplot",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "83bcdc67e868",
+    "parts": {
+      "main": "83bcdc67e868"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_bands/band_inferred": {
+    "agent_note": "Each band runs from cyl 4 to cyl 8, the data's range, and both edges are labelled. Moved from look_slicing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_bands",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "44ce50248486",
+    "parts": {
+      "main": "44ce50248486"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_bands/band_named": {
+    "agent_note": "Bands run from cyl 5 to 7, narrower than the inferred ones, with matching labels. Moved from look_slicing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_bands",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "1a5ae0feab89",
+    "parts": {
+      "main": "1a5ae0feab89"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_bands/exact_fit": {
+    "agent_note": "Every point sits in the band of its own colour, in both panels. Moved from look_slicing, now with a test of every point.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_bands",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "fcc1b1b653e6",
+    "parts": {
+      "main": "fcc1b1b653e6"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/add_slice_2d_overlay": {
+    "agent_note": "Two slices added to plot(mpg ~ disp): blue at the lowest hp, red dashed with a pink confidence band at the highest. No caption, as designed. The red band runs off the bottom of the plot, because the plot's y-range was set before it was added; worth a look.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:28-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "0096a49a7b49",
+    "parts": {
+      "main": "0096a49a7b49"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/slice_2d_default": {
+    "agent_note": "slice_2d(log(mpg) ~ disp + hp): steelblue points, black back-transformed line, the formula as title, 'hp: 146.7' caption in grey at top left. Matches the README.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:27-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "9c767956c707",
+    "parts": {
+      "main": "9c767956c707"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/slice_2d_styled": {
+    "agent_note": "Held disp moved from 250 to 75, so the prediction ribbon reaches about 37 mpg, above the highest point (33.9), and the y-axis visibly stretches to fit it. The numeric test beside it had the same gap and now checks a ribbon above the data and one below it.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:02:37-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "1531702c6338",
+    "parts": {
+      "main": "1531702c6338"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_composite_x/exact_composite": {
+    "agent_note": "All points sit on one straight line. Moved from look_autoplot, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_composite_x",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "75209dc6aa25",
+    "parts": {
+      "main": "75209dc6aa25"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_composite_x/zigzag": {
+    "agent_note": "The line jumps between neighbouring points, vertically where two rows share an x. Moved from look_autoplot, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_composite_x",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "92dc3566f5b7",
+    "parts": {
+      "main": "92dc3566f5b7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_diagnose/diagnose": {
+    "agent_note": "Three panels in a row, with rows 23, 35 and 49 labelled in each. Moved from look_base.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_diagnose",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "a9c8fe5c9c2c",
+    "parts": {
+      "main": "a9c8fe5c9c2c"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/add_slice_2d": {
+    "agent_note": "All 18 added lines pass through the points of their own colour and symbol, and the legend matches. look_base overlays two slices at held values, with no points that belong to either.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:20-0700",
+    "case": "look_exact_fit",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "bacf33879762",
+    "parts": {
+      "main": "bacf33879762"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/autoplot": {
+    "agent_note": "All 18 waves pass through their points and are smooth between them, and the equation shows the round coefficients the data was made from. look_autoplot uses real data, where scatter would hide a small error.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:15-0700",
+    "case": "look_exact_fit",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "22175b46fd18",
+    "parts": {
+      "main": "22175b46fd18"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/geom_slice": {
+    "agent_note": "Every one of the 72 lines passes through its own points, in all 12 panels. look_composite_x shows one line and look_groups pins one or two predictors on noisy data; this pins four at once under a composite axis and sqrt(y), where a wrong pin would leave points visibly off their line.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:12-0700",
+    "case": "look_exact_fit",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "52f61afd1242",
+    "parts": {
+      "main": "52f61afd1242"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/scatter_3d": {
+    "agent_note": "The surface cuts each point in half from the default, front and side cameras. The widget_scatter_3d surfaces go through scattered data, so they could be slightly off, or have the axes swapped, without it being obvious.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:23-0700",
+    "case": "look_exact_fit",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "front",
+      "side"
+    ],
+    "fingerprint": "d8698c50ddf6",
+    "parts": {
+      "figure": "5cf6283be727",
+      "presets": "ed823597472b",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "look_exact_fit/slice_2d": {
+    "agent_note": "The line follows every point through three bends, back-transformed from log(y). look_base's lines cross noisy data with a value held, so a small error there would not show.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T12:05:17-0700",
+    "case": "look_exact_fit",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "1652efc640f7",
+    "parts": {
+      "main": "1652efc640f7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_geom_slice/full_range": {
+    "agent_note": "All three lines run from 1.6 to 7. Same check as before, now on the straight-line model group_ranges uses, so the two compare directly.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_geom_slice",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "a4cee4232ac0",
+    "parts": {
+      "main": "a4cee4232ac0"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_geom_slice/group_ranges": {
+    "agent_note": "Each line starts and stops with its own colour's points: r only from 3.8 to 7, f ending at 5.3. New: the pair to full_range, which stretches these same lines.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_geom_slice",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "0ae092b3593f",
+    "parts": {
+      "main": "0ae092b3593f"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_geom_slice/styled": {
+    "agent_note": "Thick dashed firebrick line, as set, through the points. Same check as before on a one-predictor model, so nothing is held.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_geom_slice",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "f45cac6caac1",
+    "parts": {
+      "main": "f45cac6caac1"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/colour": {
+    "agent_note": "Lines for 4, 6 and 8 cylinders in their own colours. 5 cylinders has points at only one displ, so it has no line. New: colour alone choosing the value; the others use facets.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "e3bf25be27dd",
+    "parts": {
+      "main": "e3bf25be27dd"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/facet_grid": {
+    "agent_note": "Lines and ribbons differ by row and column. Panels with no data are empty, and the two panels with points at one displ have no line. Moved from look_slicing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "caec78ef8940",
+    "parts": {
+      "main": "caec78ef8940"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/facet_wrap": {
+    "agent_note": "Each panel's line has its own height and slope. New: one facet predictor, simpler to read than facet_grid.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "b3627706bfea",
+    "parts": {
+      "main": "b3627706bfea"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/unused_facet": {
+    "agent_note": "The three lines lie along the same line, each cut to its panel's data. New: the only plot faceted by something outside the model.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:37-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "cada19cf8f7d",
+    "parts": {
+      "main": "cada19cf8f7d"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/colour_by_group": {
+    "agent_note": "Labels show x2 in their line's colour. Now two x2 values instead of three, so lines are easier to tell apart.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "523905a21dff",
+    "parts": {
+      "main": "523905a21dff"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/default": {
+    "agent_note": "Four lines, each labelled with x2 and g at its right end, none cut off. New: the default style, which was judged only as text.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "b500c20ee1a7",
+    "parts": {
+      "main": "b500c20ee1a7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/facets": {
+    "agent_note": "Both panels label their own two lines, none cut off. New: labels in facets were seen only inside a band plot.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ce7baf8a0d63",
+    "parts": {
+      "main": "ce7baf8a0d63"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/group_names": {
+    "agent_note": "'g: A' and 'g: B' in their line's colours. New: colour is the only difference between lines; colour_by_group also varies x2.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "545c1b743e00",
+    "parts": {
+      "main": "545c1b743e00"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/left_offset": {
+    "agent_note": "Black labels left of the lines with a clear gap, inside the panel. Rendered on an 8 x 6 in device; same code as before.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "3ffb6040229f",
+    "parts": {
+      "main": "3ffb6040229f"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/legend_style": {
+    "agent_note": "Bare values on the lines, with 'labels: x2; g' above the top label and not touching it. Now four lines instead of six, to match the other styles.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "af120ff09404",
+    "parts": {
+      "main": "af120ff09404"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/manual_hjust": {
+    "agent_note": "Labels centred just above the line ends. Rendered on an 8 x 6 in device; same code as before.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "4b4e9616449b",
+    "parts": {
+      "main": "4b4e9616449b"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/no_expand": {
+    "agent_note": "expand = FALSE: the scales are untouched, so the labels are clipped at the right edge. That's the documented trade-off.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:27-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "b9713623f67e",
+    "parts": {
+      "main": "b9713623f67e"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_labels/value_style": {
+    "agent_note": "The same labels without variable names, such as '4; B'. New: this style was judged only as text.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:39-0700",
+    "case": "look_labels",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "0115e124e3db",
+    "parts": {
+      "main": "0115e124e3db"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_ribbons/colour_set": {
+    "agent_note": "The line is solid firebrick and its ribbon a translucent firebrick, not the default sky blue. It's here to catch a fixed colour that reaches the line but not the ribbon. Closest is ribbon_per_group, where the colours come from a mapped variable instead. Replaces fill_set.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-28T14:34:07-0700",
+    "case": "look_ribbons",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "7e12316b5f64",
+    "parts": {
+      "main": "7e12316b5f64"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_ribbons/confidence": {
+    "agent_note": "Narrow through the middle, flaring past displ 6 where points are few. Moved from look_geom_slice, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_ribbons",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "366c8926d3f9",
+    "parts": {
+      "main": "366c8926d3f9"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_ribbons/prediction": {
+    "agent_note": "Same line as confidence, with a far wider ribbon holding nearly all points. Moved from look_geom_slice, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_ribbons",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "c6c4e1b2bbc3",
+    "parts": {
+      "main": "c6c4e1b2bbc3"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_ribbons/ribbon_per_group": {
+    "agent_note": "Red, green and blue ribbons each match their line and legend key. Moved from look_geom_slice, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:36-0700",
+    "case": "look_ribbons",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "c42155ff99d3",
+    "parts": {
+      "main": "c42155ff99d3"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/band": {
+    "agent_note": "Looked at the plot: a band per drv, with cyl on its own 'spanning from 4 to 8' line and only year under held at. New: the only subtitle plot with a band line; look_slicing's bands are about the drawing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "8464d264bf63",
+    "parts": {
+      "main": "8464d264bf63"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/brackets": {
+    "agent_note": "Looked at the plot: [f] and [r] on one line that had room for the full names. New: here the user chose the style; in look_wrapping/short_indent the names shorten for lack of room.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "bef584f8d4f4",
+    "parts": {
+      "main": "bef584f8d4f4"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/chosen_values": {
+    "agent_note": "Looked at the plot: two lines per drv, for cyl 4 and 8, and the held line reads 'cyl = 4, 8; year = 2008'. New: the only subtitle plot with chosen and multiple values; default has imputed ones.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "a422eca685f9",
+    "parts": {
+      "main": "a422eca685f9"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/default": {
+    "agent_note": "Looked at the plot: equation on line one, 'held at: cyl = 5.889; year = 2004' on line two; displ (the axis) and drv (the legend) aren't repeated. New: the baseline the other five vary; look_wrapping is about line breaks, not what the lines say.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "42d5721e04d8",
+    "parts": {
+      "main": "42d5721e04d8"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/no_equation": {
+    "agent_note": "Looked at the plot: the held-value line alone, with no gap where the equation was. New: the only plot with model = FALSE.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "efe9c58823d7",
+    "parts": {
+      "main": "efe9c58823d7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_subtitles/prepend_append": {
+    "agent_note": "Looked at the plot: 'Fitted: ' opens line one and ' (mpg data)' ends line two. New: the only plot with added text.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:10:52-0700",
+    "case": "look_subtitles",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "9e683d8ab679",
+    "parts": {
+      "main": "9e683d8ab679"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/caption": {
+    "agent_note": "Looked at the plot: the caption is below the panel, right-aligned, three lines, no indent, inside the panel's width. New: the only caption plot; full_indent is the same text as a subtitle.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "3bd3f8a3d6ea",
+    "parts": {
+      "main": "3bd3f8a3d6ea"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/full_flush": {
+    "agent_note": "Looked at the plot: the indent is gone, full names are back, and the widest line ends just inside the panel. New: shows full names returning on a narrower plot than short_indent, the least obvious step.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ce48ac3d1ffe",
+    "parts": {
+      "main": "ce48ac3d1ffe"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/full_indent": {
+    "agent_note": "Looked at the plot: four equation lines, each new one starting with + or - under the 1.67, full names, held value on its own line, all inside the panel's width. New: the only output that shows default wrapping on an ordinary plot as its main point; look_autoplot/iris_quick wraps too but is about autoplot().",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "dda0e1af2e46",
+    "parts": {
+      "main": "dda0e1af2e46"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/narrow_caption": {
+    "agent_note": "Matches the documented fallback: nothing fits, so full names stay with no indent. Unlike too_narrow, whose lines run off the right, a caption is right-aligned and runs off the left, so the two longest terms lose their sign and most of their coefficient. Please judge whether that is acceptable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:15:25-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ad2d91111add",
+    "parts": {
+      "main": "ad2d91111add"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/short_caption": {
+    "agent_note": "Factor terms read [versicolor] and [virginica], every term is whole and inside the plot, and lines are right-aligned with no indent. Sits between the other two captions: full names fit in caption, nothing fits in narrow_caption.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:42:17-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "eb6990eaca0c",
+    "parts": {
+      "main": "eb6990eaca0c"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/short_flush": {
+    "agent_note": "Looked at the plot: no indent and short names, all inside the panel. New: the last layout that fits; full_flush has room for full names.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "7b617bc805d0",
+    "parts": {
+      "main": "7b617bc805d0"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/short_indent": {
+    "agent_note": "Looked at the plot: [versicolor] and [virginica] replace the full names, the indent is kept, and every line ends inside the panel. New: the only plot where names shorten; full_indent has room for full names.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "1d223d73afbb",
+    "parts": {
+      "main": "1d223d73afbb"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_wrapping/too_narrow": {
+    "agent_note": "Looked at the plot: full names without the indent, with the two interaction terms running past the panel, as documented. New: the only output where nothing fits.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-26T13:40:56-0700",
+    "case": "look_wrapping",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "084c2397d857",
+    "parts": {
+      "main": "084c2397d857"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_y_axes/expression": {
+    "agent_note": "The same line, straight, on an axis labelled log(mpg). Moved from look_slicing, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_y_axes",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "b50dcee783d7",
+    "parts": {
+      "main": "b50dcee783d7"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_y_axes/log_scale": {
+    "agent_note": "Straight line with ticks at 10, 20 and 30 mpg. Moved from look_slicing, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_y_axes",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ee1ed385b037",
+    "parts": {
+      "main": "ee1ed385b037"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_y_axes/raw": {
+    "agent_note": "A gentle curve on an mpg axis. Moved from look_slicing, without its title.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:46:38-0700",
+    "case": "look_y_axes",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "394731f6716c",
+    "parts": {
+      "main": "394731f6716c"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "scatter_3d_two_predictors/widget": {
+    "agent_note": "Demo: mpg ~ wt + hp, a flat translucent plane through the points, axis titles wt, hp, mpg, readable from all three cameras. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:30-0700",
+    "case": "scatter_3d_two_predictors",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "929bf6d0e5f6",
+    "parts": {
+      "figure": "40a26a277e02",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "single_predictor_line/plot": {
+    "agent_note": "Demo: one predictor, skyblue line through the points, title, default theme.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:30-0700",
+    "fingerprint": "cda9191215fe",
+    "parts": {
+      "main": "cda9191215fe"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved",
+    "case": "single_predictor_line",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot"
+  },
+  "text_equations/simple": {
+    "agent_note": "Read both: response, intercept, then coefficient*term, with '- 5.34*wt' rather than '+ -5.34*wt'. New: the plainest equations; the other two outputs vary the terms and the model.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:24:10-0700",
+    "case": "text_equations",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "cb61dd518685",
+    "parts": {
+      "main": "cb61dd518685"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_equations/transformed": {
+    "agent_note": "I(wt^2) now reads wt^2, as you asked. log(mpg), log(hp) and wt:hp are still named as the formula writes them.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-28T21:52:46-0700",
+    "case": "text_equations",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "e815c1cd9d41",
+    "parts": {
+      "main": "e815c1cd9d41"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_equations/unusual_models": {
+    "agent_note": "Read all three: no intercept shown, the duplicate I(2 * wt) gone with no NA, and the perfect fit as 'y = 0 + 2*x'. New: the only output on models that could print clutter.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-27T01:24:11-0700",
+    "case": "text_equations",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "be292c3637b7",
+    "parts": {
+      "main": "be292c3637b7"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_latex/simple": {
+    "agent_note": "Checked typeset on the review page: the squared term's label is wt with a superscript 2, with no I(), and all three equations are valid LaTeX. The other two haven't changed.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-28T21:53:06-0700",
+    "case": "text_latex",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "b6af6591deea",
+    "parts": {
+      "main": "b6af6591deea"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_latex/styles": {
+    "agent_note": "Now four snippets: the default, then prettier, brackets and raw by name. Default and prettier are identical.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:02:40-0700",
+    "case": "text_latex",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "6b72e9a17d0a",
+    "parts": {
+      "main": "6b72e9a17d0a"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_lm_equation_styles/equations": {
+    "agent_note": "Now four snippets: the default, then prettier, brackets and raw by name. Default and prettier are identical.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:02:42-0700",
+    "case": "text_lm_equation_styles",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "622eff431561",
+    "parts": {
+      "main": "622eff431561"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "text_lm_equation_styles/factor_in_formula": {
+    "agent_note": "The code changed: factor() and as.factor() are dropped except in raw, so factor(cyl) reads (cyl=\"6\"). Shows all three styles, plus as.factor() inside an interaction.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-30T13:02:45-0700",
+    "case": "text_lm_equation_styles",
+    "type": "returned_text",
+    "view": "text",
+    "states": "text",
+    "fingerprint": "323d5a92a249",
+    "parts": {
+      "main": "323d5a92a249"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d/curved": {
+    "agent_note": "mpg ~ wt + I(wt^2) + hp with a purple-to-orange gradient: a curved translucent surface, points readable through it from default, top and side. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:30-0700",
+    "case": "widget_scatter_3d",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "d9ce10a86df1",
+    "parts": {
+      "figure": "02e2e057a8fa",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d/twisted": {
+    "agent_note": "Interaction surface for iris: nearly flat from the default camera, its twist plain from the side. Points readable. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-11-11T20:10:30-0700",
+    "case": "widget_scatter_3d",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "ce0725f6ae52",
+    "parts": {
+      "figure": "ca1c298ff9e6",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  }
+}

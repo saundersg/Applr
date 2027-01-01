@@ -1,0 +1,562 @@
+[
+  {
+    "id": "text_equations/simple",
+    "fingerprint": "cb61dd518685",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-27T01:34:31-0700"
+  },
+  {
+    "id": "look_autoplot/iris_quick",
+    "fingerprint": "307e2d8f222d",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:11:37-0700"
+  },
+  {
+    "id": "look_autoplot/chosen",
+    "fingerprint": "d4024c9af907",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:12:05-0700"
+  },
+  {
+    "id": "look_autoplot/other_axis",
+    "fingerprint": "83bcdc67e868",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:17:26-0700"
+  },
+  {
+    "id": "look_autoplot/mapped",
+    "fingerprint": "4128a1e046ac",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:17:40-0700"
+  },
+  {
+    "id": "look_diagnose/diagnose",
+    "fingerprint": "a9c8fe5c9c2c",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:18:40-0700"
+  },
+  {
+    "id": "look_ribbons/confidence",
+    "fingerprint": "366c8926d3f9",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:20:56-0700"
+  },
+  {
+    "id": "look_ribbons/ribbon_per_group",
+    "fingerprint": "c42155ff99d3",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:25:26-0700"
+  },
+  {
+    "id": "look_ribbons/prediction",
+    "fingerprint": "c6c4e1b2bbc3",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:29:39-0700"
+  },
+  {
+    "id": "look_y_axes/expression",
+    "fingerprint": "b50dcee783d7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:43:47-0700"
+  },
+  {
+    "id": "look_y_axes/raw",
+    "fingerprint": "394731f6716c",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:44:47-0700"
+  },
+  {
+    "id": "look_y_axes/log_scale",
+    "fingerprint": "ee1ed385b037",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:45:07-0700"
+  },
+  {
+    "id": "base_slice_2d/plot",
+    "fingerprint": "a0a963d29981",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:48:42-0700"
+  },
+  {
+    "id": "look_bands/band_inferred",
+    "fingerprint": "44ce50248486",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T14:49:24-0700"
+  },
+  {
+    "id": "single_predictor_line/plot",
+    "fingerprint": "cda9191215fe",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T21:36:34-0700"
+  },
+  {
+    "id": "look_autoplot/iris_quick",
+    "fingerprint": "66dc5230888d",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-28T22:07:50-0700"
+  },
+  {
+    "id": "scatter_3d_two_predictors/widget",
+    "fingerprint": "929bf6d0e5f6",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:18:02-0700"
+  },
+  {
+    "id": "look_bands/band_named",
+    "fingerprint": "1a5ae0feab89",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:18:56-0700"
+  },
+  {
+    "id": "look_bands/exact_fit",
+    "fingerprint": "fcc1b1b653e6",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:19:54-0700"
+  },
+  {
+    "id": "look_base/add_slice_2d_overlay",
+    "fingerprint": "0096a49a7b49",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:22:22-0700"
+  },
+  {
+    "id": "look_base/slice_2d_default",
+    "fingerprint": "9c767956c707",
+    "decision": "reject",
+    "note": "Plot is good, check wording needs adjustment. It's currently phrased relative to using the mtcars dataset, which isn't what it's testing. I'd prefer, \"given only a log-transformed model...\" and removing mpg from the phrasing.",
+    "when": "2026-12-30T11:29:34-0700"
+  },
+  {
+    "id": "look_base/slice_2d_styled",
+    "fingerprint": "318076f88f02",
+    "decision": "reject",
+    "note": "Good, aside from one detail. This is meant to test, among other things, that the y-axis stretches to fit the ribbon, but this plot doesn't allow for testing that because the extents of the data are farther than the extents of the ribbon. Maybe changing one of the held value disp would show that.",
+    "when": "2026-12-30T11:33:13-0700"
+  },
+  {
+    "id": "look_composite_x/exact_composite",
+    "fingerprint": "75209dc6aa25",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:33:49-0700"
+  },
+  {
+    "id": "look_composite_x/zigzag",
+    "fingerprint": "92dc3566f5b7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:36:21-0700"
+  },
+  {
+    "id": "look_geom_slice/full_range",
+    "fingerprint": "a4cee4232ac0",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:36:55-0700"
+  },
+  {
+    "id": "look_geom_slice/group_ranges",
+    "fingerprint": "0ae092b3593f",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:37:09-0700"
+  },
+  {
+    "id": "look_geom_slice/styled",
+    "fingerprint": "f45cac6caac1",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:38:19-0700"
+  },
+  {
+    "id": "look_groups/colour",
+    "fingerprint": "e3bf25be27dd",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:39:52-0700"
+  },
+  {
+    "id": "look_groups/facet_grid",
+    "fingerprint": "caec78ef8940",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:52:54-0700"
+  },
+  {
+    "id": "look_groups/facet_wrap",
+    "fingerprint": "b3627706bfea",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:53:16-0700"
+  },
+  {
+    "id": "look_groups/unused_facet",
+    "fingerprint": "cada19cf8f7d",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:54:01-0700"
+  },
+  {
+    "id": "look_ribbons/colour_set",
+    "fingerprint": "7e12316b5f64",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:55:45-0700"
+  },
+  {
+    "id": "widget_scatter_3d/curved",
+    "fingerprint": "d9ce10a86df1",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:58:07-0700"
+  },
+  {
+    "id": "widget_scatter_3d/twisted",
+    "fingerprint": "ce0725f6ae52",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T11:59:21-0700"
+  },
+  {
+    "id": "look_exact_fit/add_slice_2d",
+    "fingerprint": "bacf33879762",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:09:00-0700"
+  },
+  {
+    "id": "look_exact_fit/autoplot",
+    "fingerprint": "22175b46fd18",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:09:36-0700"
+  },
+  {
+    "id": "look_exact_fit/geom_slice",
+    "fingerprint": "52f61afd1242",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:10:36-0700"
+  },
+  {
+    "id": "look_exact_fit/scatter_3d",
+    "fingerprint": "d8698c50ddf6",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:10:54-0700"
+  },
+  {
+    "id": "look_exact_fit/slice_2d",
+    "fingerprint": "1652efc640f7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:11:35-0700"
+  },
+  {
+    "id": "text_latex/simple",
+    "fingerprint": "b6af6591deea",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:18:46-0700"
+  },
+  {
+    "id": "text_latex/styles",
+    "fingerprint": "e3aaae045b02",
+    "decision": "reject",
+    "note": "Have 4 snippets, adding one for default. Then put style = \"prettier\" for the prettier version.",
+    "when": "2026-12-30T12:21:57-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/equations",
+    "fingerprint": "9c649e04a75f",
+    "decision": "reject",
+    "note": "Have 4 snippets, adding one for default. Then put style = \"prettier\" for the prettier version.",
+    "when": "2026-12-30T12:23:13-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/factor_in_formula",
+    "fingerprint": "f36328aea07b",
+    "decision": "reject",
+    "note": "`factor()` should only show for the raw style. For other styles, it should take the content inside `factor`. Show the other styles, and if it isn't the case that `factor` is removed, that will need to change in the code.",
+    "when": "2026-12-30T12:29:30-0700"
+  },
+  {
+    "id": "look_labels/colour_by_group",
+    "fingerprint": "523905a21dff",
+    "decision": "reject",
+    "note": "\"When you choose values too\" is an odd wording. I think what it's saying is when values are specified that aren't already colored or faceted by? If I understand that wrong (by how it presents in the code or documentation) then let me know in chat.",
+    "when": "2026-12-30T12:32:23-0700"
+  },
+  {
+    "id": "look_labels/default",
+    "fingerprint": "b500c20ee1a7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:33:29-0700"
+  },
+  {
+    "id": "look_labels/value_style",
+    "fingerprint": "0115e124e3db",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:35:39-0700"
+  },
+  {
+    "id": "look_labels/legend_style",
+    "fingerprint": "af120ff09404",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:36:31-0700"
+  },
+  {
+    "id": "look_labels/group_names",
+    "fingerprint": "545c1b743e00",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:37:36-0700"
+  },
+  {
+    "id": "look_labels/facets",
+    "fingerprint": "ce7baf8a0d63",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:39:18-0700"
+  },
+  {
+    "id": "look_labels/left_offset",
+    "fingerprint": "3ffb6040229f",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:40:14-0700"
+  },
+  {
+    "id": "look_labels/manual_hjust",
+    "fingerprint": "4b4e9616449b",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:40:54-0700"
+  },
+  {
+    "id": "look_labels/no_expand",
+    "fingerprint": "b9713623f67e",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:41:32-0700"
+  },
+  {
+    "id": "look_subtitles/brackets",
+    "fingerprint": "bef584f8d4f4",
+    "decision": "reject",
+    "note": "Phrase this test more generally: \"With style specified,\" and say it comes from lm_equation (clarifying any style could be used)",
+    "when": "2026-12-30T12:55:07-0700"
+  },
+  {
+    "id": "look_subtitles/default",
+    "fingerprint": "42d5721e04d8",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:57:07-0700"
+  },
+  {
+    "id": "look_subtitles/band",
+    "fingerprint": "8464d264bf63",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T12:58:43-0700"
+  },
+  {
+    "id": "look_subtitles/chosen_values",
+    "fingerprint": "a422eca685f9",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:00:12-0700"
+  },
+  {
+    "id": "look_subtitles/no_equation",
+    "fingerprint": "efe9c58823d7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:00:54-0700"
+  },
+  {
+    "id": "look_subtitles/prepend_append",
+    "fingerprint": "9e683d8ab679",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:01:23-0700"
+  },
+  {
+    "id": "look_wrapping/caption",
+    "fingerprint": "3bd3f8a3d6ea",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:06:53-0700"
+  },
+  {
+    "id": "look_base/slice_2d_styled",
+    "fingerprint": "1531702c6338",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:15:54-0700"
+  },
+  {
+    "id": "look_wrapping/full_flush",
+    "fingerprint": "ce48ac3d1ffe",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:16:27-0700"
+  },
+  {
+    "id": "look_wrapping/full_indent",
+    "fingerprint": "dda0e1af2e46",
+    "decision": "reject",
+    "note": "The test looks good, there's something wrong, I think, with the output. When indenting was originally tested, the Claude Code agent zoomed in real close, and the alignment was nearly pixel perfect. This looks visibly off at a distance. Has the code regressed, or was its previous test imperfect? Maybe it displayed the plot in a different way?",
+    "when": "2026-12-30T13:18:41-0700"
+  },
+  {
+    "id": "look_wrapping/short_flush",
+    "fingerprint": "7b617bc805d0",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:19:03-0700"
+  },
+  {
+    "id": "look_wrapping/short_indent",
+    "fingerprint": "1d223d73afbb",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:19:25-0700"
+  },
+  {
+    "id": "look_wrapping/too_narrow",
+    "fingerprint": "084c2397d857",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:20:01-0700"
+  },
+  {
+    "id": "text_equations/transformed",
+    "fingerprint": "e815c1cd9d41",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:21:29-0700"
+  },
+  {
+    "id": "text_equations/unusual_models",
+    "fingerprint": "be292c3637b7",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:22:19-0700"
+  },
+  {
+    "id": "text_latex/styles",
+    "fingerprint": "6b72e9a17d0a",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:22:41-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/equations",
+    "fingerprint": "622eff431561",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:22:51-0700"
+  },
+  {
+    "id": "text_lm_equation_styles/factor_in_formula",
+    "fingerprint": "323d5a92a249",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:23:56-0700"
+  },
+  {
+    "id": "look_subtitles/brackets",
+    "fingerprint": "bef584f8d4f4",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:29:50-0700"
+  },
+  {
+    "id": "look_labels/colour_by_group",
+    "fingerprint": "523905a21dff",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:30:14-0700"
+  },
+  {
+    "id": "look_base/slice_2d_default",
+    "fingerprint": "9c767956c707",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T13:31:16-0700"
+  },
+  {
+    "id": "look_wrapping/narrow_caption",
+    "fingerprint": "ad2d91111add",
+    "decision": "reject",
+    "note": "Test is great, presents a potential problem in the code, let's talk through solutions.",
+    "when": "2026-12-30T13:32:05-0700"
+  },
+  {
+    "id": "look_wrapping/full_indent",
+    "fingerprint": "dda0e1af2e46",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T15:16:56-0700"
+  },
+  {
+    "id": "look_wrapping/narrow_caption",
+    "fingerprint": "ad2d91111add",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T15:17:03-0700"
+  },
+  {
+    "id": "look_wrapping/short_caption",
+    "fingerprint": "eb6990eaca0c",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T15:17:25-0700"
+  },
+  {
+    "id": "look_add_slice_2d/logged_y_axis",
+    "fingerprint": "4d70be35e8a2",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T17:23:32-0700"
+  },
+  {
+    "id": "look_add_slice_2d/other_data",
+    "fingerprint": "2b53dccc74fe",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T17:23:54-0700"
+  },
+  {
+    "id": "look_add_slice_2d/other_x_axis",
+    "fingerprint": "8946d392a175",
+    "decision": "approve",
+    "note": "",
+    "when": "2026-12-30T17:24:12-0700"
+  }
+]
