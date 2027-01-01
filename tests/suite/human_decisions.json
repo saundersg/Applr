@@ -628,5 +628,26 @@
     "decision": "approve",
     "note": "",
     "when": "2027-01-01T11:06:30-0700"
+  },
+  {
+    "id": "widget_scatter_3d/flat",
+    "fingerprint": "dae7e8387dee",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:33:38-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/band",
+    "fingerprint": "46ccae4c77fe",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:34:03-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held",
+    "fingerprint": "962c804013a2",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:34:47-0700"
   }
 ]
