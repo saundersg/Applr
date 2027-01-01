@@ -2,10 +2,10 @@
 
 * `scatter_3d()` now takes any model with at least two numeric predictors.
   Predictors off the axes are held (`predict_vars`), drawn as one surface per
-  level (`aes(color = )`), spanned (`band`), moved with a `slider`, or imputed
-  with a message, as in `geom_slice()`. New arguments: `mapping`,
-  `predict_vars`, `interval`, `band`, `slider`, `slice`, `residuals`,
-  `back_transform`, `full_range`, `opacity` and `subtitle`.
+  level (`aes(color = )`), spanned (`band`), or imputed with a message, as in
+  `geom_slice()`. New arguments: `mapping`, `predict_vars`, `interval`, `band`,
+  `slice`, `residuals`, `back_transform`, `full_range`, `opacity` and
+  `subtitle`.
 * `scatter_3d()` back-transforms a transformed response, so the surface and the
   points share a scale. Before, `lm(log(y) ~ ...)` drew them on different ones.
 * `scatter_3d()`'s default grid is now 50 points per axis instead of 100.

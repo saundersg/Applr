@@ -1,3 +1,0 @@
-error
-`slider` has no predictor to move: the plot already shows all of them.
-    A slider moves a predictor that isn't on an axis; add one to the model.

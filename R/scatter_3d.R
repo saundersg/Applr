@@ -5,13 +5,11 @@
 #   surface_mapping()   which variables are on the axes and which one colours
 #                       the plot, from the user's aes() or chosen for them.
 #   surface_spec()      the plan: what every predictor off the axes does. It is
-#                       pinned by a colour, held, spanned by a band, or moved by
-#                       a slider.
+#                       pinned by a colour, held, or spanned by a band.
 #   surface_list()      one entry per surface: its fixed values, colour and grid.
 #   surface_heights()   the only place the model is evaluated. It returns the
 #                       heights of everything drawn from a surface (the surface,
-#                       its interval, its slice lines), so a slider stop is just
-#                       another call to it.
+#                       its interval, its slice lines).
 #   scatter_3d()        turns those into plotly traces.
 #
 # Everything about *values* (imputing, coercing, bands, back-transforms) is
@@ -49,7 +47,7 @@ check_surface_mapping <- function(mapping) {
 }
 
 # Fill in the aesthetics the user left out. `reserved` holds the predictors they
-# gave another job (predict_vars, band, slider), which are not up for choosing.
+# gave another job (predict_vars, band), which are not up for choosing.
 surface_mapping <- function(model, mapping, data, back_transform, reserved) {
   response <- formula(model)[[2]]
   response_vars <- all.vars(response)
@@ -156,42 +154,6 @@ surface_impute <- function(column, var, factored) {
 
 impute_quietly <- function(column, var) suppressMessages(impute_value(column, var))
 
-# Resolve `slider` to the predictor it moves and the values it stops at.
-surface_slider <- function(slider, predict_vars, free, data, factored) {
-  if (is.null(slider) || isFALSE(slider)) return(NULL)
-  if (length(free) == 0) {
-    slice_abort(
-      what = "`slider` has no predictor to move: the plot already shows all of them.",
-      hint = "A slider moves a predictor that isn't on an axis; add one to the model."
-    )
-  }
-  if (isTRUE(slider)) {
-    slider <- free[1]
-  } else if (!is.character(slider) || length(slider) != 1 || !slider %in% free) {
-    slice_abort(
-      what = "`slider` must be TRUE or the name of one predictor that isn't on an axis.",
-      hint = paste0("Use one of ", paste0("`", free, "`", collapse = ", "), ", such as 'slider = \"", free[1], "\"'.")
-    )
-  }
-  column <- data[[slider]]
-  given <- predict_vars[[slider]]
-  values <- if (length(given) > 1) {
-    coerce_like(given, column, slider)
-  } else if (slider %in% factored || categorical_like(column)) {
-    observed_values(column)
-  } else {
-    seq(min(column, na.rm = TRUE), max(column, na.rm = TRUE), length.out = 11)
-  }
-  # Open where geom_slice() would hold it: at the given value, or the middle
-  start <- if (is.numeric(column)) {
-    target <- if (length(given) == 1) coerce_like(given, column, slider) else mean(column, na.rm = TRUE)
-    which.min(abs(values - target))
-  } else {
-    match(given[1] %||% as_plain(impute_quietly(column, slider)), as_plain(values), nomatch = 1L)
-  }
-  list(var = slider, values = values, start = start)
-}
-
 # `slice` as a list of (axis, value) pairs, one per line to draw.
 surface_slices <- function(slice, axes, data) {
   if (length(slice) == 0) return(list())
@@ -238,7 +200,7 @@ surface_colour <- function(quo, data) {
   out
 }
 
-surface_spec <- function(model, mapping, data, predict_vars, band, slider, slice,
+surface_spec <- function(model, mapping, data, predict_vars, band, slice,
                          back_transform) {
   predictors <- slice_predictors(model)
   factored <- factored_predictors(model)
@@ -261,18 +223,14 @@ surface_spec <- function(model, mapping, data, predict_vars, band, slider, slice
     predict_vars[on_axis] <- NULL
   }
 
-  # Highest priority first: slider, then predict_vars, then colour, as in
-  # build_slice_spec()
+  # predict_vars beats colour, as in build_slice_spec()
   free <- setdiff(predictors, axis_vars)
-  slider <- surface_slider(slider, predict_vars, free, data, factored)
-  predict_vars[slider$var] <- NULL
   colour <- surface_colour(mapping$colour, data)
-  pin <- surface_pin(colour, setdiff(free, c(slider$var, names(predict_vars))), data)
-  band <- resolve_slice_band(band, predict_vars, predictors, axis_vars,
-                             c(pin$var, slider$var), data)
+  pin <- surface_pin(colour, setdiff(free, names(predict_vars)), data)
+  band <- resolve_slice_band(band, predict_vars, predictors, axis_vars, pin$var, data)
 
   held <- list()
-  for (var in setdiff(free, c(slider$var, pin$var))) {
+  for (var in setdiff(free, pin$var)) {
     held[[var]] <- if (identical(var, band$var)) {
       band$values
     } else if (!is.null(predict_vars[[var]])) {
@@ -285,7 +243,7 @@ surface_spec <- function(model, mapping, data, predict_vars, band, slider, slice
   z_fn <- resolve_y_fn(model, mapping$z, back_transform)
   list(
     model = model, data = data, axes = axes, colour = colour, pin = pin,
-    held = held, band = band, slider = slider,
+    held = held, band = band,
     slices = surface_slices(slice, axes, data),
     z_title = expr_text(rlang::quo_get_expr(mapping$z)),
     z = rlang::eval_tidy(mapping$z, data = data),
@@ -355,9 +313,8 @@ surface_predict <- function(spec, newdata, fixed, interval = "none") {
 
 # The heights of everything drawn from one surface, in trace order: the surface
 # and its interval as [y, x] matrices, then a vector per slice line.
-surface_heights <- function(spec, surface, interval, stop = NULL) {
+surface_heights <- function(spec, surface, interval) {
   fixed <- surface$fixed
-  if (!is.null(stop)) fixed[[spec$slider$var]] <- stop
   vars <- c(spec$axes$x$var, spec$axes$y$var)
   # expand.grid() varies x fastest, so predictions fill an [x, y] matrix column
   # by column; plotly wants [y, x]
@@ -416,7 +373,7 @@ escape_html <- function(x) {
 }
 
 # The equation and held values, as geom_slice_subtitle() words them. Values the
-# legend or the slider already shows are left out.
+# legend already shows are left out.
 surface_subtitle <- function(spec) {
   lines <- lm_equation(spec$model)
   held <- lapply(spec$held[lengths(spec$held) == 1], as_plain)
@@ -457,13 +414,13 @@ surface_hover <- function(spec, heading) {
 }
 
 # One plotly trace per element of surface_heights(), in the same order.
-add_surfaces <- function(plot, spec, surfaces, interval, stop, opacity) {
+add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
   x_axis <- spec$axes$x
   y_axis <- spec$axes$y
   sheets <- c("", if (interval != "none") paste(c("lower", "upper"), interval, "limit"))
   for (i in seq_along(surfaces)) {
     surface <- surfaces[[i]]
-    heights <- surface_heights(spec, surface, interval, stop)
+    heights <- surface_heights(spec, surface, interval)
     pinned <- !is.na(surface$level)
     group <- if (pinned) surface$level else paste("surface", i)
     label <- escape_html(surface$label)
@@ -557,22 +514,6 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
   plot
 }
 
-# plotly's own slider. Each step swaps in the heights computed for that stop, so
-# the widget needs no JavaScript of Applr's.
-slider_control <- function(slider, stops) {
-  traces <- as.list(seq_along(stops[[1]]) - 1L)
-  list(
-    active = slider$start - 1L,
-    currentvalue = list(prefix = paste0(escape_html(slider$var), " = ")),
-    pad = list(t = 10),
-    steps = lapply(seq_along(stops), function(i) {
-      value <- as_plain(slider$values[i])
-      list(method = "restyle", args = list(list(z = stops[[i]]), traces),
-           label = if (is.numeric(value)) format_value(value) else escape_html(value))
-    })
-  )
-}
-
 # ---------------------------------------------------------------------------
 # User-facing function
 # ---------------------------------------------------------------------------
@@ -587,7 +528,6 @@ slider_control <- function(slider, stops) {
 #' - Variables named in `predict_vars` are held at your chosen values.
 #' - The predictor behind `aes(color = )` is pinned to each level's own value:
 #'   one surface per level, over that level's own data range.
-#' - The `slider` predictor moves when you drag its slider.
 #' - Anything left over is *imputed* (mean for numeric, most common value for
 #'   factor/character), with a console message naming the value used.
 #'
@@ -615,10 +555,6 @@ slider_control <- function(slider, stops) {
 #'   (default), `"confidence"` or `"prediction"`. Cannot be combined with `band`.
 #' @param band Draw the reach of one predictor as two surfaces, one at each end of
 #'   its range. Takes the same values as in [geom_slice()].
-#' @param slider The name of a predictor to move with a slider, or `TRUE` to
-#'   choose the first one that isn't on an axis. It stops at the values given in
-#'   `predict_vars` if there are several, at each value of a predictor with only a
-#'   few, and otherwise at 11 even steps across its range.
 #' @param slice A named list of values for the predictors on the axes, such as
 #'   `slice = list(hp = 110)`. Each value draws a line on the surface: the same
 #'   line [geom_slice()] draws in 2D. A surface that doesn't reach the value gets
@@ -655,11 +591,11 @@ slider_control <- function(slider, stops) {
 #'   # A categorical predictor becomes one surface per level
 #'   scatter_3d(lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris))
 #'
-#'   # More predictors: hold them, or move one with a slider
+#'   # More predictors: hold them, or show the reach of one
 #'   bigger <- lm(mpg ~ wt * qsec + hp, data = mtcars)
 #'   scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec),
 #'              predict_vars = list(hp = 110))
-#'   scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec), slider = "hp")
+#'   scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec), band = "hp")
 #' }
 #'
 #' @importFrom plotly plot_ly add_markers add_trace layout
@@ -667,9 +603,8 @@ slider_control <- function(slider, stops) {
 #' @export
 scatter_3d <- function(model, n = 50, colors = NULL, mapping = NULL,
                        predict_vars = list(), interval = "none", band = FALSE,
-                       slider = NULL, slice = list(), residuals = FALSE,
-                       back_transform = NULL, full_range = FALSE,
-                       opacity = 0.6, subtitle = TRUE) {
+                       slice = list(), residuals = FALSE, back_transform = NULL,
+                       full_range = FALSE, opacity = 0.6, subtitle = TRUE) {
   check_slice_model(model, "scatter_3d")
   mapping <- check_surface_mapping(mapping)
   check_predict_vars(predict_vars, model)
@@ -681,10 +616,9 @@ scatter_3d <- function(model, n = 50, colors = NULL, mapping = NULL,
   back_transform <- check_back_transform(back_transform)
 
   data <- slice_full_data(model)
-  reserved <- c(names(predict_vars), Filter(is.character, list(band, slider)))
-  mapping <- surface_mapping(model, mapping, data, back_transform, unlist(reserved))
-  spec <- surface_spec(model, mapping, data, predict_vars, band, slider, slice,
-                       back_transform)
+  reserved <- c(names(predict_vars), if (is.character(band)) band)
+  mapping <- surface_mapping(model, mapping, data, back_transform, reserved)
+  spec <- surface_spec(model, mapping, data, predict_vars, band, slice, back_transform)
   surfaces <- surface_list(spec, n, full_range)
   for (slice in setdiff(spec$slices, unlist(lapply(surfaces, `[[`, "slices"), recursive = FALSE))) {
     slice_warn(
@@ -695,35 +629,19 @@ scatter_3d <- function(model, n = 50, colors = NULL, mapping = NULL,
     )
   }
 
-  if (residuals && (length(spec$held) > 0 || !is.null(spec$slider))) {
+  if (residuals && length(spec$held) > 0) {
     slice_warn(
       what = paste0("Residuals are not drawn, because the surface holds `",
-                    c(names(spec$held), spec$slider$var)[1],
-                    "` at one value and so isn't each point's own prediction."),
+                    names(spec$held)[1], "` at one value and so isn't each point's own prediction."),
       hint = "Use a model whose predictors are all on the axes or pinned by 'aes(color = ...)'."
     )
     residuals <- FALSE
   }
 
   surfaces <- color_surfaces(surfaces, spec, colors)
-  start <- spec$slider$values[spec$slider$start]
-  # The model's traces come first, so a slider can address them as 0, 1, 2, ...
   plot <- plot_ly() |>
-    add_surfaces(spec, surfaces, interval, start, opacity) |>
+    add_surfaces(spec, surfaces, interval, opacity) |>
     add_points(spec, surfaces, colors, residuals)
-
-  z_axis <- list(title = spec$z_title)
-  sliders <- NULL
-  if (!is.null(spec$slider)) {
-    stops <- lapply(seq_along(spec$slider$values), function(i) {
-      unlist(lapply(surfaces, surface_heights, spec = spec, interval = interval,
-                    stop = spec$slider$values[i]), recursive = FALSE)
-    })
-    # A fixed z-axis: otherwise it rescales at each stop and hides the movement
-    z_range <- range(unlist(stops), spec$z, na.rm = TRUE, finite = TRUE)
-    z_axis$range <- z_range + c(-0.04, 0.04) * diff(z_range)
-    sliders <- list(slider_control(spec$slider, stops))
-  }
 
   title <- if (subtitle) surface_subtitle(spec)
   layout(
@@ -735,11 +653,10 @@ scatter_3d <- function(model, n = 50, colors = NULL, mapping = NULL,
     scene = list(
       xaxis = list(title = spec$axes$x$title),
       yaxis = list(title = spec$axes$y$title),
-      zaxis = z_axis,
+      zaxis = list(title = spec$z_title),
       aspectmode = "cube",
       # plotly's default view crops the nearest corner
       camera = list(eye = list(x = 1.5, y = 1.5, z = 1.1), center = list(x = 0, y = 0, z = -0.1))
-    ),
-    sliders = sliders
+    )
   )
 }

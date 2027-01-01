@@ -57,7 +57,7 @@ more layers).
 Pass \code{type = "3d"} for a model with at least two numeric predictors to get an
 interactive \code{\link[=scatter_3d]{scatter_3d()}} surface instead of the 2-D slice. \code{predict_vars},
 \code{interval}, \code{band}, \code{back_transform} and \code{full_range} mean the same in both,
-and \code{...} also takes \code{\link[=scatter_3d]{scatter_3d()}}'s own arguments, such as \code{slider}. The
+and \code{...} also takes \code{\link[=scatter_3d]{scatter_3d()}}'s own arguments, such as \code{slice}. The
 response moves to the z-axis, so there \code{mapping = aes(x = , y = )} chooses two
 predictors.
 
@@ -99,8 +99,8 @@ autoplot(lm(log(mpg) ~ disp + hp, data = mtcars), summary = FALSE)
 if (interactive()) {
   autoplot(lm(mpg ~ wt + I(wt^2) + hp, data = mtcars), type = "3d")
 
-  # The same model, with a slider for a predictor that isn't on an axis
-  autoplot(model, type = "3d", slider = "drv", summary = FALSE)
+  # One surface per level, each with its confidence interval
+  autoplot(model, type = "3d", interval = "confidence", summary = FALSE)
 }
 
 }

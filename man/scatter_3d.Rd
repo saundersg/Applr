@@ -12,7 +12,6 @@ scatter_3d(
   predict_vars = list(),
   interval = "none",
   band = FALSE,
-  slider = NULL,
   slice = list(),
   residuals = FALSE,
   back_transform = NULL,
@@ -45,11 +44,6 @@ draw one surface per value, and several such variables are crossed.}
 
 \item{band}{Draw the reach of one predictor as two surfaces, one at each end of
 its range. Takes the same values as in \code{\link[=geom_slice]{geom_slice()}}.}
-
-\item{slider}{The name of a predictor to move with a slider, or \code{TRUE} to
-choose the first one that isn't on an axis. It stops at the values given in
-\code{predict_vars} if there are several, at each value of a predictor with only a
-few, and otherwise at 11 even steps across its range.}
 
 \item{slice}{A named list of values for the predictors on the axes, such as
 \code{slice = list(hp = 110)}. Each value draws a line on the surface: the same
@@ -89,7 +83,6 @@ treats the predictors that aren't on an axis the same way:
 \item Variables named in \code{predict_vars} are held at your chosen values.
 \item The predictor behind \code{aes(color = )} is pinned to each level's own value:
 one surface per level, over that level's own data range.
-\item The \code{slider} predictor moves when you drag its slider.
 \item Anything left over is \emph{imputed} (mean for numeric, most common value for
 factor/character), with a console message naming the value used.
 }
@@ -113,11 +106,11 @@ if (interactive()) {
   # A categorical predictor becomes one surface per level
   scatter_3d(lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris))
 
-  # More predictors: hold them, or move one with a slider
+  # More predictors: hold them, or show the reach of one
   bigger <- lm(mpg ~ wt * qsec + hp, data = mtcars)
   scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec),
              predict_vars = list(hp = 110))
-  scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec), slider = "hp")
+  scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec), band = "hp")
 }
 
 }

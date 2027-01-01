@@ -32,12 +32,6 @@ raises("slice_not_on_axis", built(lm(mpg ~ wt + hp, mtcars), slice = list(cyl = 
 raises("slice_out_of_range", built(lm(mpg ~ wt + hp, mtcars), slice = list(hp = 900), n = 10), "warning",
        "because no surface reaches it",
        purpose = "A slice beyond the data has no surface to lie on, so none is drawn and the warning gives the range.")
-raises("slider_nothing_to_move", built(lm(mpg ~ wt + hp, mtcars), slider = TRUE), "error",
-       "has no predictor to move",
-       purpose = "A slider needs a predictor that isn't on an axis.")
-raises("slider_unknown", built(lm(mpg ~ wt + hp + qsec, mtcars), mapping = aes(x = wt), slider = "wt"), "error",
-       "`slider` must be TRUE or the name of one predictor",
-       purpose = "A slider can't move an axis, and the error lists what it can move.")
 raises("residuals_held", built(lm(mpg ~ wt + hp + qsec, mtcars), predict_vars = list(qsec = 18), residuals = TRUE, n = 10),
        "warning", "Residuals are not drawn",
        purpose = "With a predictor held, the gap to the surface isn't a residual, so none are drawn.")

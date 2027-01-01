@@ -1,15 +1,15 @@
 # CASE: widget_scatter_3d_more
 # GROUP: scatter_3d()
 # scatter_3d() with more than two predictors, and what it can add to a surface:
-# levels, held values, sliders, intervals, slices and residuals.
+# levels, held values, intervals, slices and residuals.
 
 species <- lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris)
 three <- lm(mpg ~ wt * qsec + hp, mtcars)
 curved <- lm(mpg ~ wt + I(wt^2) + hp, mtcars)
 
 levels_plot <- scatter_3d(species, n = 15, residuals = TRUE)
-slider_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec),
-                          slider = "hp", slice = list(qsec = 18))
+slice_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec),
+                         predict_vars = list(hp = 110), slice = list(qsec = 18))
 held_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec),
                         predict_vars = list(hp = c(100, 300)))
 interval_plot <- scatter_3d(curved, n = 15, interval = "prediction")
@@ -23,9 +23,9 @@ judged_output("held", held_plot,
 judged_output("interval", interval_plot,
               title = "Prediction interval",
               checks = "A prediction interval is two fainter surfaces, one above and one below, with nearly every point between them.")
-judged_output("slider", slider_plot,
-              title = "Slider and slice line",
-              checks = "The slider moves the surface and the slice line drawn on it together, while the points and the z-axis stay still.")
+judged_output("slice", slice_plot,
+              title = "Slice line",
+              checks = "The slice line lies on the surface at one value of qsec, from edge to edge.")
 
 # plotly tags built vectors with an apiSrc attribute; the values are what count.
 strip_api <- function(x) {
@@ -57,21 +57,6 @@ test_that("Each residual runs from the point to the model's fitted value.", {
   z <- unlist(lapply(lines, function(t) as.vector(t$z[!is.na(t$z)])))
   expect_equal(z[c(TRUE, FALSE)], iris$Sepal.Length)
   expect_equal(z[c(FALSE, TRUE)], unname(fitted(species)))
-})
-
-test_that("At every stop, the slider shows the model at that stop's value.", {
-  x <- figure(slider_plot)
-  slider <- x$layout$sliders[[1]]
-  stops <- seq(min(mtcars$hp), max(mtcars$hp), length.out = 11)
-  expect_length(slider$steps, 11)
-  for (i in seq_along(stops)) {
-    args <- slider$steps[[i]]$args
-    shown <- x$data[unlist(args[[2]]) + 1]
-    expect_equal(vapply(shown, function(t) t$type, ""), c("surface", "scatter3d"))
-    expect_equal(args[[1]]$z[[1]], expected_surface(three, shown[[1]], "wt", "qsec", list(hp = stops[i])))
-    expect_equal(args[[1]]$z[[2]], expected_line(three, list(wt = as.vector(shown[[2]]$x)), list(qsec = 18, hp = stops[i])))
-  }
-  expect_equal(unname(x$data[[1]]$z), slider$steps[[slider$active + 1]]$args[[1]]$z[[1]])
 })
 
 test_that("A slice line is the line geom_slice() draws.", {

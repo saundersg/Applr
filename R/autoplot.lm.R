@@ -40,7 +40,7 @@ discrete_colour_expr <- function(var, column) {
 #' Pass `type = "3d"` for a model with at least two numeric predictors to get an
 #' interactive [scatter_3d()] surface instead of the 2-D slice. `predict_vars`,
 #' `interval`, `band`, `back_transform` and `full_range` mean the same in both,
-#' and `...` also takes [scatter_3d()]'s own arguments, such as `slider`. The
+#' and `...` also takes [scatter_3d()]'s own arguments, such as `slice`. The
 #' response moves to the z-axis, so there `mapping = aes(x = , y = )` chooses two
 #' predictors.
 #'
@@ -112,8 +112,8 @@ discrete_colour_expr <- function(var, column) {
 #' if (interactive()) {
 #'   autoplot(lm(mpg ~ wt + I(wt^2) + hp, data = mtcars), type = "3d")
 #'
-#'   # The same model, with a slider for a predictor that isn't on an axis
-#'   autoplot(model, type = "3d", slider = "drv", summary = FALSE)
+#'   # One surface per level, each with its confidence interval
+#'   autoplot(model, type = "3d", interval = "confidence", summary = FALSE)
 #' }
 #'
 #' @export

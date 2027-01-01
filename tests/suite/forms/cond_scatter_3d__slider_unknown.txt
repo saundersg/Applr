@@ -1,3 +1,0 @@
-error
-`slider` must be TRUE or the name of one predictor that isn't on an axis.
-    Use one of `qsec`, such as 'slider = "qsec"'.
