@@ -12,7 +12,8 @@
   `color` shades them.
 * `scatter_3d()` draws an interval or a band as a closed shape.
 * `scatter_3d()` labels the surfaces of several held values, and the two sides of
-  a band, as `geom_slice_text()` labels lines. Colour is left to `color`.
+  a band, as `geom_slice_text()` labels lines. Colour is left to `color`. Several
+  `slice` lines are labelled too; a single one is named above the plot.
 * `scatter_3d()` back-transforms a transformed response, so the surface and the
   points share a scale. Before, `lm(log(y) ~ ...)` drew them on different ones.
 * `scatter_3d()`'s default grid is now 50 points per axis instead of 100.

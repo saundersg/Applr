@@ -8,6 +8,7 @@ three <- lm(mpg ~ wt * qsec + hp, mtcars)
 curved <- lm(mpg ~ wt + I(wt^2) + hp, mtcars)
 
 levels_plot <- scatter_3d(species, n = 15, residuals = TRUE)
+interval_slice_plot <- scatter_3d(curved, n = 15, interval = "confidence", slice = list(hp = 200))
 slice_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
                          predict_vars = list(hp = 110), slice = list(qsec = 18))
 held_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
@@ -16,6 +17,7 @@ held_slices_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
                                predict_vars = list(hp = c(100, 300)), slice = list(qsec = c(16, 20)))
 interval_plot <- scatter_3d(curved, n = 15, interval = "prediction")
 band_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp")
+solid_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp", opacity = 1)
 far_held <- lm(Sepal.Length ~ Sepal.Width + Petal.Width + Petal.Length + Species, iris)
 far_held_plot <- scatter_3d(far_held, n = 15, x = ~Sepal.Width, y = ~Petal.Width)
 
@@ -28,15 +30,21 @@ judged_output("held", held_plot,
 judged_output("interval", interval_plot,
               title = "Prediction interval",
               checks = "A prediction interval is a fainter closed shape around the surface, with nearly every point inside it.")
+judged_output("interval_slice", interval_slice_plot,
+              title = "Slice line inside an interval",
+              checks = "The slice line lies on the prediction surface, and shows through the confidence interval around it.")
 judged_output("band", band_plot,
               title = "Band",
               checks = "A band is one closed shape in one colour, labelled at the corner so you can tell which value is the top and which the bottom.")
+judged_output("solid", solid_plot,
+              title = "Solid band",
+              checks = "With opacity = 1, the band is a solid that hides the points inside it. Points outside still show.")
 judged_output("slice", slice_plot,
-              title = "Slice line",
-              checks = "The slice line lies on the surface at one value of qsec, from edge to edge.")
+              title = "One held value and one slice line",
+              checks = "The text above the plot names the one held value and the one slice. The line lies on the surface from edge to edge.")
 judged_output("held_slices", held_slices_plot,
               title = "Several slice lines on several surfaces",
-              checks = "Each value of `slice` draws a line on every surface, straight above one another.")
+              checks = "Each value of `slice` draws a line on every surface, straight above one another. Lines and surfaces are both labelled with their values.")
 judged_output("levels_held_at_overall_mean", far_held_plot,
               title = "Every level held at the overall mean",
               checks = "Petal.Length is held at its overall mean for every species, so the surfaces sit away from their own points: setosa's far above, virginica's below.")
@@ -113,6 +121,34 @@ test_that("The sides of an interval or a band run exactly from one sheet's edge 
     expect_setequal(paste(wall$x[1, ], wall$y[1, ]), paste(rim$x, rim$y))
     expect_equal(wall$z[, 1], wall$z[, ncol(wall$z)])
   }
+})
+
+subtitle_on <- function(widget) strsplit(figure(widget)$layout$title$text, "<br>")[[1]][-1]
+
+test_that("One held value and one slice are named above the plot; several are labelled on it instead.", {
+  texts <- function(widget) vapply(traces_of(widget, "scatter3d", "text"), function(t) t$text, "")
+  expect_equal(subtitle_on(slice_plot), c("held at: hp = 110", "slice at: qsec = 18"))
+  expect_length(texts(slice_plot), 0)
+  expect_equal(subtitle_on(held_slices_plot), character())
+  expect_setequal(texts(held_slices_plot), c("hp: 100", "hp: 300", "qsec: 16", "qsec: 20"))
+})
+
+test_that("A label for a slice line sits on the end of the topmost line.", {
+  lines <- traces_of(held_slices_plot, "scatter3d", "lines")
+  for (label in Filter(function(t) grepl("qsec", t$text), traces_of(held_slices_plot, "scatter3d", "text"))) {
+    ends <- vapply(Filter(function(t) t$y[1] == label$y, lines), function(t) t$z[t$x == label$x], 0)
+    expect_length(ends, 2)
+    expect_equal(label$z, max(ends))
+  }
+})
+
+test_that("Opacity sets how solid a surface is, and a band's two sides together are as solid as one surface.", {
+  opacities <- function(...) vapply(traces_of(scatter_3d(three, n = 5, x = ~wt, y = ~qsec, ...), "surface"),
+                                    function(t) t$opacity, 0)
+  expect_equal(opacities(predict_vars = list(hp = 110), opacity = 0.3), 0.3)
+  band <- opacities(band = "hp", opacity = 0.3)
+  expect_equal(1 - (1 - band[1]) * (1 - band[2]), 0.3)
+  expect_equal(opacities(band = "hp", opacity = 1), c(1, 1, 1))
 })
 
 # The labels from the lowest to the highest, and that each sits on a surface.

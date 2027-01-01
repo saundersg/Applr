@@ -2948,10 +2948,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/held_slices": {
-    "agent_note": "Four lines: qsec 16 and 20 on both surfaces, each pair in line from above. slice shows one line on one surface, so it can't catch a missing combination.",
+    "agent_note": "Lines are labelled once each, qsec 16 and 20, over the top surface, and surfaces hp 100 and 300 at the corner. One point overlaps the 16 label from the opening angle, but it reads, and turning clears it.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T11:19:32-0700",
+    "when": "2027-01-01T11:39:29-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -2960,9 +2960,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "5883a3c718cc",
+    "fingerprint": "1ba7a5c50a57",
     "parts": {
-      "figure": "8f492a50291b",
+      "figure": "d9704646928e",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2985,6 +2985,28 @@
     "fingerprint": "e7976bc868c5",
     "parts": {
       "figure": "5ff5816847ca",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/interval_slice": {
+    "agent_note": "The slice line stays on the prediction surface and is clear through the faint shell. interval has no line, and slice has no shell to see through.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:39:23-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "681aa8be1643",
+    "parts": {
+      "figure": "bc9a49c99248",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -3036,10 +3058,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/slice": {
-    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
+    "agent_note": "The text above the plot now names both the held hp = 110 and the slice at qsec = 18, which nothing on the plot itself says. held_slices labels several instead.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T10:08:49-0700",
+    "when": "2027-01-01T11:39:20-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -3048,9 +3070,31 @@
       "top",
       "side"
     ],
-    "fingerprint": "5c616566a56d",
+    "fingerprint": "b830bcc863f8",
     "parts": {
-      "figure": "dc01f71768fd",
+      "figure": "def45bf37ef9",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/solid": {
+    "agent_note": "Fully opaque: points inside the band are hidden, those outside or poking through show, and the sides close cleanly. band is the see-through version.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:39:26-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "e81fd71e5f6f",
+    "parts": {
+      "figure": "3f5227393ef1",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },

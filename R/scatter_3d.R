@@ -408,13 +408,14 @@ escape_html <- function(x) {
   gsub(">", "&gt;", x, fixed = TRUE)
 }
 
-# The equation and held values, as geom_slice_subtitle() words them. Values the
-# legend already shows are left out.
+# The equation and held values, as geom_slice_subtitle() words them, and a lone
+# slice. Values the legend or a label already shows are left out.
 surface_subtitle <- function(spec) {
   lines <- lm_equation(spec$model)
   held <- lapply(spec$held[lengths(spec$held) == 1], as_plain)
   if (length(held) > 0) lines <- c(lines, slice_subtitle_held_line(held))
   if (!is.null(spec$band)) lines <- c(lines, slice_subtitle_band_line(spec$band))
+  if (length(spec$slices) == 1) lines <- c(lines, slice_heading(spec$slices[[1]]))
   unlist(lapply(lines, strwrap, width = 90, exdent = 4))
 }
 
@@ -439,6 +440,8 @@ surface_hover <- function(spec, heading) {
          titles[1], ": %{x:.4~g}<br>", titles[2], ": %{y:.4~g}<br>",
          titles[3], ": %{z:.4~g}<extra></extra>")
 }
+
+slice_heading <- function(slice) paste0("slice at: ", slice$var, " = ", format_value(slice$value))
 
 darker <- function(color) {
   grDevices::adjustcolor(color, red.f = 0.55, green.f = 0.55, blue.f = 0.55)
@@ -466,6 +469,7 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
   }
 
   labels <- list()
+  line_labels <- list()
   for (i in seq_along(surfaces)) {
     surface <- surfaces[[i]]
     heights <- surface_heights(spec, surface, interval)
@@ -508,18 +512,33 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
                         lighting = list(ambient = 1, diffuse = 0, specular = 0, fresnel = 0))
     }
     for (line in heights$lines) {
+      if (length(spec$slices) > 1) {
+        # The end on the right of the opening view
+        path_x <- x_axis$show(line$path$x)
+        path_y <- y_axis$show(line$path$y)
+        end <- which.max(rank(path_y) - rank(path_x))
+        line_labels[[length(line_labels) + 1]] <- data.frame(
+          x = path_x[end], y = path_y[end], z = line$z[end],
+          text = escape_html(label_text(line$slice$var, line$slice$value, "variable")),
+          color = if (pinned) "#444444" else darker(surface$color), level = NA,
+          # Clear of the surface, whichever of its edges the line ends on
+          place = if (line$slice$axis == "x") "middle right" else "top center"
+        )
+      }
       plot <- add_trace(
         plot, type = "scatter3d", mode = "lines",
         x = x_axis$show(line$path$x), y = y_axis$show(line$path$y), z = line$z,
         line = list(color = darker(surface$color), width = 7),
         name = name, legendgroup = group, showlegend = FALSE,
         hovertemplate = surface_hover(
-          spec, escape_html(paste("slice at", line$slice$var, "=", format_value(line$slice$value)))
+          spec, escape_html(slice_heading(line$slice))
         )
       )
     }
   }
-  add_surface_labels(plot, do.call(rbind, labels))
+  plot |>
+    add_surface_labels(do.call(rbind, labels)) |>
+    add_line_labels(do.call(rbind, line_labels))
 }
 
 # The values behind each surface, worded as geom_slice_text() words them and
@@ -531,16 +550,30 @@ add_surface_labels <- function(plot, labels) {
     place <- rep("middle right", nrow(rows))
     place[which.min(rows$z)] <- "bottom right"
     place[which.max(rows$z)] <- "top right"
-    # A trace each: plotly.js misplaces a pair of labels given two positions
-    for (i in seq_len(nrow(rows))) {
-      plot <- add_trace(
-        plot, type = "scatter3d", mode = "text",
-        x = rows$x[i], y = rows$y[i], z = rows$z[i], text = rows$text[i],
-        textposition = place[i], textfont = list(color = rows$color[i], size = 13),
-        name = "label", legendgroup = if (is.na(rows$level[i])) "labels" else rows$level[i],
-        showlegend = FALSE, hoverinfo = "skip"
-      )
-    }
+    plot <- add_labels(plot, rows, place)
+  }
+  plot
+}
+
+# Several slice lines, each named at its end. One slice's lines all have the same
+# value, so only the topmost is named.
+add_line_labels <- function(plot, labels) {
+  if (is.null(labels)) return(plot)
+  labels <- labels[order(-labels$z), ]
+  labels <- labels[!duplicated(labels$text), ]
+  add_labels(plot, labels, labels$place)
+}
+
+# A trace each: plotly.js misplaces a pair of labels given two positions.
+add_labels <- function(plot, rows, place) {
+  for (i in seq_len(nrow(rows))) {
+    plot <- add_trace(
+      plot, type = "scatter3d", mode = "text",
+      x = rows$x[i], y = rows$y[i], z = rows$z[i], text = rows$text[i],
+      textposition = place[i], textfont = list(color = rows$color[i], size = 13),
+      name = "label", legendgroup = if (is.na(rows$level[i])) "labels" else rows$level[i],
+      showlegend = FALSE, hoverinfo = "skip"
+    )
   }
   plot
 }
@@ -655,7 +688,8 @@ add_points <- function(plot, spec, colors, residuals) {
 #'   inside it.
 #' @param slice A named list of values for the predictors on the axes, such as
 #'   `slice = list(hp = 110)`. Each value draws a line on the surface: the same
-#'   line [geom_slice()] draws in 2D. A surface that doesn't reach the value gets
+#'   line [geom_slice()] draws in 2D. Several lines are labelled with their
+#'   values; a single one is named above the plot. A surface that doesn't reach the value gets
 #'   no line.
 #' @param residuals If `TRUE`, join each point to its own prediction. Needs every
 #'   predictor to be on an axis or pinned by the colour, because otherwise the
@@ -669,7 +703,7 @@ add_points <- function(plot, spec, colors, residuals) {
 #'   stopping at its own group's data range.
 #' @param opacity How solid the surfaces are, from 0 to 1 (default 0.6).
 #' @param subtitle If `TRUE` (default), describe the model above the plot: its
-#'   equation and any held values.
+#'   equation, any held values and a single slice.
 #'
 #' @returns A plotly object (an interactive 3D plot). When printed — e.g. at
 #'   the console or in RStudio — it renders in the Viewer pane.
@@ -721,7 +755,8 @@ scatter_3d <- function(model, n = 50, colors = NULL,
   mapping <- surface_mapping(model, mapping, data, back_transform, reserved)
   spec <- surface_spec(model, mapping, data, predict_vars, band, slice, back_transform)
   surfaces <- surface_list(spec, n, full_range)
-  for (slice in setdiff(spec$slices, unlist(lapply(surfaces, `[[`, "slices"), recursive = FALSE))) {
+  drawn <- unique(unlist(lapply(surfaces, `[[`, "slices"), recursive = FALSE))
+  for (slice in setdiff(spec$slices, drawn)) {
     slice_warn(
       what = paste0("No slice is drawn at `", slice$var, "` = ", format_value(slice$value),
                     ", because no surface reaches it."),
@@ -729,6 +764,8 @@ scatter_3d <- function(model, n = 50, colors = NULL,
                     format_value(max(data[[slice$var]], na.rm = TRUE)), ".")
     )
   }
+
+  spec$slices <- drawn
 
   if (residuals && length(c(spec$held, spec$band)) > 0) {
     slice_warn(

@@ -60,7 +60,8 @@ inside it.}
 
 \item{slice}{A named list of values for the predictors on the axes, such as
 \code{slice = list(hp = 110)}. Each value draws a line on the surface: the same
-line \code{\link[=geom_slice]{geom_slice()}} draws in 2D. A surface that doesn't reach the value gets
+line \code{\link[=geom_slice]{geom_slice()}} draws in 2D. Several lines are labelled with their
+values; a single one is named above the plot. A surface that doesn't reach the value gets
 no line.}
 
 \item{residuals}{If \code{TRUE}, join each point to its own prediction. Needs every
@@ -79,7 +80,7 @@ stopping at its own group's data range.}
 \item{opacity}{How solid the surfaces are, from 0 to 1 (default 0.6).}
 
 \item{subtitle}{If \code{TRUE} (default), describe the model above the plot: its
-equation and any held values.}
+equation, any held values and a single slice.}
 }
 \value{
 A plotly object (an interactive 3D plot). When printed — e.g. at
