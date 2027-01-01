@@ -13,10 +13,11 @@ slice_2d(
   interval = "none",
   ...,
   predict_vars = list(),
-  color_by = NULL,
+  color = NULL,
   band = FALSE,
   full_range = FALSE,
   y_axis = NULL,
+  labels = TRUE,
   legend = TRUE,
   xaxis = NULL
 )
@@ -47,9 +48,9 @@ interval. Cannot be combined with \code{band}.}
 \item{...}{Values to hold predictors at, such as \code{hp = 110}, and graphical
 parameters for the lines (\code{col}, \code{lty}, \code{lwd}, etc.). Giving a predictor
 several values draws one line per value, and several such predictors are
-crossed: \verb{hp = c(100, 200), wt = c(2, 3)} draws 4 lines. Give \code{col},
-\code{lty} or \code{lwd} several values to style the lines one by one; with
-\code{color_by}, \code{col} takes one color per group.
+crossed: \verb{hp = c(100, 200), wt = c(2, 3)} draws 4 lines. Lines look
+alike unless you style them: give \code{col}, \code{lty} or \code{lwd} several values to
+style them one by one; with groups, \code{col} takes one color per group.
 The plot's own \code{main}, \code{sub}, \code{xlab}, \code{ylab}, \code{xlim}, \code{ylim} and \code{log}
 are also accepted here.}
 
@@ -57,10 +58,13 @@ are also accepted here.}
 \code{\link[=geom_slice]{geom_slice()}}. The same as naming them in \code{...}, but also works for a
 predictor that shares its name with an argument, such as \code{n}.}
 
-\item{color_by}{The name of one predictor to group by. Draws one line per
-value of it, in its own color, each spanning its own group's data,
+\item{color}{The name of one predictor to group by, or a color. A predictor,
+such as \code{color = "drv"}, draws one line per value of it, in its own color,
+each spanning its own group's data,
 and colors the points to match.
-The same as mapping \code{color} in a ggplot with \code{\link[=geom_slice]{geom_slice()}}.}
+It is the same as \code{aes(color = drv)} with \code{\link[=geom_slice]{geom_slice()}}. A color, such as
+\code{color = "red"}, sets the lines' color. The default is \code{"skyblue"}, as in
+\code{\link[=geom_slice]{geom_slice()}}. \code{col} works the same way.}
 
 \item{band}{Draw a \emph{projection band}, two edge lines with shading between
 them, instead of a single line. \code{band = "variable"} spans that predictor:
@@ -75,8 +79,13 @@ is an expression.}
 \item{y_axis}{What the y-axis shows: \code{NULL} (default) for the response
 variable itself, or an expression of it such as \code{"log(mpg)"}.}
 
-\item{legend}{Label the lines when there are several. \code{TRUE} puts the legend
-in the emptiest corner, a position such as \code{"topright"} puts it there, and
+\item{labels}{If \code{TRUE}, write the held values at the right end of each line
+when a predictor has several, as \code{\link[=geom_slice_text]{geom_slice_text()}} does. The x-axis is
+widened to fit them.
+Default \code{TRUE}.}
+
+\item{legend}{A legend for the groups, if there are any. \code{TRUE} puts it in
+the emptiest corner, a position such as \code{"topright"} puts it there, and
 \code{FALSE} leaves it out. Default \code{TRUE}.}
 
 \item{xaxis}{Deprecated; use \code{x_axis} instead.}
@@ -103,15 +112,17 @@ slice_2d(model, x_axis = "hp", disp = 250, n = 150, col = "blue", lwd = 2)
 # With a 95\% confidence band around the line
 slice_2d(model, interval = "confidence")
 
-# Several values draw one line each
+# Several values draw one line each, labeled with its value
 slice_2d(model, x_axis = "disp", hp = c(75, 150, 300))
+# ... or the same, spelled as in geom_slice()
+slice_2d(model, x_axis = "disp", predict_vars = list(hp = c(75, 150, 300)))
 
 # A projection band shows the reach of a predictor
 slice_2d(model, x_axis = "disp", band = "hp", hp = c(75, 300))
 
 # One line and color per group
 iris_model <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
-slice_2d(iris_model, x_axis = "Petal.Length", color_by = "Species")
+slice_2d(iris_model, x_axis = "Petal.Length", color = "Species")
 
 # On a log axis, or with the response itself logged
 slice_2d(model, x_axis = "disp", log = "x")

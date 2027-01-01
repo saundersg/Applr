@@ -36,16 +36,26 @@ test_that("several held values are crossed into the same lines", {
 })
 
 # Title: Groups
-test_that("color_by draws the lines that mapping color does, over each group's own range", {
-  expect_same_lines(base_lines(color_by = "drv", held = list(cyl = c(4, 8))),
+test_that("color draws the lines that mapping color does, over each group's own range", {
+  expect_same_lines(base_lines(color = "drv", held = list(cyl = c(4, 8))),
                     coloured + geom_slice(model, n = 12, predict_vars = list(cyl = c(4, 8))))
-  expect_same_lines(base_lines(color_by = "drv", interval = "confidence"),
+  expect_same_lines(base_lines(color = "drv", interval = "confidence"),
                     coloured + geom_slice(model, n = 12, interval = "confidence"))
+})
+
+# Title: Predictor named color
+test_that("in a model with a predictor named color, color can hold it at a value or group by it", {
+  df <- data.frame(x = 1:8, color = rep(c("red", "blue"), 4), y = c(1, 3, 2, 5, 3, 6, 5, 9))
+  m <- lm(y ~ x + color, data = df)
+  line <- prepare_slice_data(m, "x", 5, TRUE, "none", list(), color = "red")$line
+  expect_equal(line$fit, expected_line(m, list(x = line$x), list(color = "red")))
+  grouped <- prepare_slice_data(m, "x", 5, TRUE, "none", list(), color = "color")
+  expect_equal(grouped$groups, c("blue", "red"))
 })
 
 # Title: Full range
 test_that("full_range = TRUE extends every group's line over the whole x range", {
-  line <- base_lines(color_by = "drv", full_range = TRUE)
+  line <- base_lines(color = "drv", full_range = TRUE)
   expect_same_lines(line, coloured + geom_slice(model, n = 12, full_range = TRUE))
   for (one in split(line, line$id)) expect_equal(range(one$x), range(mpg$displ))
   # add_slice_2d() reads the same range off the plot, log axis or not
@@ -59,10 +69,10 @@ test_that("full_range = TRUE extends every group's line over the whole x range",
 
 # Title: Projection band
 test_that("band spans the same range, whether named, given values or inferred", {
-  expect_same_lines(base_lines(color_by = "drv", band = "cyl", held = list(cyl = c(7, 5))),
+  expect_same_lines(base_lines(color = "drv", band = "cyl", held = list(cyl = c(7, 5))),
                     coloured + geom_slice(model, n = 12, band = "cyl", predict_vars = list(cyl = c(7, 5))))
   m <- lm(hwy ~ displ * drv + cyl, data = mpg)
-  line <- base_lines(color_by = "drv", band = TRUE, m = m)
+  line <- base_lines(color = "drv", band = TRUE, m = m)
   expect_same_lines(line, coloured + geom_slice(m, n = 12, band = TRUE))
   # A band has edges, and no line between them
   expect_null(line$fit)

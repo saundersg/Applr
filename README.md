@@ -469,14 +469,14 @@ slice_2d(model, x_axis = "hp", disp = 250, n = 150, col = "blue", lwd = 2)
 <img src="man/figures/README-slice-2d-1.png" alt="Base-R plot of mpg against disp with the back-transformed slice line and the held hp value in the caption"  />
 
 It draws the same slices as `geom_slice()`: several held values, one
-line per group (`color_by`), intervals and projection bands (`band`).
+line per group (`color`), intervals and projection bands (`band`).
 
 ``` r
 model <- lm(hwy ~ displ * drv + cyl, data = ggplot2::mpg)
-slice_2d(model, x_axis = "displ", color_by = "drv", cyl = c(4, 8))
+slice_2d(model, x_axis = "displ", color = "drv", cyl = c(4, 8))
 ```
 
-<img src="man/figures/README-slice-2d-groups-1.png" alt="Base-R plot of hwy against displ with a colored line per drive type, solid for 4 cylinders and dashed for 8, and a legend"  />
+<img src="man/figures/README-slice-2d-groups-1.png" alt="Base-R plot of hwy against displ with colored lines per drive type and a legend, each line labeled with 4 or 8 cylinders"  />
 
 ### `add_slice_2d()`
 

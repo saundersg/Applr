@@ -558,5 +558,103 @@
     "decision": "approve",
     "note": "",
     "when": "2026-12-30T17:24:12-0700"
+  },
+  {
+    "id": "look_exact_fit/slice_2d",
+    "fingerprint": "8786bf625807",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:22:32-0700"
+  },
+  {
+    "id": "look_exact_fit/add_slice_2d",
+    "fingerprint": "4bf9af0816cd",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:22:54-0700"
+  },
+  {
+    "id": "look_base/slice_2d_default",
+    "fingerprint": "6412ccbf4a71",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:23:03-0700"
+  },
+  {
+    "id": "look_base/slice_2d_styled",
+    "fingerprint": "f45f2fc0dcb8",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:23:18-0700"
+  },
+  {
+    "id": "look_base/add_slice_2d_overlay",
+    "fingerprint": "482a737df1d4",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:23:26-0700"
+  },
+  {
+    "id": "look_add_slice_2d/other_data",
+    "fingerprint": "fc9ecd1aba8f",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:23:39-0700"
+  },
+  {
+    "id": "look_add_slice_2d/other_x_axis",
+    "fingerprint": "11dcea826811",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:23:43-0700"
+  },
+  {
+    "id": "look_add_slice_2d/logged_y_axis",
+    "fingerprint": "bc5f4ce55a3b",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:23:45-0700"
+  },
+  {
+    "id": "base_slice_2d/plot",
+    "fingerprint": "d95723d5f970",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:23:53-0700"
+  },
+  {
+    "id": "look_base/log_axes",
+    "fingerprint": "cea1891c7cf5",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:43:21-0700"
+  },
+  {
+    "id": "look_slice_2d_groups/several_values",
+    "fingerprint": "bfea51c0523c",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:48:54-0700"
+  },
+  {
+    "id": "look_slice_2d_groups/predict_vars",
+    "fingerprint": "10d30cfb9d4e",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:49:17-0700"
+  },
+  {
+    "id": "look_slice_2d_groups/groups",
+    "fingerprint": "e1e7d806d3df",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:49:32-0700"
+  },
+  {
+    "id": "look_slice_2d_groups/band",
+    "fingerprint": "06f2b4346bc1",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T10:55:24-0700"
   }
 ]

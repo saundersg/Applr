@@ -410,7 +410,7 @@ resolve_slice_band <- function(band, predict_vars, predictor_vars, x_vars,
                "grouping aesthetic for one line per level instead.")
       } else {
         paste0("Bands span a numeric predictor; for one line per level, use ",
-               "'color_by = \"", var, "\"' instead.")
+               "'color = \"", var, "\"' instead.")
       }
     )
     return(NULL)

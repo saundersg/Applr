@@ -1,0 +1,3 @@
+error
+`color` must be a predictor in the model or a color; received "cyll".
+    The model's predictors are `wt`, `hp`. For a color, use one such as 'color = "red"'.

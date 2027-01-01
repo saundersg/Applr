@@ -6,13 +6,16 @@
   the same code to work out their lines:
     * Giving a predictor several values, such as `hp = c(100, 200)`, draws one
       line per value.
-    * `color_by` draws one line per group, each in its own color.
+    * `color = "group"` draws one line per value of that predictor, each in its
+      own color, like `aes(color = group)`. `color = "red"` sets the color. `col`
+      works the same way.
     * `band` draws a projection band, and `full_range` extends every line
       across the plot.
     * `y_axis` puts an expression of the response, such as `"log(mpg)"`, on the
       y-axis, and lines are drawn correctly on log axes.
     * `predict_vars` takes held values as a list, as in `geom_slice()`.
-    * `legend` labels the lines when there are several.
+    * `labels` writes the held values at the end of each line, as
+      `geom_slice_text()` does, and `legend` shows which color is which group.
 * `slice_2d()` accepts `main`, `sub`, `xlab`, `ylab`, `xlim`, `ylim` and `log`
   for its plot.
 
@@ -21,6 +24,9 @@
 * A factor you don't give a value for is held at its most common level, as in
   `geom_slice()`, not its first. **This can move the line in existing plots.**
   To keep the old line, name the level, such as `Species = "setosa"`.
+* Lines are skyblue and slightly thicker by default, as in `geom_slice()`, not
+  thin and black. Use `col = "black", lwd = 1` for the old lines. The points
+  `slice_2d()` draws are black, not blue.
 * Character predictors are supported.
 * Back-transforming a response is announced in a message, and a response that
   can't be back-transformed gives a warning.
