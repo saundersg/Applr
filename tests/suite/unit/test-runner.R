@@ -22,12 +22,12 @@ test_that("running records Unreviewed, unchanged re-runs keep status, changes re
 
 test_that("only the named cases run, and an unknown name runs nothing", {
   paths <- temp_paths()
-  dir <- case_copy(c("single_predictor_line", "base_slice_2d"))
-  run_suite(dir, paths, cases = "base_slice_2d")
-  expect_equal(names(read_state(paths)), "base_slice_2d/plot")
+  dir <- case_copy(c("single_predictor_line", "look_base"))
+  run_suite(dir, paths, cases = "look_base")
+  expect_equal(unique(dirname(names(read_state(paths)))), "look_base")
 
   paths <- temp_paths()
-  expect_error(run_suite(dir, paths, cases = c("base_slice_2d", "nope")), "No such case: nope")
+  expect_error(run_suite(dir, paths, cases = c("look_base", "nope")), "No such case: nope")
   expect_equal(read_state(paths), list())
 })
 

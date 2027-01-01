@@ -1,0 +1,7 @@
+warning
+`band` variable `Species` is not numeric, so it has no range to span. No band is drawn.
+    Bands span a numeric predictor; for one line per level, use 'color = "Species"' instead.
+
+message
+Value for `Species` not specified - Used most common: "setosa"
+    To choose a slice, use 'predict_vars = list(Species = "setosa")'.

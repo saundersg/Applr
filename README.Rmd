@@ -51,9 +51,7 @@ Perfect for any **App**lied **l**inear **r**egression.
 ## Installation
 
 ```{r installation, eval = FALSE}
-install.packages("devtools")      # if you don’t have it
-devtools::install_github("saundersg/Applr")
-library(Applr)
+install.packages("Applr")
 ```
 
 ## Quick start
@@ -396,7 +394,7 @@ strings to give you more control. Pass-through arguments are sent to
 
 Create a new base-R plot showing a 2-D slice of a linear model. Unspecified
 `x_axis` defaults to the first variable in the model; unspecified predictor
-values are held at sensible defaults (numeric → mean, factor → first level)
+values are held at sensible defaults (numeric → mean, factor → most common value)
 and reported in the caption.
 
 ```{r slice-2d, fig.keep = "first", fig.show = "hold", fig.alt = "Base-R plot of mpg against disp with the back-transformed slice line and the held hp value in the caption"}
@@ -404,6 +402,14 @@ model <- lm(log(mpg) ~ disp + hp, data = mtcars)
 slice_2d(model)
 #--or--
 slice_2d(model, x_axis = "hp", disp = 250, n = 150, col = "blue", lwd = 2)
+```
+
+It draws the same slices as `geom_slice()`: several held values, one line per
+group (`color`), intervals and projection bands (`band`).
+
+```{r slice-2d-groups, fig.alt = "Base-R plot of hwy against displ with colored lines per drive type and a legend, each line labeled with 4 or 8 cylinders"}
+model <- lm(hwy ~ displ * drv + cyl, data = ggplot2::mpg)
+slice_2d(model, x_axis = "displ", color = "drv", cyl = c(4, 8))
 ```
 
 ### `add_slice_2d()`

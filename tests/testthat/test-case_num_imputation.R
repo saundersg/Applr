@@ -29,13 +29,11 @@ test_that("missing values are ignored when imputing", {
 })
 
 # Title: slice_2d() imputation
-test_that("slice_2d() holds numeric at the mean and factor at the first level", {
-  # The engines differ here (for_devs/known_issues.Rmd): geom_slice() would
-  # hold fac at its most common level, "c". This pins each engine's choice.
-  m <- lm(y ~ x + num + fac, data = df)
+test_that("slice_2d() holds predictors at the same values as geom_slice()", {
+  m <- lm(y ~ x + num + fac + chr, data = df)
   prep <- suppressMessages(prepare_slice_data(m, "x", 9, TRUE, "none", list()))
-  expect_equal(prep$other_vals, list(num = mean(df$num), fac = "a"))
-  expect_equal(prep$line$fit, expected_line(m, list(x = prep$line$x), list(num = mean(df$num), fac = "a")))
+  expect_equal(prep$line$fit, expected_line(m, list(x = prep$line$x),
+                                            list(num = mean(df$num), fac = "c", chr = "q")))
 })
 
 # Title: Formula-converted predictor

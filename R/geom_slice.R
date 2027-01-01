@@ -93,7 +93,7 @@ coerce_like <- function(value, template, var) {
 # Default value for a model variable that is not shown on the plot:
 # mean for numeric, most common value for factor/character.
 # Announces the choice so users know the slice is one of many.
-impute_value <- function(column, var) {
+impute_value <- function(column, var, fn = "geom_slice") {
   if (is.numeric(column)) {
     value <- mean(column, na.rm = TRUE)
     label <- paste0("Used mean: ", format_value(value))
@@ -105,7 +105,7 @@ impute_value <- function(column, var) {
   } else {
     slice_abort(
       what = paste0("The model variable `", var, "` has unsupported class \"", class(column)[1], "\"."),
-      hint = "geom_slice() supports numeric, factor, and character predictors."
+      hint = paste0(fn, "() supports numeric, factor, and character predictors.")
     )
   }
   slice_inform(
@@ -278,11 +278,21 @@ check_slice_color <- function(params) {
   }
 }
 
+check_slice_full_range <- function(full_range) {
+  if (!is.logical(full_range) || length(full_range) != 1 || is.na(full_range)) {
+    slice_abort(
+      what = "`full_range` must be TRUE or FALSE.",
+      hint = "Use 'full_range = TRUE' to extend the lines to the edge of the panel."
+    )
+  }
+  full_range
+}
+
 # Validate `band` at construction time; returns FALSE, TRUE, or the variable
 # name. Whether a named variable can actually band (it must be a model
 # predictor the plot doesn't already show) is only knowable once the plot's
 # mapping is resolved, so those checks live in resolve_slice_band().
-check_slice_band <- function(band, interval) {
+check_slice_band <- function(band, interval, fn = "geom_slice") {
   if (isFALSE(band) || is.null(band)) return(FALSE)
   is_name <- is.character(band) && length(band) == 1 && !is.na(band)
   if (!isTRUE(band) && !is_name) {
@@ -293,7 +303,8 @@ check_slice_band <- function(band, interval) {
   }
   if (!identical(interval, "none")) {
     slice_abort(
-      what = "`band` and `interval` cannot be combined in one geom_slice() layer.",
+      what = paste0("`band` and `interval` cannot be combined in one ", fn, "() ",
+                    if (fn == "geom_slice") "layer." else "call."),
       hint = "Drop 'interval =' to draw the band, or 'band =' to draw the interval ribbon."
     )
   }
@@ -309,7 +320,8 @@ check_slice_band <- function(band, interval) {
 # already show. The range comes from predict_vars when given, otherwise the
 # variable's observed range in the model's data.
 resolve_slice_band <- function(band, predict_vars, predictor_vars, x_vars,
-                               pinned_vars, raw_data, quiet = FALSE) {
+                               pinned_vars, raw_data, quiet = FALSE,
+                               fn = "geom_slice") {
   if (isFALSE(band) || is.null(band)) return(NULL)
   backticked <- function(vars) paste0("`", vars, "`", collapse = ", ")
 
@@ -393,8 +405,13 @@ resolve_slice_band <- function(band, predict_vars, predictor_vars, x_vars,
     slice_warn(
       what = paste0("`band` variable `", var,
                     "` is not numeric, so it has no range to span. No band is drawn."),
-      hint = paste0("Bands span a numeric predictor; for a factor, map it to a ",
-                    "grouping aesthetic for one line per level instead.")
+      hint = if (fn == "geom_slice") {
+        paste0("Bands span a numeric predictor; for a factor, map it to a ",
+               "grouping aesthetic for one line per level instead.")
+      } else {
+        paste0("Bands span a numeric predictor; for one line per level, use ",
+               "'color = \"", var, "\"' instead.")
+      }
     )
     return(NULL)
   }
@@ -707,7 +724,8 @@ resolve_group_pins <- function(spec, data) {
 }
 
 # Build the prediction line(s) for one group, following the layer's slice
-# spec. Held variables with several values (predict_vars = list(x2 = c(1, 2)))
+# spec. Shared with slice_2d(), which passes one data frame per group and a
+# stand-in for the x scale. Held variables with several values (predict_vars = list(x2 = c(1, 2)))
 # yield one line per combination of values, each with its own group id.
 compute_slice_group <- function(data, scales, spec, n, interval = "none",
                                 full_range = FALSE) {
@@ -1147,12 +1165,7 @@ geom_slice <- function(model,
     }
     full_range <- fullrange
   }
-  if (!is.logical(full_range) || length(full_range) != 1 || is.na(full_range)) {
-    slice_abort(
-      what = "`full_range` must be TRUE or FALSE.",
-      hint = "Use 'full_range = TRUE' to extend the lines to the edge of the panel."
-    )
-  }
+  check_slice_full_range(full_range)
   if (!is.numeric(n) || length(n) != 1 || is.na(n) || n < 2) {
     slice_abort(
       what = "`n` must be a single number of at least 2.",

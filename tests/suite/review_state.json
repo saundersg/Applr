@@ -1,20 +1,4 @@
 {
-  "base_slice_2d/plot": {
-    "agent_note": "Demo: slice_2d(mpg ~ wt + hp) with hp held at 150: points, black line, formula title, 'hp: 150' caption.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
-    "case": "base_slice_2d",
-    "type": "base_graphics",
-    "view": "image",
-    "states": "plot",
-    "fingerprint": "a0a963d29981",
-    "parts": {
-      "main": "a0a963d29981"
-    },
-    "engine_version": "2.0",
-    "status": "Agent approved"
-  },
   "cond_autoplot/announces_choices": {
     "agent_note": "Four messages, in the order autoplot() decides: the x-axis (drv isn't numeric, so displ), colour by drv, facet by cyl, then year imputed. Each names the value and has a copy-pasteable hint. The facet hint ('drop `cyl` from the model') is advice rather than syntax; your call whether that fits the format.",
     "rejection_note": "",
@@ -159,37 +143,37 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "cond_back_transform/slice_2d_back_transform_silent": {
-    "agent_note": "slice_2d() announces only its x-axis choice; the log(mpg) back-transformation is silent, unlike geom_slice() (the engines differ, known_issues.Rmd). The message lacks a final period and its hint repeats 'x_axis = \"var_name\"' before the real example.",
+  "cond_back_transform/slice_2d_back_transformed": {
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:08-0700",
+    "who": "runner",
+    "when": "2027-01-01T09:29:22-0700",
     "case": "cond_back_transform",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "bf07e29e53fe",
+    "fingerprint": "8552c1b140b5",
     "parts": {
-      "main": "bf07e29e53fe"
+      "main": "8552c1b140b5"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
   },
   "cond_back_transform/slice_2d_no_inverse": {
-    "agent_note": "FORMAT VIOLATION: slice_2d() lets get_inverse_function()'s raw 'Error creating inverse: ...' message through. It's a message, says 'Error', has no hint and doesn't follow decisions.Rmd. Approving so you see it; it likely wants rejecting.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:08-0700",
+    "who": "runner",
+    "when": "2027-01-01T09:29:22-0700",
     "case": "cond_back_transform",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "e16a6a29804d",
+    "fingerprint": "57cd8feb776c",
     "parts": {
-      "main": "e16a6a29804d"
+      "main": "57cd8feb776c"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
   },
   "cond_back_transform/y_axis_not_response": {
     "agent_note": "One warning naming the axis and the response. The hint ends at 'back_transform =' with no value, so it isn't quite copy-pasteable.",
@@ -911,37 +895,37 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "cond_imputation/slice_2d_character": {
-    "agent_note": "slice_2d() refuses a character predictor that geom_slice() would impute (engines differ, known_issues.Rmd). The wording is fine.",
+  "cond_imputation/slice_2d_unsupported": {
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:15-0700",
+    "who": "runner",
+    "when": "2027-01-01T09:29:28-0700",
     "case": "cond_imputation",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "59444a042f17",
+    "fingerprint": "7de5ba5df137",
     "parts": {
-      "main": "59444a042f17"
+      "main": "7de5ba5df137"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
   },
   "cond_imputation/slice_2d_wording": {
-    "agent_note": "slice_2d()'s imputation message for a factor: the first level, not the most common (engines differ). Wording differs from geom_slice()'s: 'Used first value: a' has no quotes, and the hint 'f = a' isn't copy-pasteable (needs \"a\"); no final period.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:15-0700",
+    "who": "runner",
+    "when": "2027-01-01T09:29:28-0700",
     "case": "cond_imputation",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "cb91cfecbd8c",
+    "fingerprint": "e3adac07fb60",
     "parts": {
-      "main": "cb91cfecbd8c"
+      "main": "e3adac07fb60"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
   },
   "cond_misc/diagnose_not_lm": {
     "agent_note": "FORMAT VIOLATION: a bare stop() with no backticks, no hint and no 'received a ...'. Approving so you see it; it likely wants rejecting.",
@@ -1151,6 +1135,70 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_slice_2d/band_on_factor": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:55:57-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "a01da100afe3",
+    "parts": {
+      "main": "a01da100afe3"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/band_with_interval": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "9e8f089734f7",
+    "parts": {
+      "main": "9e8f089734f7"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/color_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:55:57-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "904c8c52f18a",
+    "parts": {
+      "main": "904c8c52f18a"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/color_unknown": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:55:57-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "3fc58f875a1b",
+    "parts": {
+      "main": "3fc58f875a1b"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_slice_2d/data_changed": {
     "agent_note": "One error naming `m` with a refit example using the model's own name. Reads well.",
     "rejection_note": "",
@@ -1166,6 +1214,70 @@
     },
     "engine_version": "",
     "status": "Agent approved"
+  },
+  "cond_slice_2d/held_not_level": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "fb25280c9223",
+    "parts": {
+      "main": "fb25280c9223"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/held_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "8c1aa1172326",
+    "parts": {
+      "main": "8c1aa1172326"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/labels_invalid": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T10:59:23-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "5f0af47ce728",
+    "parts": {
+      "main": "5f0af47ce728"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_slice_2d/legend_position": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "64da7f22a96f",
+    "parts": {
+      "main": "64da7f22a96f"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_slice_2d/no_plot_open": {
     "agent_note": "add_slice_2d() with no plot: first Applr's 'outside the plot range' warning (the blank device's range), then base R's 'plot.new has not been called yet'. Neither says to draw a plot first.",
@@ -1198,6 +1310,22 @@
     },
     "engine_version": "",
     "status": "Agent approved"
+  },
+  "cond_slice_2d/unknown_argument": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T10:59:23-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "ddef03b0fe6b",
+    "parts": {
+      "main": "ddef03b0fe6b"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_slice_2d/x_axis_default": {
     "agent_note": "One message. No final period, and the hint repeats 'x_axis = \"var_name\"' before the real example.",
@@ -1294,6 +1422,22 @@
     },
     "engine_version": "",
     "status": "Agent approved"
+  },
+  "cond_slice_2d/y_axis_not_response": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T09:29:29-0700",
+    "case": "cond_slice_2d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0e1947f1195b",
+    "parts": {
+      "main": "0e1947f1195b"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_validation/back_transform_arity": {
     "agent_note": "One error with a one-argument example. Reads well.",
@@ -1648,49 +1792,65 @@
     "status": "Agent approved"
   },
   "look_add_slice_2d/logged_y_axis": {
-    "agent_note": "New: the red line is exp(fit) on a log(Petal.Width) axis and misses the points; the blue line, with back_transform = FALSE, goes through them. The other two outputs have no such fix, and look_base never overlays on a transformed y-axis.",
+    "agent_note": "Only the line's default look changed, to geom_slice()'s skyblue and a 2-wide line; red still misses the logged points and blue follows them.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T16:06:37-0700",
+    "when": "2027-01-01T09:57:41-0700",
     "case": "look_add_slice_2d",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "4d70be35e8a2",
+    "fingerprint": "bc5f4ce55a3b",
     "parts": {
-      "main": "4d70be35e8a2"
+      "main": "bc5f4ce55a3b"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_add_slice_2d/other_data": {
-    "agent_note": "New: the mpg model's line crosses the cars plot below its points, with no warning. The nearest output, look_base's overlay, has the line on its own data; this shows add_slice_2d() can't tell when the data differs.",
+    "agent_note": "Only the line's default look changed, to geom_slice()'s skyblue and a 2-wide line; the red line is still drawn over unrelated points, as the check says.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T16:06:30-0700",
+    "when": "2027-01-01T09:57:35-0700",
     "case": "look_add_slice_2d",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "2b53dccc74fe",
+    "fingerprint": "fc9ecd1aba8f",
     "parts": {
-      "main": "2b53dccc74fe"
+      "main": "fc9ecd1aba8f"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_add_slice_2d/other_x_axis": {
-    "agent_note": "New: the line sits at Petal.Length values on a Sepal.Width axis, so it runs through the plot without following the points. Unlike other_data, the plot has the model's own data and only the x-axis is wrong.",
+    "agent_note": "Only the line's default look changed, to geom_slice()'s skyblue and a 2-wide line; the red line still sits at its own x values, off the points.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T16:06:33-0700",
+    "when": "2027-01-01T09:57:38-0700",
     "case": "look_add_slice_2d",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "8946d392a175",
+    "fingerprint": "11dcea826811",
     "parts": {
-      "main": "8946d392a175"
+      "main": "11dcea826811"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_add_slice_2d/overlay": {
+    "agent_note": "Same plot, same fingerprint, as look_base/add_slice_2d_overlay, which it replaces. Shows lines added to a plot in styles of their own.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:32-0700",
+    "case": "look_add_slice_2d",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "482a737df1d4",
+    "parts": {
+      "main": "482a737df1d4"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1807,50 +1967,66 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "look_base/add_slice_2d_overlay": {
-    "agent_note": "Two slices added to plot(mpg ~ disp): blue at the lowest hp, red dashed with a pink confidence band at the highest. No caption, as designed. The red band runs off the bottom of the plot, because the plot's y-range was set before it was added; worth a look.",
+  "look_base/held_value": {
+    "agent_note": "Same plot, same fingerprint, as base_slice_2d/plot, which it replaces. The plainest slice: one line, one held value.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:28-0700",
+    "when": "2027-01-01T11:03:29-0700",
     "case": "look_base",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "0096a49a7b49",
+    "fingerprint": "d95723d5f970",
     "parts": {
-      "main": "0096a49a7b49"
+      "main": "d95723d5f970"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_base/log_axes": {
+    "agent_note": "The maintainer chose black dots and a skyblue line as the default look, to match geom_slice(); smooth on log axes, with the ribbon running off the bottom where it goes below 0. The only base plot with log axes.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T10:18:52-0700",
+    "case": "look_base",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "cea1891c7cf5",
+    "parts": {
+      "main": "cea1891c7cf5"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_base/slice_2d_default": {
-    "agent_note": "slice_2d(log(mpg) ~ disp + hp): steelblue points, black back-transformed line, the formula as title, 'hp: 146.7' caption in grey at top left. Matches the README.",
+    "agent_note": "The maintainer chose black dots and a skyblue line as the default look, to match geom_slice(); the curve is still in mpg, with hp at its mean in the caption.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:27-0700",
+    "when": "2027-01-01T10:18:43-0700",
     "case": "look_base",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "9c767956c707",
+    "fingerprint": "6412ccbf4a71",
     "parts": {
-      "main": "9c767956c707"
+      "main": "6412ccbf4a71"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
   },
   "look_base/slice_2d_styled": {
-    "agent_note": "Held disp moved from 250 to 75, so the prediction ribbon reaches about 37 mpg, above the highest point (33.9), and the y-axis visibly stretches to fit it. The numeric test beside it had the same gap and now checks a ribbon above the data and one below it.",
+    "agent_note": "Dots are now black, the new default. The blue line, its width and the ribbon you ask for are as before, and the y-axis still fits the ribbon.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T13:02:37-0700",
+    "when": "2027-01-01T10:18:46-0700",
     "case": "look_base",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "1531702c6338",
+    "fingerprint": "f45f2fc0dcb8",
     "parts": {
-      "main": "1531702c6338"
+      "main": "f45f2fc0dcb8"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1904,17 +2080,17 @@
     "status": "Agent approved"
   },
   "look_exact_fit/add_slice_2d": {
-    "agent_note": "All 18 added lines pass through the points of their own colour and symbol, and the legend matches. look_base overlays two slices at held values, with no points that belong to either.",
+    "agent_note": "Only the line's default look changed, to geom_slice()'s skyblue and a 2-wide line; every line still goes through the points of its own color and symbol.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T12:05:20-0700",
+    "when": "2027-01-01T09:57:54-0700",
     "case": "look_exact_fit",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "bacf33879762",
+    "fingerprint": "4bf9af0816cd",
     "parts": {
-      "main": "bacf33879762"
+      "main": "4bf9af0816cd"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -1974,17 +2150,17 @@
     "status": "Agent approved"
   },
   "look_exact_fit/slice_2d": {
-    "agent_note": "The line follows every point through three bends, back-transformed from log(y). look_base's lines cross noisy data with a value held, so a small error there would not show.",
+    "agent_note": "The maintainer chose black dots and a skyblue line as the default look, to match geom_slice(); the line still passes through every point of the wave.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T12:05:17-0700",
+    "when": "2027-01-01T10:18:55-0700",
     "case": "look_exact_fit",
     "type": "base_graphics",
     "view": "image",
     "states": "plot",
-    "fingerprint": "1652efc640f7",
+    "fingerprint": "8786bf625807",
     "parts": {
-      "main": "1652efc640f7"
+      "main": "8786bf625807"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2305,6 +2481,198 @@
     "fingerprint": "c42155ff99d3",
     "parts": {
       "main": "c42155ff99d3"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_arguments/back_transform_off": {
+    "agent_note": "Points and straight lines share the log(mpg) axis, which is titled so. Catches the line and points ending up in different units.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:44-0700",
+    "case": "look_slice_2d_arguments",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "5ed863daaa57",
+    "parts": {
+      "main": "5ed863daaa57"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_arguments/full_range": {
+    "agent_note": "All three lines run from the smallest displ to the largest, past their own points; drv r would otherwise start near 3.8. Catches full_range being ignored.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:37-0700",
+    "case": "look_slice_2d_arguments",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "252aa2e147f3",
+    "parts": {
+      "main": "252aa2e147f3"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_arguments/labels_off": {
+    "agent_note": "Bare line ends, the axis stops at the data, and the subtitle correctly calls the higher line 75 hp and the lower, dashed one 300. The only plot with labels and caption off.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:24:06-0700",
+    "case": "look_slice_2d_arguments",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "a58bc0e8bec0",
+    "parts": {
+      "main": "a58bc0e8bec0"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_arguments/labels_value": {
+    "agent_note": "Labels read 75, 150, 300 without hp, and the axis ends sooner than with full labels. The only plot of value labels.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:41-0700",
+    "case": "look_slice_2d_arguments",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "bc17f5d07021",
+    "parts": {
+      "main": "bc17f5d07021"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_arguments/predict_vars": {
+    "agent_note": "Same plot, same fingerprint, as look_slice_2d_groups/predict_vars, which it replaces.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:35-0700",
+    "case": "look_slice_2d_arguments",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "10d30cfb9d4e",
+    "parts": {
+      "main": "10d30cfb9d4e"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_groups/band": {
+    "agent_note": "One band per drv in its own color, each edge labeled with the cyl that made it, 5 above 7. The only base plot of a projection band.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T10:47:53-0700",
+    "case": "look_slice_2d_groups",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "06f2b4346bc1",
+    "parts": {
+      "main": "06f2b4346bc1"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_groups/groups": {
+    "agent_note": "Color and legend give drv, labels give cyl, and each label follows its own line's end even where lines stop early. Catches groups and held values being mixed up. One green label sits over points, as geom_slice_text()'s would.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T10:47:51-0700",
+    "case": "look_slice_2d_groups",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "e1e7d806d3df",
+    "parts": {
+      "main": "e1e7d806d3df"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_groups/rising": {
+    "agent_note": "The legend sits top left, clear of every label, while the blue labels fill the usual top right. Green labels cross points where their lines stop early, as geom_slice_text()'s would.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:47-0700",
+    "case": "look_slice_2d_groups",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "09f2b3ff3569",
+    "parts": {
+      "main": "09f2b3ff3569"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_groups/several_values": {
+    "agent_note": "Three alike skyblue curves, each labeled at its own end, highest hp lowest, with room for the labels and no more. The plainest case of labels.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T10:47:45-0700",
+    "case": "look_slice_2d_groups",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "bfea51c0523c",
+    "parts": {
+      "main": "bfea51c0523c"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_styling/par_settings": {
+    "agent_note": "Serif, larger text and gray background apply throughout, and the labels fit even with no axis padding. The bottom title is close to the edge because the example sets a small margin.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:53-0700",
+    "case": "look_slice_2d_styling",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "2996b5c7e81e",
+    "parts": {
+      "main": "2996b5c7e81e"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_styling/plot_arguments": {
+    "agent_note": "Blue solid and red dashed thick lines with labels to match; open points, upright numbers, no box, green title, own limits. Catches a plot argument going to the lines or being dropped.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:50-0700",
+    "case": "look_slice_2d_styling",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "be8382f660f5",
+    "parts": {
+      "main": "be8382f660f5"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_slice_2d_styling/reversed_axis": {
+    "agent_note": "Axis runs 350 to 0, and labels sit left of the lines' high ends without touching them. Catches labels being written over the line.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:03:56-0700",
+    "case": "look_slice_2d_styling",
+    "type": "base_graphics",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "aac622f9a44b",
+    "parts": {
+      "main": "aac622f9a44b"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2739,11 +3107,7 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "d9ce10a86df1",
     "parts": {
       "figure": "02e2e057a8fa",
@@ -2761,11 +3125,7 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "ce0725f6ae52",
     "parts": {
       "figure": "ca1c298ff9e6",

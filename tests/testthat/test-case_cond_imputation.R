@@ -1,7 +1,7 @@
 # CASE: cond_imputation
 # GROUP: Several functions
 # Imputation messages: one per imputed predictor, once per layer however
-# many panels and groups, in each engine's own wording.
+# many panels and groups, in the same words from both engines.
 
 mpg <- ggplot2::mpg
 d <- data.frame(x = 1:9, f = factor(c("a", "b", "b", "c", "c", "c", "a", "b", "c")),
@@ -26,8 +26,9 @@ raises("slice_2d_wording", function() {
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
   slice_2d(lm(y ~ x + f, d), x_axis = "x")
-}, "message", "Value for `f` not specified - Used first value: a", format = FALSE,
-       purpose = "slice_2d() imputes a factor with its first level, not the most common, in its own wording.")
-raises("slice_2d_character", function() slice_2d(lm(y ~ x + s, d), x_axis = "x"),
-       "error", 'unsupported class "character"',
-       purpose = "slice_2d() stops on a character predictor that geom_slice() would impute.")
+}, "message", 'Value for `f` not specified - Used most common: "c"',
+       purpose = "slice_2d() imputes a factor with its most common value, in the same words as geom_slice().")
+raises("slice_2d_unsupported", function() {
+  slice_2d(lm(y ~ x + high, transform(d, high = y > 9)), x_axis = "x")
+}, "error", 'unsupported class "logical"',
+       purpose = "slice_2d() can't impute a logical predictor, and the error names slice_2d(), not geom_slice().")

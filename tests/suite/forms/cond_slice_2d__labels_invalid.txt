@@ -1,0 +1,3 @@
+error
+`labels` must be TRUE, FALSE, "variable" or "value".
+    TRUE or "variable" writes labels such as 'hp: 75', and "value" just '75'.
