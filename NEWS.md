@@ -16,6 +16,8 @@
     * `predict_vars` takes held values as a list, as in `geom_slice()`.
     * `labels` writes the held values at the end of each line, as
       `geom_slice_text()` does, and `legend` shows which color is which group.
+      `labels = "value"` leaves out the predictor's name.
+    * Any `plot()` argument works, such as `pch`, `cex` or `las`.
 * `slice_2d()` accepts `main`, `sub`, `xlab`, `ylab`, `xlim`, `ylim` and `log`
   for its plot.
 

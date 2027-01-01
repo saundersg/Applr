@@ -77,7 +77,8 @@ is an expression.}
 variable itself, or an expression of it such as \code{"log(mpg)"}.}
 
 \item{labels}{If \code{TRUE}, write the held values at the right end of each line
-when a predictor has several, as \code{\link[=geom_slice_text]{geom_slice_text()}} does. The plot
+when a predictor has several, as \code{\link[=geom_slice_text]{geom_slice_text()}} does. \code{"value"} leaves
+out the predictor's name: \code{75}, not \code{hp: 75}. The plot
 can't be widened to fit them, so long ones may be cut off.
 Default \code{FALSE}.}
 

@@ -51,8 +51,9 @@ several values draws one line per value, and several such predictors are
 crossed: \verb{hp = c(100, 200), wt = c(2, 3)} draws 4 lines. Lines look
 alike unless you style them: give \code{col}, \code{lty} or \code{lwd} several values to
 style them one by one; with groups, \code{col} takes one color per group.
-The plot's own \code{main}, \code{sub}, \code{xlab}, \code{ylab}, \code{xlim}, \code{ylim} and \code{log}
-are also accepted here.}
+Everything else goes to \code{\link[=plot]{plot()}}, such as \code{main}, \code{xlab}, \code{ylim}, \code{log},
+\code{pch}, \code{cex} or \code{las}. (To color the points, draw them with \code{\link[=plot]{plot()}} and
+use \code{\link[=add_slice_2d]{add_slice_2d()}}.)}
 
 \item{predict_vars}{A named list of values to hold predictors at, as in
 \code{\link[=geom_slice]{geom_slice()}}. The same as naming them in \code{...}, but also works for a
@@ -80,7 +81,8 @@ is an expression.}
 variable itself, or an expression of it such as \code{"log(mpg)"}.}
 
 \item{labels}{If \code{TRUE}, write the held values at the right end of each line
-when a predictor has several, as \code{\link[=geom_slice_text]{geom_slice_text()}} does. The x-axis is
+when a predictor has several, as \code{\link[=geom_slice_text]{geom_slice_text()}} does. \code{"value"} leaves
+out the predictor's name: \code{75}, not \code{hp: 75}. The x-axis is
 widened to fit them.
 Default \code{TRUE}.}
 

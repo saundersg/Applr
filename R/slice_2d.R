@@ -41,8 +41,9 @@
 #'   crossed: `hp = c(100, 200), wt = c(2, 3)` draws 4 lines. Lines look
 #'   alike unless you style them: give `col`, `lty` or `lwd` several values to
 #'   style them one by one; with groups, `col` takes one color per group.
-#'   The plot's own `main`, `sub`, `xlab`, `ylab`, `xlim`, `ylim` and `log`
-#'   are also accepted here.
+#'   Everything else goes to [plot()], such as `main`, `xlab`, `ylim`, `log`,
+#'   `pch`, `cex` or `las`. (To color the points, draw them with [plot()] and
+#'   use [add_slice_2d()].)
 #' @param predict_vars A named list of values to hold predictors at, as in
 #'   [geom_slice()]. The same as naming them in `...`, but also works for a
 #'   predictor that shares its name with an argument, such as `n`.
@@ -64,7 +65,8 @@
 #' @param y_axis What the y-axis shows: `NULL` (default) for the response
 #'   variable itself, or an expression of it such as `"log(mpg)"`.
 #' @param labels If `TRUE`, write the held values at the right end of each line
-#'   when a predictor has several, as [geom_slice_text()] does. The x-axis is
+#'   when a predictor has several, as [geom_slice_text()] does. `"value"` leaves
+#'   out the predictor's name: `75`, not `hp: 75`. The x-axis is
 #'   widened to fit them.
 #'   Default `TRUE`.
 #' @param legend A legend for the groups, if there are any. `TRUE` puts it in
@@ -118,22 +120,24 @@ slice_2d <- function(model, x_axis = NULL, n = 100, caption = TRUE,
   check_slice_legend(legend)
   check_slice_labels(labels)
 
-  # Arguments for plot() rather than for the lines
   dots <- list(...)
-  for_plot <- names(dots) %in% c("main", "sub", "xlab", "ylab", "xlim", "ylim", "log")
-  new_plot <- dots[for_plot]
-  log_axes <- new_plot$log %||% ""
+  log_axes <- if (is.character(dots$log)) dots$log else ""
 
   # Prepare data (dots are passed as a list so a held variable named `x`
   # cannot partially match the `x_axis` formal)
   prep <- prepare_slice_data(model = model, x_axis = x_axis, n = n,
                              back_transform = back_transform,
-                             interval = interval, dots = dots[!for_plot],
+                             interval = interval, dots = dots,
                              model_name = model_name, fn = "slice_2d",
                              predict_vars = predict_vars, color = color,
                              band = band, full_range = full_range,
-                             y_axis = y_axis, xlim = new_plot$xlim,
+                             y_axis = y_axis, xlim = dots$xlim,
                              xlog = grepl("x", log_axes))
+  prep$labels <- choose_slice_labels(prep$labels, labels)
+
+  # `col`, `lty` and `lwd` style the lines; everything else is plot()'s
+  new_plot <- check_slice_plot_args(prep$plot_args)
+  prep$plot_args <- list()
 
   # The y range covers the lines and bands, not just the data
   y_values <- list(prep$y_obs, prep$line$fit, prep$line$lwr, prep$line$upr)
@@ -153,15 +157,16 @@ slice_2d <- function(model, x_axis = NULL, n = 100, caption = TRUE,
     # Points in no group still show
     point_col[is.na(point_col)] <- "gray60"
   }
-  defaults <- list(xlab = prep$x_label, ylab = prep$y_label,
+  defaults <- list(pch = 19, xlab = prep$x_label, ylab = prep$y_label,
                    main = deparse(formula(model)), ylim = range(y_values))
-  if (labels && !is.null(prep$labels)) {
-    defaults$xlim <- xlim_with_labels(prep, xlog = grepl("x", log_axes))
+  if (!is.null(prep$labels)) {
+    defaults$xlim <- xlim_with_labels(prep, xlog = grepl("x", log_axes),
+                                      xaxs = new_plot$xaxs %||% par("xaxs"))
   }
-  do.call(plot, c(list(x = prep$x_obs, y = prep$y_obs, pch = 19, col = point_col),
+  do.call(plot, c(list(x = prep$x_obs, y = prep$y_obs, col = point_col),
                   new_plot, defaults[setdiff(names(defaults), names(new_plot))]))
 
-  draw_slices(prep, caption, labels, legend)
+  draw_slices(prep, caption, legend)
 }
 
 
@@ -214,7 +219,8 @@ slice_2d <- function(model, x_axis = NULL, n = 100, caption = TRUE,
 #' @param y_axis What the y-axis shows: `NULL` (default) for the response
 #'   variable itself, or an expression of it such as `"log(mpg)"`.
 #' @param labels If `TRUE`, write the held values at the right end of each line
-#'   when a predictor has several, as [geom_slice_text()] does. The plot
+#'   when a predictor has several, as [geom_slice_text()] does. `"value"` leaves
+#'   out the predictor's name: `75`, not `hp: 75`. The plot
 #'   can't be widened to fit them, so long ones may be cut off.
 #'   Default `FALSE`.
 #' @param legend A legend for the groups, if there are any. `TRUE` puts it in
@@ -273,6 +279,7 @@ add_slice_2d <- function(model, x_axis = NA, n = 100, caption = FALSE,
                              y_axis = y_axis,
                              xlim = if (on_plot) open_plot_xlim(),
                              xlog = on_plot && par("xlog"))
+  prep$labels <- choose_slice_labels(prep$labels, labels)
 
   # Warn if the slice is outside the current plot window
   usr <- try(par("usr"), silent = TRUE)
@@ -290,7 +297,7 @@ add_slice_2d <- function(model, x_axis = NA, n = 100, caption = FALSE,
   }
 
   # This assumes a plot already exists - it will error if none is active.
-  draw_slices(prep, caption, labels, legend)
+  draw_slices(prep, caption, legend)
 }
 
 
@@ -299,7 +306,7 @@ add_slice_2d <- function(model, x_axis = NA, n = 100, caption = FALSE,
 # ---------------------------------------------------------------------------
 
 # Draw every prepared line onto the active plot, then the caption and legend.
-draw_slices <- function(prep, caption, labels, legend) {
+draw_slices <- function(prep, caption, legend) {
   lines <- split(prep$line, prep$line$id)
   for (i in seq_along(lines)) {
     draw_slice_line(lines[[i]], c(prep$styles$lines[[i]], prep$plot_args))
@@ -316,14 +323,16 @@ draw_slices <- function(prep, caption, labels, legend) {
           # cex = 0.8, # Smaller text size
           col = "gray40")
   }
-  if (labels && !is.null(prep$labels)) {
-    x <- grconvertX(prep$labels$x, "user", "inches") + SLICE_LABEL_GAP / 72
+  if (!is.null(prep$labels)) {
+    # On a reversed x-axis the line's high end is on the left
+    side <- sign(diff(par("usr")[1:2]))
+    x <- grconvertX(prep$labels$x, "user", "inches") + side * SLICE_LABEL_GAP / 72
     # xpd = NA: on a plot with no room for them, run into the margin
     text(grconvertX(x, "inches", "user"), prep$labels$y, prep$labels$text,
-         col = prep$labels$col, adj = c(0, 0.5),
+         col = prep$labels$col, adj = c((1 - side) / 2, 0.5),
          cex = SLICE_LABEL_CEX, xpd = NA)
   }
-  if (!isFALSE(legend)) draw_slice_legend(prep, legend, labels)
+  if (!isFALSE(legend)) draw_slice_legend(prep, legend)
   invisible()
 }
 
@@ -333,6 +342,7 @@ draw_slices <- function(prep, caption, labels, legend) {
 # The shading takes a translucent version of the line's color so
 # custom-colored slices get matching bands.
 draw_slice_line <- function(line, plot_args) {
+  shading <- adjustcolor(plot_args$col %||% par("col"), alpha.f = 0.2)
   if (par("ylog")) {
     # A log axis has no place for 0 or below. Shading that reaches there runs
     # off the bottom of the plot; anything else is a gap.
@@ -343,12 +353,11 @@ draw_slice_line <- function(line, plot_args) {
     if (!is.null(line$fit)) line$fit[!is.na(line$fit) & line$fit <= 0] <- NA
   }
   if (!is.null(line$lwr)) {
-    line_col <- if (!is.null(plot_args$col)) plot_args$col else par("col")
     # One polygon per unbroken stretch: NAs would otherwise join up wrongly
     ok <- is.finite(line$x) & is.finite(line$lwr) & is.finite(line$upr)
     for (run in split(which(ok), cumsum(!ok)[ok])) {
       polygon(c(line$x[run], rev(line$x[run])), c(line$lwr[run], rev(line$upr[run])),
-              col = adjustcolor(line_col, alpha.f = 0.2), border = NA)
+              col = shading, border = NA)
     }
   }
   # do.call used for lines function to allow a list "plot_args" in place of ...
@@ -392,14 +401,18 @@ SLICE_LABEL_EDGE <- 4
 # can't measure text until a plot has been started.
 strwidth_pt <- function(labels) {
   size <- par("ps") * par("cex") * SLICE_LABEL_CEX / .pt
-  vapply(labels, label_width_pt, numeric(1), size = size, USE.NAMES = FALSE)
+  # Other fonts can't be measured off screen, so they count as the default
+  family <- if (par("family") %in% c("serif", "mono")) par("family") else ""
+  vapply(labels, label_width_pt, numeric(1), size = size, family = family,
+         USE.NAMES = FALSE)
 }
 
 # The x limits that fit the data and every label, and no more. Each label needs
 # room only from the end of its own line, so a line that stops early costs
-# nothing. R pads the limits by 4% on each side, so the plot is 1.08 times the
-# range wide and ends 1.04 times the range from the left limit.
-xlim_with_labels <- function(prep, xlog) {
+# nothing. R pads the limits by 4% on each side unless `xaxs = "i"`, so the plot
+# is 1.08 times the range wide and ends 1.04 times the range from the left limit.
+xlim_with_labels <- function(prep, xlog, xaxs) {
+  pad <- if (xaxs == "i") 0 else 0.04
   to_axis <- if (xlog) log10 else identity
   from_axis <- if (xlog) function(v) 10^v else identity
   x <- to_axis(prep$x_obs[if (xlog) prep$x_obs > 0 else TRUE])
@@ -408,18 +421,42 @@ xlim_with_labels <- function(prep, xlog) {
   # never take more than half the plot; past that they run off it.
   needed <- SLICE_LABEL_GAP + strwidth_pt(prep$labels$text) * 1.03 + SLICE_LABEL_EDGE
   share <- pmin(needed / (par("pin")[1] * 72), 0.5)
-  range <- max(x - left, (to_axis(prep$labels$x) - left) / (1.04 - 1.08 * share), na.rm = TRUE)
+  range <- max(x - left, (to_axis(prep$labels$x) - left) / (1 + pad - (1 + 2 * pad) * share), na.rm = TRUE)
   from_axis(c(left, left + range))
 }
 
 
 check_slice_labels <- function(labels) {
-  if (!isTRUE(labels) && !isFALSE(labels)) {
+  if (!isTRUE(labels) && !isFALSE(labels) && !identical(labels, "variable") &&
+      !identical(labels, "value")) {
     slice_abort(
-      what = "`labels` must be TRUE or FALSE.",
-      hint = "Use 'labels = TRUE' to write each line's held values at its end."
+      what = "`labels` must be TRUE, FALSE, \"variable\" or \"value\".",
+      hint = "TRUE or \"variable\" writes labels such as 'hp: 75', and \"value\" just '75'."
     )
   }
+}
+
+# The labels to draw, in the style asked for; NULL for none
+choose_slice_labels <- function(prepared, labels) {
+  if (isFALSE(labels)) return(NULL)
+  if (identical(labels, "value")) prepared$text <- prepared$value
+  prepared
+}
+
+
+# What slice_2d() passes on to plot(). Left to itself, plot() warns about an
+# unknown argument six times and never says it might be a misspelled predictor.
+check_slice_plot_args <- function(plot_args) {
+  known <- setdiff(c(names(formals(graphics::plot.default)), names(par())), c("x", "y", "..."))
+  unknown <- setdiff(names(plot_args), known)
+  if (length(unknown) > 0) {
+    slice_warn(
+      what = paste0("Ignored ", paste0("`", unknown, "`", collapse = ", "),
+                    ": not a predictor in the model or a graphical parameter."),
+      hint = "Check the spelling."
+    )
+  }
+  plot_args[names(plot_args) %in% known]
 }
 
 
@@ -437,30 +474,55 @@ check_slice_legend <- function(legend) {
 
 
 # One entry per group
-draw_slice_legend <- function(prep, position, labels) {
+draw_slice_legend <- function(prep, position) {
   if (length(prep$groups) == 0) return(invisible())
   styles <- prep$styles$lines[(seq_along(prep$groups) - 1) * prep$n_combos + 1]
   style <- function(name) unlist(lapply(styles, function(s) s[[name]] %||% par(name)))
 
-  if (isTRUE(position)) {
-    # The corner with the fewest points, the top right on a tie
-    x <- grconvertX(prep$x_obs, "user", "npc")
-    y <- grconvertY(prep$y_obs, "user", "npc")
-    third <- 1 / 3
-    points_in <- c(topright = sum(x > 1 - third & y > 1 - third, na.rm = TRUE),
-                   topleft = sum(x < third & y > 1 - third, na.rm = TRUE),
-                   bottomright = sum(x > 1 - third & y < third, na.rm = TRUE),
-                   bottomleft = sum(x < third & y < third, na.rm = TRUE))
-    if (labels && !is.null(prep$labels)) {
-      # Keep off the labels first, then the points
-      label_y <- grconvertY(prep$labels$y, "user", "npc")
-      points_in[["topright"]] <- points_in[["topright"]] + length(x) * sum(label_y > 1 - third)
-      points_in[["bottomright"]] <- points_in[["bottomright"]] + length(x) * sum(label_y < third)
-    }
-    position <- names(which.min(points_in))
+  draw <- function(position, ...) {
+    legend(position, legend = paste0(prep$color_by, ": ", slice_value_text(prep$groups)),
+           col = style("col"), lty = style("lty"), lwd = style("lwd"),
+           bg = "white", box.col = "gray80", cex = 0.9, ...)
   }
-  legend(position, legend = paste0(prep$color_by, ": ", slice_value_text(prep$groups)),
-         col = style("col"), lty = style("lty"), lwd = style("lwd"), bg = "white", box.col = "gray80", cex = 0.9)
+  if (isTRUE(position)) {
+    size <- draw("topright", plot = FALSE)$rect
+    usr <- par("usr")
+    position <- emptiest_corner(prep, abs(size$w / diff(usr[1:2])), abs(size$h / diff(usr[3:4])))
+  }
+  draw(position)
+}
+
+# The corner where a box of this size (as shares of the plot) hides least: no
+# labels if possible, then the fewest points and lines. Top right on a tie.
+emptiest_corner <- function(prep, width, height) {
+  npc <- function(x, y) list(x = grconvertX(x, "user", "npc"), y = grconvertY(y, "user", "npc"))
+  points <- npc(prep$x_obs, prep$y_obs)
+  edges <- intersect(c("fit", "lwr", "upr"), names(prep$line))
+  lines <- lapply(edges, function(edge) npc(prep$line$x, prep$line[[edge]]))
+  labels <- NULL
+  if (!is.null(prep$labels)) {
+    labels <- npc(prep$labels$x, prep$labels$y)
+    labels$width <- (strwidth_pt(prep$labels$text) + SLICE_LABEL_GAP) / (par("pin")[1] * 72)
+    # Labels run left from the line on a reversed x-axis
+    if (diff(par("usr")[1:2]) < 0) labels$x <- labels$x - labels$width
+    labels$half <- par("ps") * par("cex") * SLICE_LABEL_CEX / (par("pin")[2] * 72) / 2
+  }
+  hidden <- function(corner) {
+    right <- grepl("right", corner)
+    top <- grepl("top", corner)
+    # `after` and `half` widen a point to the box its label fills
+    inside <- function(at, after = 0, half = 0) {
+      x <- if (right) at$x + after > 1 - width else at$x < width
+      y <- if (top) at$y + half > 1 - height else at$y - half < height
+      which(x & y)
+    }
+    c(labels = if (is.null(labels)) 0 else length(inside(labels, labels$width, labels$half)),
+      marks = length(inside(points)) +
+        length(unique(unlist(lapply(lines, function(at) prep$line$id[inside(at)])))))
+  }
+  corners <- c("topright", "topleft", "bottomright", "bottomleft")
+  counts <- vapply(corners, hidden, numeric(2))
+  corners[order(counts["labels", ], counts["marks", ])[1]]
 }
 
 
@@ -536,7 +598,6 @@ prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
   back_transform <- check_back_transform(back_transform)
   check_predict_vars(predict_vars, model)
   band <- check_slice_band(band, interval, fn = fn)
-  check_slice_full_range(full_range)
   if (!is.numeric(n) || length(n) != 1 || is.na(n) || n < 2) {
     slice_abort(
       what = "`n` must be a single number of at least 2.",
@@ -549,6 +610,8 @@ prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
   y_name <- response_vars[1]
   predictor_vars <- setdiff(all.vars(delete.response(terms(model))), response_vars)
   backticked <- function(vars) paste0("`", vars, "`", collapse = ", ")
+
+  check_slice_full_range(full_range)
 
   # Determine x_axis if not specified
   if (is.null(x_axis) || (length(x_axis) == 1 && is.na(x_axis))) {
@@ -728,6 +791,7 @@ prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
   labels <- NULL
   if (length(several) > 0) {
     combos <- expand.grid(lapply(several, slice_value_text), stringsAsFactors = FALSE)
+    label_values <- do.call(paste, c(unname(as.list(combos)), sep = "; "))
     label_text <- do.call(paste, c(Map(function(var, values) paste0(var, ": ", values),
                                        names(combos), combos), sep = "; "))
     label_spec <- spec
@@ -742,7 +806,7 @@ prepare_slice_data <- function(model, x_axis, n, back_transform, interval,
       })
       ends <- do.call(rbind, ends)
       combo <- (seq_along(label_text) - 1) %% n_combos + 1
-      data.frame(x = from_axis(ends$x), y = ends$y, text = label_text,
+      data.frame(x = from_axis(ends$x), y = ends$y, text = label_text, value = label_values,
                  col = vapply(styles$lines[(g - 1) * n_combos + combo],
                               function(style) as.character(style$col), character(1)))
     }))

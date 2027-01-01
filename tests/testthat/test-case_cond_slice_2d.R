@@ -2,7 +2,8 @@
 # GROUP: slice_2d() and add_slice_2d()
 # Conditions from the base graphics functions: the x-axis, data changed
 # since the fit, a slice outside the plot, no plot open, the deprecated xaxis
-# argument, and bad values for color, band, y_axis and legend.
+# argument, and bad values for color, band, y_axis, labels and
+# legend, and arguments nothing uses.
 
 model <- lm(mpg ~ wt + hp, data = mtcars)
 on_device <- function(code) function() {
@@ -14,6 +15,12 @@ on_device <- function(code) function() {
 raises("x_axis_default", on_device(function() slice_2d(model, hp = 100)), "message",
        "X-axis not specified",
        purpose = "slice_2d() with no x_axis picks the first predictor and says which.")
+raises("unknown_argument", on_device(function() slice_2d(model, x_axis = "hp", wtt = 3, wt = 3)), "warning",
+       "Ignored `wtt`",
+       purpose = "A misspelled predictor is not held anywhere; slice_2d() says it was ignored.")
+raises("labels_invalid", function() slice_2d(model, x_axis = "hp", labels = "name"), "error",
+       "`labels` must be",
+       purpose = "slice_2d() refuses a label style it does not have, and shows the ones it does.")
 raises("x_axis_not_string", function() slice_2d(model, x_axis = 1), "error",
        "`x_axis` must be the name of one model predictor",
        purpose = "slice_2d() refuses a number for x_axis, which must name a predictor.")

@@ -191,7 +191,7 @@ A registration gives:
 | `demo` | The case the shared tests use. |
 
 Registered: `static_plot`, `base_graphics`, `conditions`, `returned_text` and
-`plotly_3d`, with demo cases `single_predictor_line`, `base_slice_2d`,
+`plotly_3d`, with demo cases `single_predictor_line`, `look_base`,
 `condition_imputed_values`, `text_lm_equation_styles` and
 `scatter_3d_two_predictors`. `returned_text` is for strings a function
 returns (an equation, a subtitle, a label), judged for wording like

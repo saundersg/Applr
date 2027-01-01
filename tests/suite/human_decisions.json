@@ -656,5 +656,82 @@
     "decision": "approve",
     "note": "",
     "when": "2027-01-01T10:55:24-0700"
+  },
+  {
+    "id": "look_add_slice_2d/overlay",
+    "fingerprint": "482a737df1d4",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:16:01-0700"
+  },
+  {
+    "id": "look_base/held_value",
+    "fingerprint": "d95723d5f970",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:16:26-0700"
+  },
+  {
+    "id": "look_slice_2d_arguments/predict_vars",
+    "fingerprint": "10d30cfb9d4e",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:17:03-0700"
+  },
+  {
+    "id": "look_slice_2d_arguments/full_range",
+    "fingerprint": "252aa2e147f3",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:17:15-0700"
+  },
+  {
+    "id": "look_slice_2d_arguments/labels_value",
+    "fingerprint": "bc17f5d07021",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:17:28-0700"
+  },
+  {
+    "id": "look_slice_2d_arguments/back_transform_off",
+    "fingerprint": "5ed863daaa57",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:18:07-0700"
+  },
+  {
+    "id": "look_slice_2d_groups/rising",
+    "fingerprint": "09f2b3ff3569",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:18:41-0700"
+  },
+  {
+    "id": "look_slice_2d_styling/plot_arguments",
+    "fingerprint": "be8382f660f5",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:18:57-0700"
+  },
+  {
+    "id": "look_slice_2d_styling/par_settings",
+    "fingerprint": "2996b5c7e81e",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:19:08-0700"
+  },
+  {
+    "id": "look_slice_2d_styling/reversed_axis",
+    "fingerprint": "aac622f9a44b",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:39:09-0700"
+  },
+  {
+    "id": "look_slice_2d_arguments/labels_off",
+    "fingerprint": "a58bc0e8bec0",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:41:41-0700"
   }
 ]

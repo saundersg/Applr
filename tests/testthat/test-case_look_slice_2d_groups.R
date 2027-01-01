@@ -5,17 +5,13 @@
 
 logged <- lm(log(mpg) ~ disp + hp, data = mtcars)
 by_drive <- lm(hwy ~ displ * drv + cyl, data = mpg)
+by_species <- lm(Sepal.Length ~ Petal.Length * Species + Sepal.Width, data = iris)
 by_weight <- lm(mpg ~ hp + wt + am, data = mtcars)
 
 judged_output("several_values", function() slice_2d(logged, x_axis = "disp", hp = c(75, 150, 300)),
               type = "base_graphics",
               title = "Several held values",
               checks = "Giving a predictor several values draws one line for each. They look alike, and a label at the end of each line gives its value, with just enough room for it.")
-judged_output("predict_vars", function() {
-  slice_2d(by_weight, x_axis = "hp", predict_vars = list(wt = c(2, 4), am = c(0, 1)))
-}, type = "base_graphics",
-              title = "Two predictors held",
-              checks = "predict_vars holds predictors as it does in geom_slice(). Two predictors with two values each give four lines, and each label names both of its line's values.")
 judged_output("groups", function() {
   slice_2d(by_drive, x_axis = "displ", color = "drv", cyl = c(4, 8))
 }, type = "base_graphics",
@@ -26,6 +22,26 @@ judged_output("band", function() {
 }, type = "base_graphics",
               title = "Bands per group",
               checks = "A band is two edge lines with shading between, one band per group in the group's color, and each edge is labeled with the value that made it.")
+
+judged_output("rising", function() {
+  slice_2d(by_species, x_axis = "Petal.Length", color = "Species", Sepal.Width = c(2.5, 3.5))
+}, type = "base_graphics",
+              title = "Labels where the legend would go",
+              checks = "When lines rise to the top right, where the legend usually goes, the legend moves to a corner that hides no labels.")
+
+test_that("The legend hides no labels, whichever way the lines run.", {
+  grDevices::pdf(NULL, width = 7, height = 5)
+  on.exit(grDevices::dev.off())
+  corner <- function(model, x_axis, color, held, ...) {
+    prep <- prepare_slice_data(model, x_axis, 100, TRUE, "none", held, color = color)
+    plot(prep$x_obs, prep$y_obs, xlim = xlim_with_labels(prep, FALSE, "r"), ...)
+    emptiest_corner(prep, 0.25, 0.2)
+  }
+  widths <- list(Sepal.Width = c(2.5, 3.5))
+  expect_equal(corner(by_species, "Petal.Length", "Species", widths), "topleft")
+  # Falling lines end low, and leave the usual corner free
+  expect_equal(corner(by_drive, "displ", "drv", list(cyl = c(4, 8))), "topright")
+})
 
 test_that("You can give each line its own style, or each group its own color.", {
   styles <- function(..., color = NULL) suppressMessages(
