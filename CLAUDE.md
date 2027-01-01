@@ -12,4 +12,5 @@ A human may work parallel to you through the inbox, editing
 Before you run any test, read `tests/README.md`. It says which cases to
 run, what the results mean and what to do next. Run only the cases your
 change can affect, with `Rscript tests/suite/suite.R run <case> ...`,
-not `devtools::test()`.
+not
+[`devtools::test()`](https://devtools.r-lib.org/reference/test.html).

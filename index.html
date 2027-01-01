@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">Applr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -382,20 +382,25 @@
 <h3 id="slice_2d">
 <code>slice_2d()</code><a class="anchor" aria-label="anchor" href="#slice_2d"></a>
 </h3>
-<p>Create a new base-R plot showing a 2-D slice of a linear model. Unspecified <code>x_axis</code> defaults to the first variable in the model; unspecified predictor values are held at sensible defaults (numeric → mean, factor → first level) and reported in the caption.</p>
+<p>Create a new base-R plot showing a 2-D slice of a linear model. Unspecified <code>x_axis</code> defaults to the first variable in the model; unspecified predictor values are held at sensible defaults (numeric → mean, factor → most common value) and reported in the caption.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">mpg</span><span class="op">)</span> <span class="op">~</span> <span class="va">disp</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/slice_2d.html">slice_2d</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#--or--</span></span>
 <span><span class="fu"><a href="reference/slice_2d.html">slice_2d</a></span><span class="op">(</span><span class="va">model</span>, x_axis <span class="op">=</span> <span class="st">"hp"</span>, disp <span class="op">=</span> <span class="fl">250</span>, n <span class="op">=</span> <span class="fl">150</span>, col <span class="op">=</span> <span class="st">"blue"</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-slice-2d-1.png" alt="Base-R plot of mpg against disp with the back-transformed slice line and the held hp value in the caption"></p>
+<p>It draws the same slices as <code><a href="reference/geom_slice.html">geom_slice()</a></code>: several held values, one line per group (<code>color</code>), intervals and projection bands (<code>band</code>).</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">hwy</span> <span class="op">~</span> <span class="va">displ</span> <span class="op">*</span> <span class="va">drv</span> <span class="op">+</span> <span class="va">cyl</span>, data <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="va"><a href="https://ggplot2.tidyverse.org/reference/mpg.html" class="external-link">mpg</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/slice_2d.html">slice_2d</a></span><span class="op">(</span><span class="va">model</span>, x_axis <span class="op">=</span> <span class="st">"displ"</span>, color <span class="op">=</span> <span class="st">"drv"</span>, cyl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-slice-2d-groups-1.png" alt="Base-R plot of hwy against displ with colored lines per drive type and a legend, each line labeled with 4 or 8 cylinders"></p>
 </div>
 <div class="section level3">
 <h3 id="add_slice_2d">
 <code>add_slice_2d()</code><a class="anchor" aria-label="anchor" href="#add_slice_2d"></a>
 </h3>
 <p>Add a 2-D slice line to an <em>existing</em> base-R plot. X and Y axis variables must match the plot it is being added to.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log</a></span><span class="op">(</span><span class="va">mpg</span><span class="op">)</span> <span class="op">~</span> <span class="va">disp</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">disp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/add_slice_2d.html">add_slice_2d</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
@@ -416,7 +421,7 @@
 <code>scatter_3d()</code><a class="anchor" aria-label="anchor" href="#scatter_3d"></a>
 </h3>
 <p>Create an interactive 3-D scatter plot with a fitted regression surface (models must have exactly two numeric predictors). Points are colored by the response along the <code>colors</code> gradient, and transformed terms such as <code>I(x^2)</code> graph over their raw predictors. It is also reachable as <code>autoplot(model, type = "3d")</code>.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I</a></span><span class="op">(</span><span class="va">wt</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/scatter_3d.html">scatter_3d</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-scatter-3d-1.png" alt="3-D scatter with fitted surface, points colored blue to yellow by mpg (static snapshot)"></p>
@@ -428,7 +433,7 @@
 <a class="anchor" aria-label="anchor" href="#lm_equation-and-lm_latex"></a>
 </h3>
 <p>Return the fitted model’s equation as plain text, or print it LaTeX-formatted (ideal for LaTeX or R Markdown documents). Factor terms are spelled out readably by default (<code>style = "prettier"</code>, e.g. <code>(Species="setosa")</code>); <code>style = "brackets"</code> shortens these to the level alone (<code>[setosa]</code>), and <code>style = "raw"</code> keeps the design-matrix names (<code>Speciessetosa</code>).</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">disp</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/lm_equation.html">lm_equation</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "mpg = 30.7 - 0.0303*disp - 0.0248*hp"</span></span>
@@ -440,7 +445,7 @@
 <code>diagnose()</code><a class="anchor" aria-label="anchor" href="#diagnose"></a>
 </h3>
 <p>Draw three base-R diagnostic plots for a model in one call: Residuals vs Fitted, Normal Q-Q, and the residuals in order.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/diagnose.html">diagnose</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-diagnose-1.png" alt="Three diagnostic plots: Residuals vs Fitted, Normal Q-Q, residuals in order"></p>
@@ -450,7 +455,7 @@
 <a class="anchor" aria-label="anchor" href="#advanced-statslice-and-geomslice"></a>
 </h3>
 <p>Low-level <strong>ggproto</strong> objects that power <code><a href="reference/geom_slice.html">geom_slice()</a></code>. Most users never need to call these directly, but you can for custom layers. Note that <code>StatSlice</code> reads the aesthetic mapping from its params — <code><a href="reference/geom_slice.html">geom_slice()</a></code> supplies it automatically, but a raw <code><a href="https://ggplot2.tidyverse.org/reference/layer.html" class="external-link">layer()</a></code> call must pass it explicitly:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">disp</span> <span class="op">+</span> <span class="va">hp</span> <span class="op">+</span> <span class="va">cyl</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
 <span></span>
