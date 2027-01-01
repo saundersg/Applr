@@ -20,9 +20,11 @@ raises("factor_predictor", built(lm(Sepal.Length ~ Sepal.Width + Species, iris))
 raises("factor_in_formula", built(lm(mpg ~ wt + factor(cyl), mtcars)), "error",
        "but the model has 1",
        purpose = "A number converted inside the formula, factor(cyl), counts as a factor, so it can't be the second axis.")
-raises("axis_not_predictor", built(lm(mpg ~ wt + hp, mtcars), mapping = aes(y = mpg)), "error",
+raises("axis_not_predictor", built(lm(mpg ~ wt + hp, mtcars), y = ~mpg), "error",
        "The y-axis `mpg` must use one numeric predictor",
        purpose = "Putting the response on y, as in a 2D plot, is refused with a note that it goes on z.")
+raises("not_a_formula", built(lm(mpg ~ wt + hp, mtcars), x = wt), "error", "`x` must be a formula",
+       purpose = "A variable without its `~` gets an error that shows how to write it.")
 raises("held_on_axis", built(lm(mpg ~ wt + hp, mtcars), predict_vars = list(hp = 110), n = 10), "warning",
        "is ignored because it is on an axis",
        purpose = "Holding a predictor that's on an axis is ignored, and the hint offers `slice`.")

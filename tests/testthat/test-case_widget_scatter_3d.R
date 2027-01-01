@@ -72,12 +72,12 @@ test_that("The points follow the colours you give, with a colour bar named after
   expect_equal(vapply(flat$marker$colorscale, function(s) s[[2]], ""), c("#FF0000", "#FF0000"))
 })
 
-test_that("Without colours or a continuous aes(color = ), the points are plain and there's no colour bar.", {
+test_that("Without colours or a continuous `color`, the points are plain and there's no colour bar.", {
   model <- lm(mpg ~ wt + hp, mtcars)
   plain <- markers_of(built_traces(scatter_3d(model, n = 5)))$marker
   expect_length(plain$color, 1)
   expect_null(plain$colorbar)
-  shaded <- markers_of(built_traces(scatter_3d(model, n = 5, mapping = aes(colour = disp))))$marker
+  shaded <- markers_of(built_traces(scatter_3d(model, n = 5, color = ~disp)))$marker
   expect_equal(shaded$color, mtcars$disp)
   expect_equal(shaded$colorbar$title, "disp")
 })

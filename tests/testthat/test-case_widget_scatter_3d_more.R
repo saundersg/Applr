@@ -8,14 +8,14 @@ three <- lm(mpg ~ wt * qsec + hp, mtcars)
 curved <- lm(mpg ~ wt + I(wt^2) + hp, mtcars)
 
 levels_plot <- scatter_3d(species, n = 15, residuals = TRUE)
-slice_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec),
+slice_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
                          predict_vars = list(hp = 110), slice = list(qsec = 18))
-held_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec),
+held_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
                         predict_vars = list(hp = c(100, 300)))
 interval_plot <- scatter_3d(curved, n = 15, interval = "prediction")
-band_plot <- scatter_3d(three, n = 15, mapping = aes(x = wt, y = qsec), band = "hp")
+band_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp")
 far_held <- lm(Sepal.Length ~ Sepal.Width + Petal.Width + Petal.Length + Species, iris)
-far_held_plot <- scatter_3d(far_held, n = 15, mapping = aes(x = Sepal.Width, y = Petal.Width))
+far_held_plot <- scatter_3d(far_held, n = 15, x = ~Sepal.Width, y = ~Petal.Width)
 
 judged_output("levels", levels_plot,
               title = "One surface per level",
@@ -133,6 +133,15 @@ test_that("autoplot(type = \"3d\") passes on its mapping, and an interval only w
   expect_length(traces_of(auto(), "surface"), 1)
   expect_length(traces_of(auto(interval = "confidence"), "surface"), 4)
   expect_equal(figure(auto())$layout$scene$yaxis$title, "qsec")
+  expect_equal(figure(auto(y = ~log(qsec)))$layout$scene$yaxis$title, "log(qsec)")
+})
+
+test_that("autoplot()'s aes() and scatter_3d()'s formulas make the same plot.", {
+  model <- lm(mpg ~ log(disp) + hp + factor(cyl), mtcars)
+  a <- autoplot(model, aes(x = log(disp), y = hp, colour = factor(cyl)), type = "3d", summary = FALSE, n = 5)
+  b <- scatter_3d(model, n = 5, x = ~log(disp), y = ~hp, color = ~factor(cyl))
+  expect_equal(figure(a)$data, figure(b)$data)
+  expect_warning(autoplot(model, aes(shape = am), type = "3d", summary = FALSE, n = 5), "does not use the `shape` aesthetic")
 })
 
 test_that("Rows with a missing value are left out quietly, as lm() left them out.", {

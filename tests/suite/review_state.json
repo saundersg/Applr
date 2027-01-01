@@ -1135,6 +1135,22 @@
     "engine_version": "",
     "status": "Unreviewed"
   },
+  "cond_scatter_3d/not_a_formula": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T10:35:25-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "c52916df4b0d",
+    "parts": {
+      "main": "c52916df4b0d"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_scatter_3d/not_a_model": {
     "agent_note": "",
     "rejection_note": "",
@@ -1171,14 +1187,14 @@
     "agent_note": "",
     "rejection_note": "",
     "who": "runner",
-    "when": "2027-01-01T09:50:15-0700",
+    "when": "2027-01-01T10:35:26-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "96e859c7fa49",
+    "fingerprint": "4489bfd42aec",
     "parts": {
-      "main": "96e859c7fa49"
+      "main": "4489bfd42aec"
     },
     "engine_version": "",
     "status": "Unreviewed"
@@ -2851,7 +2867,11 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "76106bca190c",
     "parts": {
       "figure": "33f24ae55595",
@@ -2869,7 +2889,11 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "7316e6416605",
     "parts": {
       "figure": "b32ec22ef099",
@@ -2887,11 +2911,7 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "f9e54db1b334",
     "parts": {
       "figure": "91e1f28105d5",
@@ -2909,11 +2929,7 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "c4034a9c9138",
     "parts": {
       "figure": "67966c07ac3c",
@@ -2931,11 +2947,7 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "e7976bc868c5",
     "parts": {
       "figure": "5ff5816847ca",
@@ -2953,11 +2965,7 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "aa37b6b54c58",
     "parts": {
       "figure": "4eb82cfe625b",
@@ -2975,11 +2983,7 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "ad999cd3f6fa",
     "parts": {
       "figure": "2672743f34fb",
@@ -2997,11 +3001,7 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "5c616566a56d",
     "parts": {
       "figure": "dc01f71768fd",

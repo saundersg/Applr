@@ -2,13 +2,14 @@
 
 * `scatter_3d()` now takes any model with at least two numeric predictors.
   Predictors off the axes are held (`predict_vars`), drawn as one surface per
-  level (`aes(color = )`), spanned (`band`), or imputed with a message, as in
-  `geom_slice()`. New arguments: `mapping`, `predict_vars`, `interval`, `band`,
-  `slice`, `residuals`, `back_transform`, `full_range`, `opacity` and
-  `subtitle`.
+  level (`color`), spanned (`band`), or imputed with a message, as in
+  `geom_slice()`. Choose variables with plotly-style formulas, such as
+  `scatter_3d(model, x = ~wt, y = ~hp, color = ~factor(cyl))`. New arguments:
+  `x`, `y`, `z`, `color`, `predict_vars`, `interval`, `band`, `slice`,
+  `residuals`, `back_transform`, `full_range`, `opacity` and `subtitle`.
 * `scatter_3d()`'s points are plain by default, as in the 2D plots, instead of
   shaded blue to yellow by the response. `colors` or a continuous
-  `aes(color = )` shades them.
+  `color` shades them.
 * `scatter_3d()` draws an interval or a band as a closed shape.
 * `scatter_3d()` back-transforms a transformed response, so the surface and the
   points share a scale. Before, `lm(log(y) ~ ...)` drew them on different ones.

@@ -3,7 +3,8 @@
 # Architecture (geom_slice() in R/geom_slice.R is the model for all of it):
 #
 #   surface_mapping()   which variables are on the axes and which one colours
-#                       the plot, from the user's aes() or chosen for them.
+#                       the plot, from the user's formulas or chosen for
+#                       them.
 #   surface_spec()      the plan: what every predictor off the axes does. It is
 #                       pinned by a colour, held, or spanned by a band.
 #   surface_list()      one entry per surface: its fixed values, colour and grid.
@@ -28,25 +29,41 @@ factored_predictors <- function(model) {
   intersect(predictors, c(terms, unlist(inside)))
 }
 
-check_surface_mapping <- function(mapping) {
-  if (is.null(mapping)) return(aes())
-  if (!inherits(mapping, "uneval")) {
+# The variables are plotly-style formulas, `x = ~wt`. Inside, each is a quosure,
+# as in an aes(), which is what geom_slice()'s helpers read.
+surface_quosure <- function(formula, arg) {
+  # Without its `~`, a column name is an object that doesn't exist
+  formula <- tryCatch(formula, error = function(e) NA)
+  if (is.null(formula)) return(NULL)
+  if (!rlang::is_formula(formula, lhs = FALSE)) {
+    example <- c(x = "~wt", y = "~hp", z = "~mpg", color = "~factor(cyl)")[[arg]]
     slice_abort(
-      what = "`mapping` must be created by aes().",
-      hint = "For example, 'mapping = aes(x = wt, y = hp)'."
+      what = paste0("`", arg, "` must be a formula."),
+      hint = paste0("Put a `~` before the variable, such as '", arg, " = ", example, "'.")
     )
   }
-  unused <- setdiff(names(mapping), c("x", "y", "z", "colour"))
+  rlang::new_quosure(formula[[2]], environment(formula))
+}
+
+# The other way round, for autoplot(): aes(x = wt) becomes list(x = ~wt).
+aes_to_formulas <- function(mapping) {
+  if (is.null(mapping)) return(list())
+  names(mapping)[names(mapping) == "colour"] <- "color"
+  unused <- setdiff(names(mapping), c("x", "y", "z", "color"))
   if (length(unused) > 0) {
     slice_warn(
-      what = paste0("scatter_3d() does not use the `", unused[1], "` aesthetic, so it is ignored."),
+      what = paste0("A 3D plot does not use the `", unused[1], "` aesthetic, so it is ignored."),
       hint = "Use `x`, `y`, `z` or `color`, such as 'aes(x = wt, y = hp, color = factor(cyl))'."
     )
   }
-  mapping
+  lapply(unclass(mapping)[setdiff(names(mapping), unused)], function(quo) {
+    # aes() leaves a constant as it is
+    if (!rlang::is_quosure(quo)) quo <- rlang::new_quosure(quo, emptyenv())
+    rlang::new_formula(NULL, rlang::quo_get_expr(quo), env = rlang::quo_get_env(quo))
+  })
 }
 
-# Fill in the aesthetics the user left out. `reserved` holds the predictors they
+# Fill in the variables the user left out. `reserved` holds the predictors they
 # gave another job (predict_vars, band), which are not up for choosing.
 surface_mapping <- function(model, mapping, data, back_transform, reserved) {
   response <- formula(model)[[2]]
@@ -59,7 +76,7 @@ surface_mapping <- function(model, mapping, data, back_transform, reserved) {
     )
   }
   if (is.null(mapping$z)) {
-    mapping$z <- aes(z = !!surface_response(response, back_transform))$z
+    mapping$z <- rlang::quo(!!surface_response(response, back_transform))
   }
 
   predictors <- slice_predictors(model)
@@ -81,7 +98,7 @@ surface_mapping <- function(model, mapping, data, back_transform, reserved) {
   # Keep the formula's order: lm(z ~ x + y) puts x on x
   chosen <- intersect(predictors, choices[seq_along(needed)])
   for (i in seq_along(needed)) {
-    mapping[[needed[i]]] <- aes(x = !!as.name(chosen[i]))$x
+    mapping[[needed[i]]] <- rlang::quo(!!as.name(chosen[i]))
   }
 
   if (is.null(mapping$colour)) {
@@ -89,7 +106,7 @@ surface_mapping <- function(model, mapping, data, back_transform, reserved) {
     candidates <- Filter(function(v) v %in% factored || categorical_like(data[[v]]), candidates)
     if (length(candidates) > 0) {
       var <- candidates[1]
-      mapping$colour <- aes(colour = !!discrete_colour_expr(var, data[[var]]))$colour
+      mapping$colour <- rlang::quo(!!discrete_colour_expr(var, data[[var]]))
       slice_inform(
         what = paste0("Coloured the plot by `", var, "` - one surface per level."),
         hint = paste0("To hold it at one value instead, use 'predict_vars = list(", var, " = ",
@@ -185,7 +202,7 @@ surface_pin <- function(colour, predictors, data) {
   list(var = colour$var, values = values)
 }
 
-# The colour aesthetic, evaluated: `level` when discrete, `value` when continuous.
+# The colour variable, evaluated: `level` when discrete, `value` when continuous.
 surface_colour <- function(quo, data) {
   if (is.null(quo)) return(NULL)
   expr <- rlang::quo_get_expr(quo)
@@ -210,7 +227,7 @@ surface_spec <- function(model, mapping, data, predict_vars, band, slice,
   if (axis_vars[1] == axis_vars[2]) {
     slice_abort(
       what = paste0("`", axis_vars[1], "` is on both the x-axis and the y-axis."),
-      hint = "Map a different predictor to each, such as 'aes(x = wt, y = hp)'."
+      hint = "Map a different predictor to each, such as 'x = ~wt, y = ~hp'."
     )
   }
   on_axis <- intersect(names(predict_vars), axis_vars)
@@ -412,7 +429,7 @@ surface_subtitle <- function(spec) {
 # Drawing
 # ---------------------------------------------------------------------------
 
-# Colour means one thing per plot: the colour aesthetic's levels, or which
+# Colour means one thing per plot: the colour variable's levels, or which
 # surface is which, or a gradient on the points alone. A lone surface is
 # skyblue, as geom_slice() draws its line and its band.
 color_surfaces <- function(surfaces, spec, colors) {
@@ -586,7 +603,7 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
 #' treats the predictors that aren't on an axis the same way:
 #'
 #' - Variables named in `predict_vars` are held at your chosen values.
-#' - The predictor behind `aes(color = )` is pinned to each level's own value:
+#' - The predictor behind `color` is pinned to each level's own value:
 #'   one surface per level, over that level's own data range.
 #' - Anything left over is *imputed* (mean for numeric, most common value for
 #'   factor/character), with a console message naming the value used.
@@ -604,12 +621,14 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
 #'   Larger values give a smoother surface and a larger plot.
 #' @param colors Character vector of colors. When the plot is coloured by groups,
 #'   one per group; otherwise a gradient that shades the points from low to high,
-#'   by the response unless `aes(color = )` says otherwise. By default the points
-#'   are only shaded when `aes(color = )` is a continuous variable.
-#' @param mapping Aesthetics created with [ggplot2::aes()]: `x` and `y` choose the
-#'   predictors on the axes, `color` groups or shades the points, and `z` is the
-#'   response. Each axis may be an expression of one variable, such as
-#'   `aes(x = log(disp))`.
+#'   by the response unless `color` says otherwise. By default the points are only
+#'   shaded when `color` is a continuous variable.
+#' @param x,y The predictors on the horizontal axes, as formulas in the style of
+#'   [plotly::plot_ly()]: `x = ~wt`. Each may be an expression of one variable,
+#'   such as `x = ~log(disp)`.
+#' @param z The response, as a formula. Rarely needed: the model already says.
+#' @param color What groups or shades the points, as a formula, such as
+#'   `color = ~factor(cyl)`.
 #' @param predict_vars A named list of values at which to hold predictors that
 #'   aren't on an axis, such as `predict_vars = list(hp = 110)`. Several values
 #'   draw one surface per value, and several such variables are crossed.
@@ -658,20 +677,23 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
 #'
 #'   # More predictors: hold them, or show the reach of one
 #'   bigger <- lm(mpg ~ wt * qsec + hp, data = mtcars)
-#'   scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec),
+#'   scatter_3d(bigger, x = ~wt, y = ~qsec,
 #'              predict_vars = list(hp = 110))
-#'   scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec), band = "hp")
+#'   scatter_3d(bigger, x = ~wt, y = ~qsec, band = "hp")
 #' }
 #'
 #' @importFrom plotly plot_ly add_markers add_trace layout
 #'
 #' @export
-scatter_3d <- function(model, n = 50, colors = NULL, mapping = NULL,
+scatter_3d <- function(model, n = 50, colors = NULL,
+                       x = NULL, y = NULL, z = NULL, color = NULL,
                        predict_vars = list(), interval = "none", band = FALSE,
                        slice = list(), residuals = FALSE, back_transform = NULL,
                        full_range = FALSE, opacity = 0.6, subtitle = TRUE) {
   check_slice_model(model, "scatter_3d")
-  mapping <- check_surface_mapping(mapping)
+  mapping <- list(x = surface_quosure(x, "x"), y = surface_quosure(y, "y"),
+                  z = surface_quosure(z, "z"), colour = surface_quosure(color, "color"))
+  mapping <- Filter(Negate(is.null), mapping)
   check_predict_vars(predict_vars, model)
   if (!is.numeric(n) || length(n) != 1 || is.na(n) || n < 2) {
     slice_abort(what = "`n` must be a single number of at least 2.", hint = "For example, 'n = 50'.")
@@ -698,7 +720,7 @@ scatter_3d <- function(model, n = 50, colors = NULL, mapping = NULL,
     slice_warn(
       what = paste0("Residuals are not drawn, because the surface doesn't use each point's own `",
                     c(names(spec$held), spec$band$var)[1], "` and so isn't its prediction."),
-      hint = "Use a model whose predictors are all on the axes or pinned by 'aes(color = ...)'."
+      hint = "Use a model whose predictors are all on the axes or pinned by 'color = ~...'."
     )
     residuals <- FALSE
   }

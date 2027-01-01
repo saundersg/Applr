@@ -8,7 +8,10 @@ scatter_3d(
   model,
   n = 50,
   colors = NULL,
-  mapping = NULL,
+  x = NULL,
+  y = NULL,
+  z = NULL,
+  color = NULL,
   predict_vars = list(),
   interval = "none",
   band = FALSE,
@@ -29,13 +32,17 @@ Larger values give a smoother surface and a larger plot.}
 
 \item{colors}{Character vector of colors. When the plot is coloured by groups,
 one per group; otherwise a gradient that shades the points from low to high,
-by the response unless \code{aes(color = )} says otherwise. By default the points
-are only shaded when \code{aes(color = )} is a continuous variable.}
+by the response unless \code{color} says otherwise. By default the points are only
+shaded when \code{color} is a continuous variable.}
 
-\item{mapping}{Aesthetics created with \code{\link[ggplot2:aes]{ggplot2::aes()}}: \code{x} and \code{y} choose the
-predictors on the axes, \code{color} groups or shades the points, and \code{z} is the
-response. Each axis may be an expression of one variable, such as
-\code{aes(x = log(disp))}.}
+\item{x, y}{The predictors on the horizontal axes, as formulas in the style of
+\code{\link[plotly:plot_ly]{plotly::plot_ly()}}: \code{x = ~wt}. Each may be an expression of one variable,
+such as \code{x = ~log(disp)}.}
+
+\item{z}{The response, as a formula. Rarely needed: the model already says.}
+
+\item{color}{What groups or shades the points, as a formula, such as
+\code{color = ~factor(cyl)}.}
 
 \item{predict_vars}{A named list of values at which to hold predictors that
 aren't on an axis, such as \code{predict_vars = list(hp = 110)}. Several values
@@ -86,7 +93,7 @@ treats the predictors that aren't on an axis the same way:
 \details{
 \itemize{
 \item Variables named in \code{predict_vars} are held at your chosen values.
-\item The predictor behind \code{aes(color = )} is pinned to each level's own value:
+\item The predictor behind \code{color} is pinned to each level's own value:
 one surface per level, over that level's own data range.
 \item Anything left over is \emph{imputed} (mean for numeric, most common value for
 factor/character), with a console message naming the value used.
@@ -113,9 +120,9 @@ if (interactive()) {
 
   # More predictors: hold them, or show the reach of one
   bigger <- lm(mpg ~ wt * qsec + hp, data = mtcars)
-  scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec),
+  scatter_3d(bigger, x = ~wt, y = ~qsec,
              predict_vars = list(hp = 110))
-  scatter_3d(bigger, mapping = ggplot2::aes(x = wt, y = qsec), band = "hp")
+  scatter_3d(bigger, x = ~wt, y = ~qsec, band = "hp")
 }
 
 }

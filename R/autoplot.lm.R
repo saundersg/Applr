@@ -129,19 +129,23 @@ autoplot.lm <- function(object, mapping = NULL, type = c("2d", "3d"),
     print(summary(object))
   }
 
-  # The 3-D surface is a wholly different view (a plotly object), and
-  # scatter_3d() chooses its own axes and colour. The confidence ribbon is a 2-D
-  # default: in 3-D it is two more surfaces, so it is only drawn when asked for.
-  if (type == "3d") {
-    if (missing(interval)) interval <- "none"
-    return(scatter_3d(object, mapping = mapping, interval = interval, ...))
-  }
-
   if (!is.null(mapping) && !inherits(mapping, "uneval")) {
     slice_abort(
       what = "`mapping` must be created by aes().",
       hint = "For example, 'mapping = aes(color = cyl)'."
     )
+  }
+
+  # The 3-D surface is a wholly different view (a plotly object), and
+  # scatter_3d() chooses its own axes and colour. The confidence ribbon is a 2-D
+  # default: in 3-D it is two more surfaces, so it is only drawn when asked for.
+  if (type == "3d") {
+    if (missing(interval)) interval <- "none"
+    dots <- list(...)
+    # A formula in `...`, as scatter_3d()'s own hints suggest, beats the aes()
+    variables <- aes_to_formulas(mapping)
+    variables <- variables[setdiff(names(variables), names(dots))]
+    return(do.call(scatter_3d, c(list(object, interval = interval), variables, dots)))
   }
 
   # slice_model_frame() can sometimes recover data-argument-less models from
