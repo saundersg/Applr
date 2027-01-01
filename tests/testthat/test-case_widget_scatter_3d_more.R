@@ -133,6 +133,15 @@ test_that("One held value and one slice are named above the plot; several are la
   expect_setequal(texts(held_slices_plot), c("hp: 100", "hp: 300", "qsec: 16", "qsec: 20"))
 })
 
+test_that("A label is the colour of the surface or line it names.", {
+  colours <- function(widget) vapply(traces_of(widget, "scatter3d", "text"), function(t) t$textfont$color, "")
+  expect_equal(colours(held_slices_plot), c("#87CEEB", "#87CEEB", "black", "black"))
+  expect_equal(unique(vapply(traces_of(held_slices_plot, "scatter3d", "lines"), function(t) t$line$color, "")), "black")
+  by_species <- suppressMessages(scatter_3d(far_held, n = 5, band = "Petal.Length"))
+  sheets <- Filter(function(s) !is.matrix(s$x), traces_of(by_species, "surface"))
+  expect_equal(colours(by_species), vapply(sheets, function(s) s$colorscale[[1]][[2]], ""))
+})
+
 test_that("A label for a slice line sits on the end of the topmost line.", {
   lines <- traces_of(held_slices_plot, "scatter3d", "lines")
   for (label in Filter(function(t) grepl("qsec", t$text), traces_of(held_slices_plot, "scatter3d", "text"))) {

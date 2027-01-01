@@ -443,9 +443,8 @@ surface_hover <- function(spec, heading) {
 
 slice_heading <- function(slice) paste0("slice at: ", slice$var, " = ", format_value(slice$value))
 
-darker <- function(color) {
-  grDevices::adjustcolor(color, red.f = 0.55, green.f = 0.55, blue.f = 0.55)
-}
+# Slice lines are black on every surface, so that they stand out from it.
+SLICE_LINE_COLOR <- "black"
 
 # The surfaces, and what surface_heights() gives each: an interval or a band is a
 # closed shape, its two sheets joined by a wall.
@@ -499,7 +498,7 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
         labels[[length(labels) + 1]] <- data.frame(
           x = x_axis$show(surface$x)[at_x], y = y_axis$show(surface$y)[at_y],
           z = sheets[[j]][at_y, at_x], text = escape_html(label),
-          color = darker(surface$color), level = surface$level
+          color = surface$color, level = surface$level
         )
       }
     }
@@ -520,7 +519,7 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
         line_labels[[length(line_labels) + 1]] <- data.frame(
           x = path_x[end], y = path_y[end], z = line$z[end],
           text = escape_html(label_text(line$slice$var, line$slice$value, "variable")),
-          color = if (pinned) "#444444" else darker(surface$color), level = NA,
+          color = SLICE_LINE_COLOR, level = NA,
           # Clear of the surface, whichever of its edges the line ends on
           place = if (line$slice$axis == "x") "middle right" else "top center"
         )
@@ -528,7 +527,7 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
       plot <- add_trace(
         plot, type = "scatter3d", mode = "lines",
         x = x_axis$show(line$path$x), y = y_axis$show(line$path$y), z = line$z,
-        line = list(color = darker(surface$color), width = 7),
+        line = list(color = SLICE_LINE_COLOR, width = 7),
         name = name, legendgroup = group, showlegend = FALSE,
         hovertemplate = surface_hover(
           spec, escape_html(slice_heading(line$slice))

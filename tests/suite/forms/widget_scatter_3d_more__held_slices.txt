@@ -42,7 +42,7 @@
       "hovertemplate": ["<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 1",
       "line": {
-        "color": "#4A7181FF",
+        "color": "black",
         "width": 7
       },
       "marker": {
@@ -70,7 +70,7 @@
       "hovertemplate": ["<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 1",
       "line": {
-        "color": "#4A7181FF",
+        "color": "black",
         "width": 7
       },
       "marker": {
@@ -124,7 +124,7 @@
       "hovertemplate": ["<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 2",
       "line": {
-        "color": "#4A7181FF",
+        "color": "black",
         "width": 7
       },
       "marker": {
@@ -152,7 +152,7 @@
       "hovertemplate": ["<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 2",
       "line": {
-        "color": "#4A7181FF",
+        "color": "black",
         "width": 7
       },
       "marker": {
@@ -193,7 +193,7 @@
       "showlegend": false,
       "text": "hp: 100",
       "textfont": {
-        "color": "#4A7181FF",
+        "color": "#87CEEB",
         "size": 13
       },
       "textposition": "top right",
@@ -226,7 +226,7 @@
       "showlegend": false,
       "text": "hp: 300",
       "textfont": {
-        "color": "#4A7181FF",
+        "color": "#87CEEB",
         "size": 13
       },
       "textposition": "bottom right",
@@ -259,7 +259,7 @@
       "showlegend": false,
       "text": "qsec: 20",
       "textfont": {
-        "color": "#4A7181FF",
+        "color": "black",
         "size": 13
       },
       "textposition": "top center",
@@ -292,7 +292,7 @@
       "showlegend": false,
       "text": "qsec: 16",
       "textfont": {
-        "color": "#4A7181FF",
+        "color": "black",
         "size": 13
       },
       "textposition": "top center",
