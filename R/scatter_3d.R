@@ -271,16 +271,13 @@ surface_spec <- function(model, mapping, data, predict_vars, band, slice,
 # ---------------------------------------------------------------------------
 
 # One entry per surface: a colour level crossed with every combination of held
-# values, each over its own level's data range (or the whole plot's). `label` says
-# which one it is; `name` adds the band, for the legend.
+# values, each over its own level's data range (or the whole plot's). `chosen` holds
+# the values that tell it from the others.
 surface_list <- function(spec, n, full_range) {
   combos <- expand.grid(spec$held, KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
   if (length(spec$held) == 0) combos <- data.frame(row.names = 1)
   several <- names(spec$held)[lengths(spec$held) > 1]
   levels <- if (is.null(spec$pin)) NA else names(spec$pin$values)
-  span <- if (!is.null(spec$band)) {
-    paste(spec$band$var, "from", paste(vapply(spec$band$values, format_value, ""), collapse = " to "))
-  }
 
   surfaces <- list()
   for (level in levels) {
@@ -298,13 +295,9 @@ surface_list <- function(spec, n, full_range) {
     for (i in seq_len(nrow(combos))) {
       fixed <- lapply(setNames(names(combos), names(combos)), function(v) combos[[v]][i])
       if (!is.na(level)) fixed[[spec$pin$var]] <- spec$pin$values[[level]]
-      held <- vapply(several, function(v) {
-        paste(v, "=", format_value(as_plain(fixed[[v]])))
-      }, character(1))
-      label <- c(if (!is.na(level)) level, held)
       surfaces[[length(surfaces) + 1]] <- list(
-        level = level, fixed = fixed, x = grid$x, y = grid$y, slices = slices,
-        label = paste(label, collapse = ", "), name = paste(c(label, span), collapse = ", ")
+        level = level, fixed = fixed, chosen = fixed[several],
+        x = grid$x, y = grid$y, slices = slices
       )
     }
   }
@@ -429,30 +422,15 @@ surface_subtitle <- function(spec) {
 # Drawing
 # ---------------------------------------------------------------------------
 
-# Colour means one thing per plot: the colour variable's levels, or which
-# surface is which, or a gradient on the points alone. A lone surface is
-# skyblue, as geom_slice() draws its line and its band.
+# Colour means what it does in a geom_slice() plot: the colour variable's levels,
+# and nothing else. Every other surface is skyblue, told apart by its label.
 color_surfaces <- function(surfaces, spec, colors) {
-  palette <- if (!is.null(spec$pin)) {
-    levels <- levels(spec$colour$level)
-    discrete_colors(length(levels), colors)[match(vapply(surfaces, `[[`, "", "level"), levels)]
-  } else if (surfaces_carry_color(spec, surfaces) && (length(surfaces) > 1 || !is.null(colors))) {
-    discrete_colors(length(surfaces), colors)
-  } else {
-    rep(as_hex("skyblue"), length(surfaces))
-  }
-  Map(function(surface, color) c(surface, color = color), surfaces, palette)
-}
-
-# TRUE when the legend lists surfaces, rather than the points' levels.
-surfaces_in_legend <- function(spec, surfaces) {
-  is.null(spec$pin) && (length(surfaces) > 1 || !is.null(spec$band))
-}
-
-# TRUE when, besides, nothing else on the plot uses colour: it can then tell the
-# surfaces apart, and the points stay dark.
-surfaces_carry_color <- function(spec, surfaces) {
-  surfaces_in_legend(spec, surfaces) && is.null(spec$colour)
+  levels <- levels(spec$colour$level)
+  palette <- discrete_colors(length(levels), colors)
+  lapply(surfaces, function(surface) {
+    surface$color <- if (is.na(surface$level)) as_hex("skyblue") else palette[match(surface$level, levels)]
+    surface
+  })
 }
 
 surface_hover <- function(spec, heading) {
@@ -462,17 +440,16 @@ surface_hover <- function(spec, heading) {
          titles[3], ": %{z:.4~g}<extra></extra>")
 }
 
+darker <- function(color) {
+  grDevices::adjustcolor(color, red.f = 0.55, green.f = 0.55, blue.f = 0.55)
+}
+
 # The surfaces, and what surface_heights() gives each: an interval or a band is a
 # closed shape, its two sheets joined by a wall.
 add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
   x_axis <- spec$axes$x
   y_axis <- spec$axes$y
   band <- spec$band
-  sheet_names <- if (!is.null(band)) {
-    paste(band$var, "=", vapply(band$values, format_value, ""))
-  } else {
-    c("", if (interval != "none") paste(c("lower", "upper"), interval, "limit"))
-  }
   sheet_opacity <- if (!is.null(band)) {
     # You look through both sides of a band: together they are as solid as one
     # surface
@@ -481,47 +458,87 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
     # An interval is fainter than the prediction inside it
     c(opacity, opacity / 2.5, opacity / 2.5)
   }
+  limits <- if (interval != "none") paste(c("lower", "upper"), interval, "limit")
+  # What tells sheet j of a surface from the plot's other surfaces
+  chosen_at <- function(surface, j) {
+    if (is.null(band)) return(surface$chosen)
+    c(surface$chosen, setNames(list(band$values[j]), band$var))
+  }
 
+  labels <- list()
   for (i in seq_along(surfaces)) {
     surface <- surfaces[[i]]
     heights <- surface_heights(spec, surface, interval)
     sheets <- heights$sheets
     pinned <- !is.na(surface$level)
-    name <- escape_html(surface$name)
     group <- if (pinned) surface$level else paste("surface", i)
+    name <- if (pinned) escape_html(surface$level) else ""
     add_sheet <- function(plot, x, y, z, opacity, ...) {
       add_trace(plot, type = "surface", x = x_axis$show(x), y = y_axis$show(y), z = z,
                 opacity = opacity, colorscale = as_colorscale(surface$color),
-                showscale = FALSE, name = name, legendgroup = group, ...)
+                showscale = FALSE, name = name, legendgroup = group,
+                # The legend lists colour levels, and their points stand for them
+                showlegend = FALSE, ...)
     }
     for (j in seq_along(sheets)) {
-      heading <- c(escape_html(surface$label), sheet_names[j])
+      chosen <- chosen_at(surface, j)
+      label <- if (length(chosen) > 0) label_text(names(chosen), chosen, "variable")
+      heading <- c(if (pinned) surface$level, label, if (j > 1) limits[j - 1])
       plot <- add_sheet(
         plot, surface$x, surface$y, sheets[[j]], sheet_opacity[j],
-        # Points stand for a colour level in the legend; other surfaces stand
-        # for themselves
-        showlegend = j == 1 && surfaces_in_legend(spec, surfaces),
-        hovertemplate = surface_hover(spec, paste(heading[nzchar(heading)], collapse = ", "))
+        hovertemplate = surface_hover(spec, escape_html(paste(heading, collapse = ", ")))
       )
+      if (!is.null(label) && (j == 1 || !is.null(band))) {
+        # The right-hand corner of the opening view
+        at_x <- which.min(x_axis$show(surface$x))
+        at_y <- which.max(y_axis$show(surface$y))
+        labels[[length(labels) + 1]] <- data.frame(
+          x = x_axis$show(surface$x)[at_x], y = y_axis$show(surface$y)[at_y],
+          z = sheets[[j]][at_y, at_x], text = escape_html(label),
+          color = darker(surface$color), level = surface$level
+        )
+      }
     }
     if (length(sheets) > 1) {
       edges <- utils::tail(seq_along(sheets), 2)
       wall <- surface_wall(surface, sheets[[edges[1]]], sheets[[edges[2]]])
       plot <- add_sheet(plot, wall$x, wall$y, wall$z, sheet_opacity[edges[1]],
-                        showlegend = FALSE, hoverinfo = "skip",
+                        hoverinfo = "skip",
                         # Unshaded, or the sides look darker than the sheets
                         lighting = list(ambient = 1, diffuse = 0, specular = 0, fresnel = 0))
     }
     for (line in heights$lines) {
-      darker <- grDevices::adjustcolor(surface$color, red.f = 0.55, green.f = 0.55, blue.f = 0.55)
       plot <- add_trace(
         plot, type = "scatter3d", mode = "lines",
         x = x_axis$show(line$path$x), y = y_axis$show(line$path$y), z = line$z,
-        line = list(color = darker, width = 7),
+        line = list(color = darker(surface$color), width = 7),
         name = name, legendgroup = group, showlegend = FALSE,
         hovertemplate = surface_hover(
           spec, escape_html(paste("slice at", line$slice$var, "=", format_value(line$slice$value)))
         )
+      )
+    }
+  }
+  add_surface_labels(plot, do.call(rbind, labels))
+}
+
+# The values behind each surface, worded as geom_slice_text() words them and
+# written at its corner. Within a colour level the surfaces share that corner, so
+# the top label sits above it and the bottom one below, to keep them apart.
+add_surface_labels <- function(plot, labels) {
+  if (is.null(labels)) return(plot)
+  for (rows in split(labels, factor(labels$level, exclude = NULL))) {
+    place <- rep("middle right", nrow(rows))
+    place[which.min(rows$z)] <- "bottom right"
+    place[which.max(rows$z)] <- "top right"
+    # A trace each: plotly.js misplaces a pair of labels given two positions
+    for (i in seq_len(nrow(rows))) {
+      plot <- add_trace(
+        plot, type = "scatter3d", mode = "text",
+        x = rows$x[i], y = rows$y[i], z = rows$z[i], text = rows$text[i],
+        textposition = place[i], textfont = list(color = rows$color[i], size = 13),
+        name = "label", legendgroup = if (is.na(rows$level[i])) "labels" else rows$level[i],
+        showlegend = FALSE, hoverinfo = "skip"
       )
     }
   }
@@ -531,7 +548,7 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity) {
 # The data, one trace per colour level, and its residuals. Sharing the level's
 # legend group means a click on the legend hides a level's points and surface
 # together.
-add_points <- function(plot, spec, surfaces, colors, residuals) {
+add_points <- function(plot, spec, colors, residuals) {
   data <- spec$data
   points <- data.frame(x = spec$axes$x$show(data[[spec$axes$x$var]]),
                        y = spec$axes$y$show(data[[spec$axes$y$var]]),
@@ -549,7 +566,7 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
   dark <- "#444444"
   flat <- if (grouped) {
     discrete_colors(length(levels), colors)
-  } else if (surfaces_carry_color(spec, surfaces) || (is.null(spec$colour) && is.null(colors))) {
+  } else if (is.null(spec$colour) && is.null(colors)) {
     dark
   }
   by_level <- if (grouped) split(points, points$level) else list(points)
@@ -565,11 +582,7 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
     } else {
       list(size = 4, color = ~shade, showscale = TRUE,
            colorscale = as_colorscale(colors %||% c("#132B43", "#56B1F7")),
-           colorbar = c(list(title = spec$colour$title %||% spec$z_title),
-                        # Below the legend, which shares its side of the plot
-                        if (surfaces_in_legend(spec, surfaces)) {
-                          list(len = 0.75, y = 0, yanchor = "bottom")
-                        }))
+           colorbar = list(title = spec$colour$title %||% spec$z_title))
     }
     plot <- add_markers(
       plot, data = rows, x = ~x, y = ~y, z = ~z, text = ~name,
@@ -631,12 +644,13 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
 #'   `color = ~factor(cyl)`.
 #' @param predict_vars A named list of values at which to hold predictors that
 #'   aren't on an axis, such as `predict_vars = list(hp = 110)`. Several values
-#'   draw one surface per value, and several such variables are crossed.
+#'   draw one surface per value, labelled with it, and several such variables are
+#'   crossed.
 #' @param interval Draw an interval as a fainter closed shape around the surface:
 #'   `"none"` (default), `"confidence"` or `"prediction"`. Cannot be combined
 #'   with `band`.
 #' @param band Draw the reach of one predictor as a closed shape between the
-#'   surfaces at each end of its range. Takes the same values as in
+#'   surfaces at each end of its range, each labelled with its value. Takes the same values as in
 #'   [geom_slice()]. Raise `opacity` to 1 for a solid, which hides the points
 #'   inside it.
 #' @param slice A named list of values for the predictors on the axes, such as
@@ -728,10 +742,8 @@ scatter_3d <- function(model, n = 50, colors = NULL,
   surfaces <- color_surfaces(surfaces, spec, colors)
   plot <- plot_ly() |>
     add_surfaces(spec, surfaces, interval, opacity) |>
-    add_points(spec, surfaces, colors, residuals)
+    add_points(spec, colors, residuals)
 
-  # plotly hides a legend with one entry, which is all a lone band has
-  if (!is.null(spec$band)) plot <- layout(plot, showlegend = TRUE)
   title <- if (subtitle) surface_subtitle(spec)
   layout(
     plot,

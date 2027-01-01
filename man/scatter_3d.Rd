@@ -46,14 +46,15 @@ such as \code{x = ~log(disp)}.}
 
 \item{predict_vars}{A named list of values at which to hold predictors that
 aren't on an axis, such as \code{predict_vars = list(hp = 110)}. Several values
-draw one surface per value, and several such variables are crossed.}
+draw one surface per value, labelled with it, and several such variables are
+crossed.}
 
 \item{interval}{Draw an interval as a fainter closed shape around the surface:
 \code{"none"} (default), \code{"confidence"} or \code{"prediction"}. Cannot be combined
 with \code{band}.}
 
 \item{band}{Draw the reach of one predictor as a closed shape between the
-surfaces at each end of its range. Takes the same values as in
+surfaces at each end of its range, each labelled with its value. Takes the same values as in
 \code{\link[=geom_slice]{geom_slice()}}. Raise \code{opacity} to 1 for a solid, which hides the points
 inside it.}
 

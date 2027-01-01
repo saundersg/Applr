@@ -2709,28 +2709,6 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "scatter_3d_two_predictors/widget": {
-    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2027-01-01T10:08:43-0700",
-    "case": "scatter_3d_two_predictors",
-    "type": "plotly_3d",
-    "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
-    "fingerprint": "dae7e8387dee",
-    "parts": {
-      "figure": "084c22cb926c",
-      "presets": "4d0746003d0e",
-      "shell": "3634b05d2a92"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
   "single_predictor_line/plot": {
     "agent_note": "Demo: one predictor, skyblue line through the points, title, default theme.",
     "rejection_note": "",
@@ -2881,6 +2859,28 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "widget_scatter_3d/flat": {
+    "agent_note": "The plot that was scatter_3d_two_predictors/widget, moved here unchanged: a flat surface through the points. Unlike curved and twisted, it is the simplest case.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:19:23-0700",
+    "case": "widget_scatter_3d",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "dae7e8387dee",
+    "parts": {
+      "figure": "084c22cb926c",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "widget_scatter_3d/twisted": {
     "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
@@ -2904,17 +2904,21 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/band": {
-    "agent_note": "One closed skyblue shape with one legend entry and every point readable through it. Unlike interval, it has no surface inside: its two faces are the model at hp = 52 and 335.",
+    "agent_note": "Labels now say which side is which: hp 52 on top, 335 below. Only this output shows a closed shape between two held values.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T09:53:30-0700",
+    "when": "2027-01-01T11:19:26-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
-    "fingerprint": "f9e54db1b334",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "46ccae4c77fe",
     "parts": {
-      "figure": "91e1f28105d5",
+      "figure": "1051d0b02c58",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2922,17 +2926,43 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/held": {
-    "agent_note": "Unlike levels, the surfaces differ by a held value: two surfaces named hp = 100 and hp = 300 in the legend, points neutral grey.",
+    "agent_note": "Both surfaces are skyblue, as 2D lines are, and the corner labels tell hp 100 from 300 from every sampled angle. Unlike band, the gap is open.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-31T13:08:50-0700",
+    "when": "2027-01-01T11:19:29-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
-    "fingerprint": "c4034a9c9138",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "962c804013a2",
     "parts": {
-      "figure": "67966c07ac3c",
+      "figure": "a0407e655b2b",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/held_slices": {
+    "agent_note": "Four lines: qsec 16 and 20 on both surfaces, each pair in line from above. slice shows one line on one surface, so it can't catch a missing combination.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:19:32-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "5883a3c718cc",
+    "parts": {
+      "figure": "8f492a50291b",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2947,7 +2977,11 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "e7976bc868c5",
     "parts": {
       "figure": "5ff5816847ca",
@@ -2965,7 +2999,11 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "aa37b6b54c58",
     "parts": {
       "figure": "4eb82cfe625b",
@@ -2983,7 +3021,11 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "ad999cd3f6fa",
     "parts": {
       "figure": "2672743f34fb",
@@ -3001,7 +3043,11 @@
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "5c616566a56d",
     "parts": {
       "figure": "dc01f71768fd",

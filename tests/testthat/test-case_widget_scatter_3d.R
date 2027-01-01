@@ -1,15 +1,21 @@
 # CASE: widget_scatter_3d
 # GROUP: scatter_3d()
-# The 3D plots scatter_3d() makes of curved and twisted surfaces.
+# The 3D plots scatter_3d() makes of two predictors: flat, curved and twisted
+# surfaces.
 
 cameras <- list(
   default = list(eye = list(x = 1.25, y = 1.25, z = 1.25)),
   top = list(eye = list(x = 0, y = 0, z = 2.5)),
   side = list(eye = list(x = 2.5, y = 0, z = 0))
 )
+flat_model <- lm(mpg ~ wt + hp, data = mtcars)
+flat <- scatter_3d(flat_model, n = 20)
 curved <- scatter_3d(lm(mpg ~ wt + I(wt^2) + hp, mtcars), n = 25, colors = c("purple", "orange"))
 twisted <- scatter_3d(lm(Sepal.Length ~ Sepal.Width * Petal.Length, iris), n = 25)
 
+judged_output("flat", flat, states = cameras,
+              title = "Flat surface",
+              checks = "The surface passes through the middle of the points, and both are readable from every angle.")
 judged_output("curved", curved, states = cameras,
               title = "Curved surface",
               checks = "A squared term bends the surface, and the points show through it in the colours you chose.")
@@ -40,6 +46,12 @@ test_that("The twisted surface really is twisted, not flat.", {
   z <- unname(s$z)
   corners <- z[1, 1] + z[25, 25] - z[1, 25] - z[25, 1]
   expect_gt(abs(corners), 0.1)
+})
+
+test_that("The surface is the model's prediction at every pair of predictor values.", {
+  s <- surface_of(built_traces(flat))
+  expected <- outer(s$y, s$x, function(hp, wt) expected_line(flat_model, list(wt = wt, hp = hp)))
+  expect_equal(unname(s$z), expected)
 })
 
 test_that("The points are the model's own data.", {

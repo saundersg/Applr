@@ -21,11 +21,10 @@
         ]
       ],
       "frame": null,
-      "hovertemplate": "<b>hp = 52<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>",
+      "hovertemplate": "<b>hp: 52<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>",
       "legendgroup": "surface 1",
-      "name": "hp from 52 to 335",
       "opacity": 0.367544,
-      "showlegend": true,
+      "showlegend": false,
       "showscale": false,
       "type": "surface",
       "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
@@ -48,9 +47,8 @@
         ]
       ],
       "frame": null,
-      "hovertemplate": "<b>hp = 335<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>",
+      "hovertemplate": "<b>hp: 335<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>",
       "legendgroup": "surface 1",
-      "name": "hp from 52 to 335",
       "opacity": 0.367544,
       "showlegend": false,
       "showscale": false,
@@ -83,7 +81,6 @@
         "fresnel": 0,
         "specular": 0
       },
-      "name": "hp from 52 to 335",
       "opacity": 0.367544,
       "showlegend": false,
       "showscale": false,
@@ -100,15 +97,81 @@
         "color": "rgba(214,39,40,1)"
       },
       "frame": null,
-      "hovertemplate": ["<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
-      "legendgroup": "points",
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
       "line": {
         "color": "rgba(214,39,40,1)"
       },
       "marker": {
-        "color": "#444444",
+        "color": "rgba(214,39,40,1)",
         "line": {
           "color": "rgba(214,39,40,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "hp: 52",
+      "textfont": {
+        "color": "#4A7181FF",
+        "size": 13
+      },
+      "textposition": "top right",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 22.9,
+      "z": 38.1599
+    },
+    {
+      "error_x": {
+        "color": "rgba(148,103,189,1)"
+      },
+      "error_y": {
+        "color": "rgba(148,103,189,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(148,103,189,1)"
+      },
+      "marker": {
+        "color": "rgba(148,103,189,1)",
+        "line": {
+          "color": "rgba(148,103,189,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "hp: 335",
+      "textfont": {
+        "color": "#4A7181FF",
+        "size": 13
+      },
+      "textposition": "bottom right",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 22.9,
+      "z": 30.1959
+    },
+    {
+      "error_x": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "error_y": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "points",
+      "line": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "marker": {
+        "color": "#444444",
+        "line": {
+          "color": "rgba(140,86,75,1)"
         },
         "size": 4
       },
@@ -159,7 +222,7 @@
         "title": "mpg"
       }
     },
-    "showlegend": true,
+    "showlegend": false,
     "title": {
       "font": {
         "size": 13

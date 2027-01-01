@@ -12,6 +12,8 @@ slice_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
                          predict_vars = list(hp = 110), slice = list(qsec = 18))
 held_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
                         predict_vars = list(hp = c(100, 300)))
+held_slices_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
+                               predict_vars = list(hp = c(100, 300)), slice = list(qsec = c(16, 20)))
 interval_plot <- scatter_3d(curved, n = 15, interval = "prediction")
 band_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp")
 far_held <- lm(Sepal.Length ~ Sepal.Width + Petal.Width + Petal.Length + Species, iris)
@@ -22,16 +24,19 @@ judged_output("levels", levels_plot,
               checks = "Each species has its own surface in the colour of its points, stops where its data stops, and is joined to each point by a residual.")
 judged_output("held", held_plot,
               title = "One surface per held value",
-              checks = "Two values of a predictor that isn't on an axis draw two surfaces, told apart by the legend.")
+              checks = "Two values of a predictor that isn't on an axis draw two surfaces in one colour, told apart by a label at the corner, as geom_slice_text() labels lines.")
 judged_output("interval", interval_plot,
               title = "Prediction interval",
               checks = "A prediction interval is a fainter closed shape around the surface, with nearly every point inside it.")
 judged_output("band", band_plot,
               title = "Band",
-              checks = "A band is one closed shape in one colour, with one legend entry and the points visible inside it.")
+              checks = "A band is one closed shape in one colour, labelled at the corner so you can tell which value is the top and which the bottom.")
 judged_output("slice", slice_plot,
               title = "Slice line",
               checks = "The slice line lies on the surface at one value of qsec, from edge to edge.")
+judged_output("held_slices", held_slices_plot,
+              title = "Several slice lines on several surfaces",
+              checks = "Each value of `slice` draws a line on every surface, straight above one another.")
 judged_output("levels_held_at_overall_mean", far_held_plot,
               title = "Every level held at the overall mean",
               checks = "Petal.Length is held at its overall mean for every species, so the surfaces sit away from their own points: setosa's far above, virginica's below.")
@@ -110,14 +115,40 @@ test_that("The sides of an interval or a band run exactly from one sheet's edge 
   }
 })
 
-test_that("A band runs between the model at each end of its range, under one legend entry.", {
+# The labels from the lowest to the highest, and that each sits on a surface.
+labels_on <- function(widget) {
+  labels <- traces_of(widget, "scatter3d", "text")
+  at <- function(axis) vapply(labels, function(t) as.vector(t[[axis]]), if (axis == "text") "" else 0)
+  sheets <- Filter(function(s) !is.matrix(s$x), traces_of(widget, "surface"))
+  corners <- vapply(sheets, function(s) s$z[s$y == at("y")[1], s$x == at("x")[1]], 0)
+  expect_equal(at("z"), corners)
+  at("text")[order(at("z"))]
+}
+
+test_that("Several held values draw skyblue surfaces, each labelled at its own height.", {
+  s <- traces_of(held_plot, "surface")
+  expect_equal(unique(vapply(s, function(t) t$colorscale[[1]][[2]], "")), "#87CEEB")
+  expect_equal(labels_on(held_plot), c("hp: 300", "hp: 100"))
+})
+
+test_that("Several slice lines are the lines geom_slice() draws for the same values.", {
+  lines <- traces_of(held_slices_plot, "scatter3d", "lines")
+  flat <- slice_data(ggplot(mtcars, aes(wt, mpg)) +
+                       geom_slice(three, n = 15, predict_vars = list(hp = c(100, 300), qsec = c(16, 20))))
+  flat <- split(flat$y, flat$group)
+  expect_length(lines, 4)
+  for (line in lines) {
+    expect_true(any(vapply(flat, function(y) isTRUE(all.equal(y, as.vector(line$z))), NA)))
+  }
+  expect_length(unique(lapply(lines, function(t) as.vector(t$z))), 4)
+})
+
+test_that("A band runs between the model at each end of its range, each labelled with its value.", {
   s <- traces_of(band_plot, "surface")
   for (i in 1:2) {
     expect_equal(unname(s[[i]]$z), expected_surface(three, s[[i]], "wt", "qsec", list(hp = range(mtcars$hp)[i])))
   }
-  expect_equal(vapply(s, function(t) isTRUE(t$showlegend), NA), c(TRUE, FALSE, FALSE))
-  expect_equal(s[[1]]$name, "hp from 52 to 335")
-  expect_true(figure(band_plot)$layout$showlegend)
+  expect_equal(labels_on(band_plot), c("hp: 335", "hp: 52"))
 })
 
 test_that("A number the formula turns into levels, factor(cyl), gets a surface per level.", {

@@ -193,7 +193,7 @@ A registration gives:
 Registered: `static_plot`, `base_graphics`, `conditions`, `returned_text` and
 `plotly_3d`, with demo cases `single_predictor_line`, `base_slice_2d`,
 `condition_imputed_values`, `text_lm_equation_styles` and
-`scatter_3d_two_predictors`. `returned_text` is for strings a function
+`widget_scatter_3d`. `returned_text` is for strings a function
 returns (an equation, a subtitle, a label), judged for wording like
 condition text; a named vector shows several examples under `[name]`
 headers. The review page typesets any example that is a `$$...$$` equation
