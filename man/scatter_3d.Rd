@@ -28,7 +28,9 @@ predictors.}
 Larger values give a smoother surface and a larger plot.}
 
 \item{colors}{Character vector of colors. When the plot is coloured by groups,
-one per group; otherwise a gradient for the points, from low to high.}
+one per group; otherwise a gradient that shades the points from low to high,
+by the response unless \code{aes(color = )} says otherwise. By default the points
+are only shaded when \code{aes(color = )} is a continuous variable.}
 
 \item{mapping}{Aesthetics created with \code{\link[ggplot2:aes]{ggplot2::aes()}}: \code{x} and \code{y} choose the
 predictors on the axes, \code{color} groups or shades the points, and \code{z} is the

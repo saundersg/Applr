@@ -532,7 +532,7 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
   dark <- "#444444"
   flat <- if (grouped) {
     discrete_colors(length(levels), colors)
-  } else if (surfaces_carry_color(spec, surfaces)) {
+  } else if (surfaces_carry_color(spec, surfaces) || (is.null(spec$colour) && is.null(colors))) {
     dark
   }
   by_level <- if (grouped) split(points, points$level) else list(points)
@@ -542,11 +542,12 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
     # Shading goes through marker$colorscale, not plot_ly()'s `color`/`colors`:
     # those build a plot-level scale that plotly then tries to apply to every
     # trace, and plotly_build() warns when it reaches a surface.
+    # The default gradient is ggplot2's.
     marker <- if (!is.null(flat)) {
       list(size = 4, color = flat[i])
     } else {
       list(size = 4, color = ~shade, showscale = TRUE,
-           colorscale = as_colorscale(colors %||% c("blue", "yellow")),
+           colorscale = as_colorscale(colors %||% c("#132B43", "#56B1F7")),
            colorbar = c(list(title = spec$colour$title %||% spec$z_title),
                         # Below the legend, which shares its side of the plot
                         if (surfaces_in_legend(spec, surfaces)) {
@@ -602,7 +603,9 @@ add_points <- function(plot, spec, surfaces, colors, residuals) {
 #' @param n Number of grid points along each horizontal axis (default 50).
 #'   Larger values give a smoother surface and a larger plot.
 #' @param colors Character vector of colors. When the plot is coloured by groups,
-#'   one per group; otherwise a gradient for the points, from low to high.
+#'   one per group; otherwise a gradient that shades the points from low to high,
+#'   by the response unless `aes(color = )` says otherwise. By default the points
+#'   are only shaded when `aes(color = )` is a continuous variable.
 #' @param mapping Aesthetics created with [ggplot2::aes()]: `x` and `y` choose the
 #'   predictors on the axes, `color` groups or shades the points, and `z` is the
 #'   response. Each axis may be an expression of one variable, such as

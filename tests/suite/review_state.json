@@ -2048,10 +2048,10 @@
     "status": "Agent approved"
   },
   "look_exact_fit/scatter_3d": {
-    "agent_note": "Every point sits on the surface from the default and side views; only the surface colour, subtitle and view changed from the earlier version.",
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-31T13:08:49-0700",
+    "when": "2027-01-01T10:08:39-0700",
     "case": "look_exact_fit",
     "type": "plotly_3d",
     "view": "states",
@@ -2060,9 +2060,9 @@
       "front",
       "side"
     ],
-    "fingerprint": "fe17a1c462c5",
+    "fingerprint": "4c23fde39024",
     "parts": {
-      "figure": "3cae4171f3f4",
+      "figure": "a8062286f1a5",
       "presets": "ed823597472b",
       "shell": "3634b05d2a92"
     },
@@ -2694,10 +2694,10 @@
     "status": "Agent approved"
   },
   "scatter_3d_two_predictors/widget": {
-    "agent_note": "Flat surface runs through the middle of the points; the stray 'trace 0' legend entry is gone and the equation is above.",
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-31T13:08:49-0700",
+    "when": "2027-01-01T10:08:43-0700",
     "case": "scatter_3d_two_predictors",
     "type": "plotly_3d",
     "view": "states",
@@ -2706,9 +2706,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "a772512e0208",
+    "fingerprint": "dae7e8387dee",
     "parts": {
-      "figure": "56e9913cc386",
+      "figure": "084c22cb926c",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2851,11 +2851,7 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "76106bca190c",
     "parts": {
       "figure": "33f24ae55595",
@@ -2866,21 +2862,17 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d/twisted": {
-    "agent_note": "Opposite edges of the surface tilt differently, clearest from the side.",
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-31T13:08:49-0700",
+    "when": "2027-01-01T10:08:46-0700",
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
-    "fingerprint": "d9270a093f0e",
+    "states": ["default", "top", "side"],
+    "fingerprint": "7316e6416605",
     "parts": {
-      "figure": "1cb2fac5ff3a",
+      "figure": "b32ec22ef099",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2932,10 +2924,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/interval": {
-    "agent_note": "The interval's two edges are now joined at the sides into one faint shell, light enough to read the surface and points through it from every angle.",
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T09:53:28-0700",
+    "when": "2027-01-01T10:08:52-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -2944,9 +2936,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "aa58d0209675",
+    "fingerprint": "e7976bc868c5",
     "parts": {
-      "figure": "453e746b0c44",
+      "figure": "5ff5816847ca",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2998,10 +2990,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/slice": {
-    "agent_note": "The slice line lies on the twisted surface at qsec = 18 and runs from edge to edge; unlike held, it shows a cut through one surface.",
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T09:42:24-0700",
+    "when": "2027-01-01T10:08:49-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -3010,9 +3002,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "b5478e37bdbc",
+    "fingerprint": "5c616566a56d",
     "parts": {
-      "figure": "e19f0d1cec08",
+      "figure": "dc01f71768fd",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
