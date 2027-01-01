@@ -3107,11 +3107,7 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "d9ce10a86df1",
     "parts": {
       "figure": "02e2e057a8fa",
@@ -3129,11 +3125,7 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": [
-      "default",
-      "top",
-      "side"
-    ],
+    "states": ["default", "top", "side"],
     "fingerprint": "ce0725f6ae52",
     "parts": {
       "figure": "ca1c298ff9e6",

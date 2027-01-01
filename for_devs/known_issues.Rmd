@@ -57,3 +57,5 @@ output: html_document
 - ~~`geom_slice` used `names(model$model)` for variable handling~~ — now uses the formula + `get_all_vars()`, so `lm(y ~ I(x^2))` etc. resolve to raw variables.
 - ~~`detect_response_transform` vastly inferior to `get_inverse_function`~~ — `detect_response_transform` is gone; `geom_slice` now uses `get_inverse_function`.
 - ~~`SliceLayer` inherited from a Layer *instance*~~ — now a proper `Layer` subclass passed via `layer(layer_class = ...)` (the fix recommended in `ggplot_layer_internals.Rmd`), which is what made grouping and faceting work.
+
+- (noted 2027-01-01) **Line-end labels in `slice_2d()` can overlap** each other when lines end at nearly the same height, most often with `full_range = TRUE` and groups, and can cross points where a line stops mid-plot. `geom_slice_text()` does the same; neither moves labels apart.

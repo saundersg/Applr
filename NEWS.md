@@ -1,4 +1,4 @@
-# Applr (development version)
+# Applr 1.2.0
 
 ## New features
 
@@ -17,9 +17,8 @@
     * `labels` writes the held values at the end of each line, as
       `geom_slice_text()` does, and `legend` shows which color is which group.
       `labels = "value"` leaves out the predictor's name.
-    * Any `plot()` argument works, such as `pch`, `cex` or `las`.
-* `slice_2d()` accepts `main`, `sub`, `xlab`, `ylab`, `xlim`, `ylim` and `log`
-  for its plot.
+* `slice_2d()` passes any `plot()` argument on to its plot, such as `main`,
+  `xlim`, `log`, `pch` or `las`, and warns about arguments nothing uses.
 
 ## Changes to slice_2d() and add_slice_2d()
 
