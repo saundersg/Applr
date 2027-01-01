@@ -59,7 +59,9 @@ test_that("A model without an intercept shows none, terms R couldn't estimate ar
   expect_equal(lm_equation(lm(y ~ x, data.frame(x = 1:5, y = 2 * (1:5)))), "y = 0 + 2*x")
 })
 
-test_that("Known bug: a model with only an intercept ends in a stray \"+ *\".", {
-  # KNOWN BUG (for_devs/known_issues.Rmd): should be "mpg = 20.1".
-  expect_equal(lm_equation(lm(mpg ~ 1, mtcars)), "mpg = 20.1 + *")
+test_that("A model with only an intercept is just that number.", {
+  model <- lm(mpg ~ 1, mtcars)
+  expect_equal(lm_equation(model), "mpg = 20.1")
+  utils::capture.output(latex <- lm_latex(model))
+  expect_match(latex, "} = 20.1$$", fixed = TRUE)
 })

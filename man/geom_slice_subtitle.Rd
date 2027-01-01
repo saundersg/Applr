@@ -59,6 +59,12 @@ grouping aesthetic (the legend covers those), or pinned by faceting are
 left out. User-chosen \code{predict_vars} values and imputed defaults are
 treated the same — both are unlabeled held values. When nothing is held,
 the line is dropped entirely.
+
+Set the theme \emph{before} adding the subtitle if you change its font or text
+size, or anything that alters the plot's width, such as the legend's
+position. The text is wrapped and indented when it is added, so a theme that
+comes later can leave it misaligned or running off the plot:
+\code{... + theme(text = element_text(family = "mono")) + geom_slice_subtitle()}.
 }
 \examples{
 library(ggplot2)

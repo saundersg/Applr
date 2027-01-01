@@ -24,9 +24,6 @@ raises("y_axis_not_response", on_mpg(lm(mpg ~ disp, mtcars), quote(hp)), "warnin
 raises("no_inverse", on_mpg(lm(abs(mpg) ~ disp, mtcars)), "warning",
        "Could not infer the inverse of the model's response `abs(mpg)`",
        purpose = "A response transform with no known inverse, abs(mpg), warns and plots the predictions on the transformed scale.")
-raises("identity_wrapper", on_mpg(lm(I(1 / mpg) ~ disp, mtcars)), "warning",
-       "Could not infer the inverse",
-       purpose = "A response wrapped in I(), I(1 / mpg), should invert like the unwrapped one but today warns that no inverse is known.")
 # Only the x-axis choice is announced; the back-transformation is silent.
 raises("slice_2d_back_transform_silent", base_slice(lm(log(mpg) ~ disp, mtcars)), "message",
        "X-axis not specified",

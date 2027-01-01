@@ -16,8 +16,7 @@
 #      is not there. Lines break between terms only (annotation_line_parts()).
 #   3. Continuation lines have to hang under the right-hand side of the equal
 #      sign, or the equation stops reading as an equation. The indent is a
-#      measured width, and the run of spaces that produces it is assembled to
-#      match that width rather than counted out (pad_run()).
+#      measured width, matched to the nearest whole space (pad_run()).
 #   4. Some equations do not fit however they are broken: a single interaction
 #      term like `0.286*Sepal.Width:(Species="virginica")` can be wider than
 #      the whole subtitle, and the indent of point 3 makes that worse by
@@ -45,11 +44,8 @@
 # an off-screen pdf() sized like the real device, whose width `npc` and null
 # units then resolve against (as label_width_pt() does for slice labels).
 with_measuring_device <- function(expr) {
-  # dev.size() would open the default device when there is none — the very
-  # side effect this is avoiding. dev.cur() is 1 for the null device and opens
-  # nothing, so ask it first and fall back to R's own default size.
   old <- grDevices::dev.cur()
-  size <- if (old > 1L) grDevices::dev.size("in") else c(7, 7)
+  size <- current_device_size()
   grDevices::pdf(NULL, width = size[1], height = size[2])
   on.exit({
     grDevices::dev.off()
@@ -58,12 +54,20 @@ with_measuring_device <- function(expr) {
   force(expr)
 }
 
+# Width and height in inches of the device a plot would be drawn on now.
+# dev.size() alone would open the default device when there is none, a side
+# effect `+` must not have. dev.cur() is 1 for the null device and opens
+# nothing, so ask it first and fall back to R's own default size.
+current_device_size <- function() {
+  if (grDevices::dev.cur() > 1L) grDevices::dev.size("in") else c(7, 7)
+}
+
 # Width of each string in inches, as drawn in `gp`.
 #
 # stringWidth(), not the grobWidth() of a textGrob(): grid locks the device
 # while it measures a grob, and R 4.6 (to at least 4.6.2) leaves it locked if
-# an error escapes. pad_glyphs() catches such errors, and dev.off() would then
-# warn "Killing locked device".
+# an error escapes, as one can for a character the font can't encode. dev.off()
+# would then warn "Killing locked device".
 annotation_width <- function(strings, gp) {
   if (length(strings) == 0) return(numeric(0))
   grid::pushViewport(grid::viewport(gp = gp))
@@ -122,43 +126,16 @@ annotation_avail_width <- function(plot, element) {
 }
 
 
-# Space glyphs to build an indent from, widest first, keeping only those the
-# device draws at a width of their own. A regular space is coarse — a whole
-# space of slop at the end of an indent is visible next to an equal sign — and
-# the thin and hair spaces land much closer. Fonts that have no separate
-# glyphs for them report the width of a plain space instead; those are dropped
-# here, so the indent quietly degrades to whole spaces rather than emitting
-# characters the device would draw as a missing-glyph box. So are glyphs the
-# device cannot encode at all: pdf() in a single-byte encoding errors on them
-# (Linux, macOS) where Windows substitutes a plain space.
-pad_glyphs <- function(gp) {
-  candidates <- c(" ", "\u2002", "\u2009", "\u200a")
-  w <- vapply(candidates, function(s) {
-    tryCatch(annotation_width(s, gp), warning = function(w) NA_real_,
-             error = function(e) NA_real_)
-  }, numeric(1), USE.NAMES = FALSE)
-  keep <- !is.na(w) & w > 0 & !duplicated(round(w, 4))
-  list(glyph = candidates[keep], width = w[keep])
-}
-
-# A run of spaces as close to `target` inches wide as those glyphs allow:
-# greedy, widest first, then one more of the finest glyph when that lands
-# nearer than stopping short.
+# The run of ordinary spaces closest to `target` inches wide. It can miss by up
+# to half a space (about 1.5pt in the default 11pt subtitle), and by more on a
+# device whose text widths differ from pdf()'s, such as Windows' png().
+#
+# Unicode spaces of other widths (en, thin, hair) could close that gap, but were
+# tried and left out. R's default pdf() can't draw them: on Windows each comes
+# out as wide as an ordinary space, and the encoding used elsewhere gives
+# conversion warnings. See for_devs/known_issues.Rmd.
 pad_run <- function(target, gp) {
-  g <- pad_glyphs(gp)
-  ord <- order(g$width, decreasing = TRUE)
-  out <- character(0)
-  left <- target
-  for (k in ord) {
-    n <- floor(left / g$width[k])
-    if (n > 0) {
-      out <- c(out, strrep(g$glyph[k], n))
-      left <- left - n * g$width[k]
-    }
-  }
-  finest <- g$width[ord[length(ord)]]
-  if (left > finest / 2) out <- c(out, g$glyph[ord[length(ord)]])
-  paste(out, collapse = "")
+  strrep(" ", round(target / annotation_width(" ", gp)))
 }
 
 
@@ -193,7 +170,8 @@ annotation_line_parts <- function(line) {
   tokens <- if (grepl("; ", rest, fixed = TRUE)) {
     strsplit(gsub("; ", ";\v", rest, fixed = TRUE), "\v", fixed = TRUE)[[1]]
   } else {
-    strsplit(rest, " ", fixed = TRUE)[[1]]
+    # A lone "x2 = 2.51" stays in one piece: no break beside its equal sign.
+    strsplit(gsub("(?<! =) (?!= )", "\v", rest, perl = TRUE), "\v", fixed = TRUE)[[1]]
   }
   list(prefix = substr(line, 1, colon + 1), tokens = tokens)
 }

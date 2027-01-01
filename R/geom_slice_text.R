@@ -156,7 +156,7 @@ facet_col_count <- function(plot) {
 # plot: the true chrome is about 25pt with no legend and about 190pt with a
 # wide one, so 140 sits between them and is wrong either way.
 panel_width_guess <- function(plot) {
-  device_pt <- grDevices::dev.size("in")[1] * 72
+  device_pt <- current_device_size()[1] * 72
   max((device_pt - 140) / facet_col_count(plot), 100)
 }
 
@@ -199,7 +199,7 @@ panel_width_from_gtable <- function(gt, device_pt) {
 slice_text_probe <- function(plot) {
   probe <- tryCatch({
     old <- grDevices::dev.cur()
-    size <- grDevices::dev.size("in")
+    size <- current_device_size()
     grDevices::pdf(NULL, width = size[1], height = size[2])
     on.exit({
       grDevices::dev.off()

@@ -38,7 +38,7 @@
 #'
 #' @export
 scatter_3d <- function(model, n = 100, colors = c("blue", "yellow")) {
-  check_slice_model(model)
+  check_slice_model(model, fn = "scatter_3d")
 
   # Read the axes from the formula's raw variables, not model$model's columns:
   # for lm(z ~ x + I(x^2) + y) the frame has an "I(x^2)" column, which would be

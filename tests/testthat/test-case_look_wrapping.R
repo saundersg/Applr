@@ -47,8 +47,8 @@ lines_at <- function(..., plot = iris_plot) {
   added <- suppressWarnings(suppressMessages(plot + geom_slice_subtitle(...)))
   strsplit(subtitle_of(added), "\n", fixed = TRUE)[[1]]
 }
-# The spaces an indent is built from (pad_glyphs()).
-blank <- "^[ \u2002\u2009\u200a]+"
+# An indent is ordinary spaces only: pdf() can't draw narrower ones (pad_run()).
+blank <- "^ +"
 
 test_that("Every line fits its space on PDF plots 4 to 12 inches wide (PNGs can run slightly over: a known issue).", {
   # KNOWN ISSUE (for_devs/known_issues.Rmd): a Windows png() draws text wider
@@ -101,6 +101,14 @@ test_that("Text added with prepend doesn't move the indent away from the right-h
   }
 })
 
+test_that("A font that R's pdf() doesn't know still wraps with an indent, instead of stopping with an error.", {
+  # KNOWN ISSUE (for_devs/known_issues.Rmd): the indent is the wrong width for
+  # such a font, and R warns about the font once per measurement.
+  styled <- iris_plot + theme(text = element_text(family = "not a pdf font"))
+  subtitle <- suppressWarnings(suppressMessages(styled + geom_slice_subtitle(wrap = 6)))$labels$subtitle
+  expect_match(strsplit(subtitle, "\n", fixed = TRUE)[[1]][2], blank)
+})
+
 test_that("A style you name yourself is kept however narrow the plot, with no message about shortening.", {
   r <- conditions_of(function() iris_plot + geom_slice_subtitle(wrap = 3.5, style = "prettier"))
   expect_false(any(grepl("shortened", r$messages)))
@@ -138,8 +146,6 @@ test_that("wrap = FALSE leaves each item on one line.", {
   expect_equal(lines_at(wrap = FALSE), c(lm_equation(model), "held at: Sepal.Width = 3.057"))
 })
 
-test_that("Known issue: a single held value can split from its name on a very narrow plot.", {
-  # KNOWN ISSUE (for_devs/known_issues.Rmd): with one held value the line is
-  # broken at any space. When this fails, the pair stays together.
-  expect_equal(tail(lines_at(wrap = 1), 2), c("held at: Sepal.Width", "= 3.057"))
+test_that("A single held value stays with its name, however narrow the plot.", {
+  expect_equal(tail(lines_at(wrap = 1), 1), "held at: Sepal.Width = 3.057")
 })

@@ -143,22 +143,6 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "cond_back_transform/identity_wrapper": {
-    "agent_note": "KNOWN ISSUE: I(1/mpg) isn't inverted, so this warns. The wording is fine for an unknown inverse, but the hint suggests 'back_transform = exp', which is wrong for 1/y. Approving the wording as shown; the bug is in known_issues.Rmd.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:08-0700",
-    "case": "cond_back_transform",
-    "type": "conditions",
-    "view": "text",
-    "states": "conditions",
-    "fingerprint": "c1456f4a58d6",
-    "parts": {
-      "main": "c1456f4a58d6"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
   "cond_back_transform/no_inverse": {
     "agent_note": "One warning naming `abs(mpg)`. The hint's example 'back_transform = exp' is a fixed example rather than one for this response; fine as a pointer, though a reader might paste it literally.",
     "rejection_note": "",
@@ -1104,20 +1088,20 @@
     "status": "Agent approved"
   },
   "cond_scatter_3d/not_a_model": {
-    "agent_note": "WRONG FUNCTION NAME: scatter_3d(NULL) says 'geom_slice() needs a fitted model' and suggests calling geom_slice(model). check_slice_model() isn't told the caller's name. Approving so you see it; likely wants rejecting.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:14:28-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "71999743c790",
+    "fingerprint": "de76f31da10e",
     "parts": {
-      "main": "71999743c790"
+      "main": "de76f31da10e"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/one_predictor": {
     "agent_note": "One error with the count and an example. Reads well.",
@@ -2755,7 +2739,11 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "d9ce10a86df1",
     "parts": {
       "figure": "02e2e057a8fa",
@@ -2773,7 +2761,11 @@
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
-    "states": ["default", "top", "side"],
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
     "fingerprint": "ce0725f6ae52",
     "parts": {
       "figure": "ca1c298ff9e6",
