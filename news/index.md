@@ -1,5 +1,41 @@
 # Changelog
 
+## Applr 1.1.1
+
+### Bug fixes
+
+- [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md)
+  and
+  [`slice_2d()`](https://saundersg.github.io/Applr/reference/slice_2d.md)
+  back-transform a response wrapped in
+  [`I()`](https://rdrr.io/r/base/AsIs.html) or containing parentheses,
+  such as `lm(I(1 / mpg) ~ wt)`. A `box_cox(y, lambda)` response is
+  back-transformed along the whole line, not only at its first point.
+- [`lm_equation()`](https://saundersg.github.io/Applr/reference/lm_equation.md)
+  and
+  [`lm_latex()`](https://saundersg.github.io/Applr/reference/lm_latex.md)
+  write a model with only an intercept as `mpg = 20.1`, without a stray
+  `+ *`.
+- [`geom_slice_subtitle()`](https://saundersg.github.io/Applr/reference/geom_slice_subtitle.md)
+  and
+  [`geom_slice_caption()`](https://saundersg.github.io/Applr/reference/geom_slice_caption.md)
+  no longer stop with “argument is of length zero” when the theme uses a
+  font R’s [`pdf()`](https://rdrr.io/r/grDevices/pdf.html) doesn’t know,
+  and no longer split a single held value from its name.
+- [`geom_slice_text()`](https://saundersg.github.io/Applr/reference/geom_slice_text.md)
+  no longer opens a graphics device when none is open.
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
+  names itself, not
+  [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md),
+  when it is given something other than a model.
+
+### Documentation
+
+- The
+  [`geom_slice_subtitle()`](https://saundersg.github.io/Applr/reference/geom_slice_subtitle.md)
+  help page says to set the theme before adding the subtitle, since the
+  text is wrapped when it is added.
+
 ## Applr 1.1.0
 
 ### Changes to equations

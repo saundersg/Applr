@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Applr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,26 @@
       <small>Source: <a href="https://github.com/saundersg/Applr/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.1" id="applr-111">Applr 1.1.1<a class="anchor" aria-label="anchor" href="#applr-111"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-1-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-1"></a></h3>
+<ul><li>
+<code><a href="../reference/geom_slice.html">geom_slice()</a></code> and <code><a href="../reference/slice_2d.html">slice_2d()</a></code> back-transform a response wrapped in <code><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I()</a></code> or containing parentheses, such as <code>lm(I(1 / mpg) ~ wt)</code>. A <code>box_cox(y, lambda)</code> response is back-transformed along the whole line, not only at its first point.</li>
+<li>
+<code><a href="../reference/lm_equation.html">lm_equation()</a></code> and <code><a href="../reference/lm_latex.html">lm_latex()</a></code> write a model with only an intercept as <code>mpg = 20.1</code>, without a stray <code>+ *</code>.</li>
+<li>
+<code><a href="../reference/geom_slice_subtitle.html">geom_slice_subtitle()</a></code> and <code><a href="../reference/geom_slice_caption.html">geom_slice_caption()</a></code> no longer stop with “argument is of length zero” when the theme uses a font R’s <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> doesn’t know, and no longer split a single held value from its name.</li>
+<li>
+<code><a href="../reference/geom_slice_text.html">geom_slice_text()</a></code> no longer opens a graphics device when none is open.</li>
+<li>
+<code><a href="../reference/scatter_3d.html">scatter_3d()</a></code> names itself, not <code><a href="../reference/geom_slice.html">geom_slice()</a></code>, when it is given something other than a model.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-1-1-1">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-1-1"></a></h3>
+<ul><li>The <code><a href="../reference/geom_slice_subtitle.html">geom_slice_subtitle()</a></code> help page says to set the theme before adding the subtitle, since the text is wrapped when it is added.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="applr-110">Applr 1.1.0<a class="anchor" aria-label="anchor" href="#applr-110"></a></h2>
 <div class="section level3">

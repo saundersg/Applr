@@ -80,6 +80,13 @@ faceting are left out. User-chosen `predict_vars` values and imputed
 defaults are treated the same — both are unlabeled held values. When
 nothing is held, the line is dropped entirely.
 
+Set the theme *before* adding the subtitle if you change its font or
+text size, or anything that alters the plot's width, such as the
+legend's position. The text is wrapped and indented when it is added, so
+a theme that comes later can leave it misaligned or running off the
+plot:
+`... + theme(text = element_text(family = "mono")) + geom_slice_subtitle()`.
+
 ## See also
 
 [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md)
