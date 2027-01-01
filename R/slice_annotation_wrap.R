@@ -66,8 +66,8 @@ current_device_size <- function() {
 #
 # stringWidth(), not the grobWidth() of a textGrob(): grid locks the device
 # while it measures a grob, and R 4.6 (to at least 4.6.2) leaves it locked if
-# an error escapes. pad_glyphs() catches such errors, and dev.off() would then
-# warn "Killing locked device".
+# an error escapes, as one can for a character the font can't encode. dev.off()
+# would then warn "Killing locked device".
 annotation_width <- function(strings, gp) {
   if (length(strings) == 0) return(numeric(0))
   grid::pushViewport(grid::viewport(gp = gp))
