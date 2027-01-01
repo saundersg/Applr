@@ -1,7 +1,6 @@
-# Standard R CMD check across platforms, plus a job that runs the custom
-# tests/ suite from the source tree (the tarball check skips it because
-# the suite files in tests/ are .Rbuildignore'd — see
-# tests/testthat/test-suite.R).
+# Standard R CMD check across platforms, plus a job that runs the same cases
+# from the source tree with devtools::test(). Both run the expectations alone;
+# judged-outputs.yaml checks the judged outputs.
 # Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
 on:
   push:
@@ -71,5 +70,5 @@ jobs:
         with:
           extra-packages: any::devtools
 
-      - name: Run suite via testthat shim
+      - name: Run the cases
         run: Rscript -e 'devtools::test(stop_on_failure = TRUE)'
