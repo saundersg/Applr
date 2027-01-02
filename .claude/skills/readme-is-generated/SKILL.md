@@ -18,12 +18,23 @@ Instead:
 2. Re-render with:
 
    ```sh
-   Rscript -e "devtools::build_readme()"
+   lib=$(mktemp -d)
+   R CMD INSTALL --no-docs --no-test-load -l "$lib" .
+   R_LIBS="$lib" Rscript -e "rmarkdown::render('README.Rmd', output_options = list(html_preview = FALSE), quiet = TRUE)"
    ```
+
+   Run it in Git Bash, from the package root. It is what
+   `devtools::build_readme()` does, without the check for development packages
+   that stops that on the maintainer's machine.
 
    This regenerates `README.md` and all `man/figures/README-*.png` figures
    (takes ~1 minute; the two 3-D plotly snapshots need Chrome/Edge).
-3. Commit `README.Rmd`, `README.md`, and any changed figures together.
+3. Commit `README.Rmd`, `README.md`, and any changed figures together. Look at
+   a changed figure you didn't expect: it usually means the committed one was
+   stale, so commit the new one too.
+
+CI runs `Rscript scripts/check-readme.R`, which fails when the two files'
+prose or code differ.
 
 Prose-only changes still require the re-render — do not hand-copy the edit
 into `README.md`, even if it seems faster.
