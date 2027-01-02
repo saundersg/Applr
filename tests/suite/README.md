@@ -260,14 +260,15 @@ itself, a demo case, or a type.
 
 ## CI and the release check
 
-`.github/workflows/judged-outputs.yaml` runs `ci.R` on pushes to
-`main`, on Windows, macOS and Ubuntu. Each
+`.github/workflows/judged-outputs.yaml` runs `ci.R` on pull requests into
+`main`, on Ubuntu, and on pushes to `main`, on Windows, macOS and Ubuntu. Each
 runner installs `pins/versions.csv` (record it again with `pins/record.R`
 after updating packages locally, then re-run the suite). `ci.R` runs every
 case, fingerprints its outputs without writing the review state, and compares
 each with `review_state.json`. The fingerprints recorded on the maintainer's
 machine are authoritative on every platform (spec: *CI*). An output the state
-records but no case produced, or one that fails to serialise, stops the run.
+records but no case produced, or one that fails to serialise, stops the run. `suite.R prune` deletes the records
+of outputs that were renamed or removed (`prune_records()` in `store.R`).
 
 | Status on that platform | CI |
 |---|---|
