@@ -407,8 +407,8 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
   [`?add_slice_2d`](https://saundersg.github.io/Applr/reference/add_slice_2d.md)
   draw the same slices in base graphics.
 - [`?scatter_3d`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
-  (or `autoplot(model, type = "3d")`) shows a model with two numeric
-  predictors as an interactive 3-D surface.
+  (or `autoplot(model, type = "3d")`) shows a model with at least two
+  numeric predictors as an interactive 3-D surface.
 - [`?lm_equation`](https://saundersg.github.io/Applr/reference/lm_equation.md)
   and
   [`?lm_latex`](https://saundersg.github.io/Applr/reference/lm_latex.md)

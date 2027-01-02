@@ -15,7 +15,7 @@ more layers)."><meta property="og:image" content="https://saundersg.github.io/Ap
 
     <a class="navbar-brand me-2" href="../index.html">Applr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@ numeric predictor; an entry named <code>y</code> overrides the response axis.</p
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
 <dd><p><code>"2d"</code> (default) for a <code><a href="geom_slice.html">geom_slice()</a></code> ggplot, or <code>"3d"</code> for an
-interactive <code><a href="scatter_3d.html">scatter_3d()</a></code> surface (needs exactly two numeric predictors).</p></dd>
+interactive <code><a href="scatter_3d.html">scatter_3d()</a></code> surface (needs at least two numeric predictors).</p></dd>
 
 
 <dt id="arg-summary">summary<a class="anchor" aria-label="anchor" href="#arg-summary"></a></dt>
@@ -97,7 +97,7 @@ refit the model and inspect its coefficients from inside the same
 <dd><p>The ribbon drawn around the slice line, passed to
 <code><a href="geom_slice.html">geom_slice()</a></code>: <code>"confidence"</code> (default) for the mean's confidence
 interval, <code>"prediction"</code> for a single new observation's interval, or
-<code>"none"</code> for a bare line. Ignored when <code>type = "3d"</code>.</p></dd>
+<code>"none"</code> for a bare line. When <code>type = "3d"</code> the default is <code>"none"</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -113,9 +113,12 @@ through it, or — when <code>type = "3d"</code> — a plotly surface from <code
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Pass <code>type = "3d"</code> for a model with exactly two numeric predictors to get an
-interactive <code><a href="scatter_3d.html">scatter_3d()</a></code> surface instead of the 2-D slice; <code>...</code> is then
-forwarded to <code><a href="scatter_3d.html">scatter_3d()</a></code> (e.g. <code>n</code>, <code>colors</code>).</p>
+    <p>Pass <code>type = "3d"</code> for a model with at least two numeric predictors to get an
+interactive <code><a href="scatter_3d.html">scatter_3d()</a></code> surface instead of the 2-D slice. <code>predict_vars</code>,
+<code>interval</code>, <code>band</code>, <code>back_transform</code> and <code>full_range</code> mean the same in both,
+and <code>...</code> also takes <code><a href="scatter_3d.html">scatter_3d()</a></code>'s own arguments, such as <code>slice</code>. The
+response moves to the z-axis, so there <code>mapping = aes(x = , y = )</code> chooses two
+predictors.</p>
 <p>The model's <em>first numeric</em> predictor goes on the x-axis (override with
 <code>mapping = aes(x = ...)</code>) and the raw response variable goes on the y-axis.
 A predictor that groups into a few discrete lines rather than varying
@@ -203,6 +206,9 @@ slice-shaped; <code><a href="scatter_3d.html">scatter_3d()</a></code> for the in
 <span class="r-in"><span><span class="co"># An interactive 3-D surface for a model with two numeric predictors</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I</a></span><span class="op">(</span><span class="va">wt</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"3d"</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span>  <span class="co"># One surface per level, each with its confidence interval</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">model</span>, type <span class="op">=</span> <span class="st">"3d"</span>, interval <span class="op">=</span> <span class="st">"confidence"</span>, summary <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

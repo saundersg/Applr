@@ -3,7 +3,7 @@
 Applr is a small R package that makes it easy to visualize slices of
 higher-dimensional linear models and to present model equations clearly.
 It includes base R and ggplot2 helpers, plus an interactive 3D view for
-models with two predictors.
+models with at least two numeric predictors.
 
 ## Details
 
@@ -13,7 +13,7 @@ Core capabilities:
 
 - ggplot2 layer for plotting model slices across facets
 
-- Interactive 3D scatter with fitted surface (two predictors)
+- Interactive 3D scatter with fitted surface, intervals and slices
 
 - Quick text/LaTeX equations from lm() objects
 

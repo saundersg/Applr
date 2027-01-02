@@ -1,5 +1,48 @@
 # Changelog
 
+## Applr 1.3.0
+
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
+  now takes any model with at least two numeric predictors. Predictors
+  off the axes are held (`predict_vars`), drawn as one surface per level
+  (`color`), spanned (`band`), or imputed with a message, as in
+  [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md).
+  Choose variables with plotly-style formulas, such as
+  `scatter_3d(model, x = ~wt, y = ~hp, color = ~factor(cyl))`. New
+  arguments: `x`, `y`, `z`, `color`, `predict_vars`, `interval`, `band`,
+  `slice`, `slice_color`, `surface`, `shadow`, `shadow_on`, `label`,
+  `residuals`, `back_transform`, `full_range`, `opacity` and `subtitle`.
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)’s
+  points are plain by default, as in the 2D plots, instead of shaded
+  blue to yellow by the response. `colors` or a continuous `color`
+  shades them.
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
+  draws an interval or a band as a closed shape.
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
+  labels the surfaces of several held values, and the two sides of a
+  band, as
+  [`geom_slice_text()`](https://saundersg.github.io/Applr/reference/geom_slice_text.md)
+  labels lines. `label` chooses what is labelled; the rest is listed
+  above the plot.
+- `scatter_3d(slice = )` draws what
+  [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md)
+  does at that value: a line, or a sheet through an interval or band.
+  `slice_color` colours them.
+- `scatter_3d(shadow = )` casts the surfaces, slices or points onto the
+  walls and floor. A slice’s shadow on the wall is its
+  [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md)
+  plot.
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
+  also takes British and plural spellings of its arguments, such as
+  `colour` and `slices`.
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
+  back-transforms a transformed response, so the surface and the points
+  share a scale. Before, `lm(log(y) ~ ...)` drew them on different ones.
+- [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)’s
+  default grid is now 50 points per axis instead of 100.
+- `autoplot(type = "3d")` passes its `mapping` and `interval` on to
+  [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md).
+
 ## Applr 1.2.1
 
 No changes to how the package behaves.

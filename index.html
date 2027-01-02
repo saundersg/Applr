@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Visualize and Explain Linear Models">
-<meta name="description" content="Tools for visualizing and explaining linear models fit with lm(). Draws 2D slices of higher-dimensional models in base graphics and as a ggplot2 layer, offers an interactive plotly 3D scatter with a fitted surface for two-predictor models, and renders model equations as plain text or LaTeX.">
-<meta property="og:description" content="Tools for visualizing and explaining linear models fit with lm(). Draws 2D slices of higher-dimensional models in base graphics and as a ggplot2 layer, offers an interactive plotly 3D scatter with a fitted surface for two-predictor models, and renders model equations as plain text or LaTeX.">
+<meta name="description" content="Tools for visualizing and explaining linear models fit with lm(). Draws 2D slices of higher-dimensional models in base graphics and as a ggplot2 layer, offers an interactive plotly 3D scatter with a fitted surface for two numeric predictors, and renders model equations as plain text or LaTeX.">
+<meta property="og:description" content="Tools for visualizing and explaining linear models fit with lm(). Draws 2D slices of higher-dimensional models in base graphics and as a ggplot2 layer, offers an interactive plotly 3D scatter with a fitted surface for two numeric predictors, and renders model equations as plain text or LaTeX.">
 <meta property="og:image" content="https://saundersg.github.io/Applr/logo.svg">
 </head>
 <body>
@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">Applr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -137,9 +137,9 @@
 <div class="section level3">
 <h3 id="id_3d">3d<a class="anchor" aria-label="anchor" href="#id_3d"></a>
 </h3>
-<p><code>autoplot.lm</code> can also interactive 3d plotly plots using <code>type = "3d"</code>. Additional arguments pass to <code>scatter_3d</code>.</p>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> also draws interactive 3-D plots, using <code>type = "3d"</code>. <code><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes()</a></code> and <code>interval</code> work as they do in 2-D, and any other argument passes to <code><a href="reference/scatter_3d.html">scatter_3d()</a></code>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Two numeric predictors? Get the interactive 3-D surface instead</span></span>
+<code class="sourceCode R"><span><span class="co"># At least two numeric predictors? Get the interactive 3-D surface instead</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I</a></span><span class="op">(</span><span class="va">wt</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"3d"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-autoplot-3d-1.png" alt="Interactive 3-D scatter with the fitted regression surface (static snapshot)"></p>
 <p><em>(static snapshot — the real plot is interactive: drag to rotate, hover for values)</em></p>
@@ -420,11 +420,13 @@
 <h3 id="scatter_3d">
 <code>scatter_3d()</code><a class="anchor" aria-label="anchor" href="#scatter_3d"></a>
 </h3>
-<p>Create an interactive 3-D scatter plot with a fitted regression surface (models must have exactly two numeric predictors). Points are colored by the response along the <code>colors</code> gradient, and transformed terms such as <code>I(x^2)</code> graph over their raw predictors. It is also reachable as <code>autoplot(model, type = "3d")</code>.</p>
+<p>Create an interactive 3-D scatter plot with a fitted regression surface, for any model with at least two numeric predictors. Other predictors are held, as in <code><a href="reference/geom_slice.html">geom_slice()</a></code>, or drawn as one surface per level with <code>color</code>. Transformed terms such as <code>I(x^2)</code> graph over their raw predictors. It is also reachable as <code>autoplot(model, type = "3d")</code>.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">wt</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/AsIs.html" class="external-link">I</a></span><span class="op">(</span><span class="va">wt</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">+</span> <span class="va">hp</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/scatter_3d.html">scatter_3d</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-scatter-3d-1.png" alt="3-D scatter with fitted surface, points colored blue to yellow by mpg (static snapshot)"></p>
+<span></span>
+<span><span class="co"># `slice` draws the line geom_slice() would, where it sits on the surface</span></span>
+<span><span class="fu"><a href="reference/scatter_3d.html">scatter_3d</a></span><span class="op">(</span><span class="va">model</span>, interval <span class="op">=</span> <span class="st">"prediction"</span>, slice <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>hp <span class="op">=</span> <span class="fl">150</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-scatter-3d-1.png" alt="3-D scatter with fitted surface, a prediction interval, and the slice at hp = 150 (static snapshot)"></p>
 <p><em>(static snapshot — the real plot is interactive: drag to rotate, hover for values)</em></p>
 </div>
 <div class="section level3">

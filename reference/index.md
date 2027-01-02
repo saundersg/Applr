@@ -32,7 +32,7 @@ autoplot.
 ## 3-D view
 
 - [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
-  : Plot a 3D-graphable linear model
+  : Plot a linear model as an interactive 3D surface
 
 ## Equations and diagnostics
 

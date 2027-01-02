@@ -50,7 +50,7 @@ autoplot(
   [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md)
   ggplot, or `"3d"` for an interactive
   [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
-  surface (needs exactly two numeric predictors).
+  surface (needs at least two numeric predictors).
 
 - summary:
 
@@ -66,7 +66,7 @@ autoplot(
   [`geom_slice()`](https://saundersg.github.io/Applr/reference/geom_slice.md):
   `"confidence"` (default) for the mean's confidence interval,
   `"prediction"` for a single new observation's interval, or `"none"`
-  for a bare line. Ignored when `type = "3d"`.
+  for a bare line. When `type = "3d"` the default is `"none"`.
 
 - ...:
 
@@ -85,12 +85,15 @@ or — when `type = "3d"` — a plotly surface from
 
 ## Details
 
-Pass `type = "3d"` for a model with exactly two numeric predictors to
+Pass `type = "3d"` for a model with at least two numeric predictors to
 get an interactive
 [`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
-surface instead of the 2-D slice; `...` is then forwarded to
-[`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)
-(e.g. `n`, `colors`).
+surface instead of the 2-D slice. `predict_vars`, `interval`, `band`,
+`back_transform` and `full_range` mean the same in both, and `...` also
+takes
+[`scatter_3d()`](https://saundersg.github.io/Applr/reference/scatter_3d.md)'s
+own arguments, such as `slice`. The response moves to the z-axis, so
+there `mapping = aes(x = , y = )` chooses two predictors.
 
 The model's *first numeric* predictor goes on the x-axis (override with
 `mapping = aes(x = ...)`) and the raw response variable goes on the
@@ -186,5 +189,8 @@ autoplot(lm(log(mpg) ~ disp + hp, data = mtcars), summary = FALSE)
 # An interactive 3-D surface for a model with two numeric predictors
 if (interactive()) {
   autoplot(lm(mpg ~ wt + I(wt^2) + hp, data = mtcars), type = "3d")
+
+  # One surface per level, each with its confidence interval
+  autoplot(model, type = "3d", interval = "confidence", summary = FALSE)
 }
 ```
