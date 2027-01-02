@@ -1,0 +1,789 @@
+--- figure
+{
+  "config": {
+    "modeBarButtonsToAdd": ["hoverclosest", "hovercompare"],
+    "showSendToCloud": false
+  },
+  "data": [
+    {
+      "error_x": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "error_y": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "marker": {
+        "color": "rgba(31,119,180,1)",
+        "line": {
+          "color": "rgba(31,119,180,1)"
+        }
+      },
+      "mode": "text",
+      "name": "",
+      "showlegend": false,
+      "text": ["", ""],
+      "type": "scatter3d",
+      "x": [1.513, 5.424],
+      "y": [4, 8],
+      "z": [9.68511, 30.8905]
+    },
+    {
+      "error_x": {
+        "color": "rgba(255,127,14,1)"
+      },
+      "error_y": {
+        "color": "rgba(255,127,14,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "rgba(255,127,14,1)"
+      },
+      "marker": {
+        "color": "rgba(255,127,14,1)",
+        "line": {
+          "color": "rgba(255,127,14,1)"
+        }
+      },
+      "mode": "text",
+      "name": "",
+      "showlegend": false,
+      "text": ["", ""],
+      "type": "scatter3d",
+      "x": [1.513, 5.424],
+      "y": [4, 8],
+      "z": [2.43104, 28.4403]
+    },
+    {
+      "error_x": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "error_y": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "marker": {
+        "color": "rgba(44,160,44,1)",
+        "line": {
+          "color": "rgba(44,160,44,1)"
+        }
+      },
+      "mode": "text",
+      "name": "",
+      "showlegend": false,
+      "text": ["", ""],
+      "type": "scatter3d",
+      "x": [1.513, 5.424],
+      "y": [4, 8],
+      "z": [14.2626, 33.3406]
+    },
+    {
+      "error_x": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "error_y": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "marker": {
+        "color": "rgba(214,39,40,1)",
+        "line": {
+          "color": "rgba(214,39,40,1)"
+        }
+      },
+      "mode": "text",
+      "name": "",
+      "showlegend": false,
+      "text": ["", ""],
+      "type": "scatter3d",
+      "x": [1.513, 5.424],
+      "y": [4, 8],
+      "z": [2.43104, 33.3406]
+    },
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#F8766D"
+        ],
+        [
+          1,
+          "#F8766D"
+        ]
+      ],
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "surface 1",
+      "lighting": {
+        "ambient": 1,
+        "diffuse": 0,
+        "fresnel": 0,
+        "specular": 0
+      },
+      "opacity": 0.7,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.513, 1.79236, 1.79236, 2.07171, 2.07171, 2.35107, 2.35107, 2.63043, 2.63043, 2.90979, 2.90979, 3.18914, 3.18914, 3.4685, 3.4685, 3.74786, 3.74786, 4.02721, 4.02721, 4.30657, 4.30657, 4.58593, 4.58593, 4.86529, 4.86529, 5.14464, 5.14464, 5.424, 5.424],
+      "y": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+      "z": [28.4403, 33.3406, 27.4302, 31.3214, 26.3052, 29.417, 24.9645, 27.7284, 23.331, 26.3326, 21.4601, 25.1741, 19.4577, 24.1473, 17.3893, 23.1863, 15.2863, 22.2599, 13.1636, 21.3533, 11.0287, 20.4588, 8.886, 19.5722, 6.73786, 18.691, 4.58587, 17.8137, 2.43104, 16.9392]
+    },
+    {
+      "error_x": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "error_y": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#632F2B",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(140,86,75,1)",
+        "line": {
+          "color": "rgba(140,86,75,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+      "z": [30.8905, 29.3758, 27.8611, 26.3465, 24.8318, 23.3171, 21.8025, 20.2878, 18.7731, 17.2585, 15.7438, 14.2291, 12.7144, 11.1998, 9.68511]
+    },
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#F8766D"
+        ],
+        [
+          1,
+          "#F8766D"
+        ]
+      ],
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "surface 1",
+      "lighting": {
+        "ambient": 1,
+        "diffuse": 0,
+        "fresnel": 0,
+        "specular": 0
+      },
+      "name": "shadow",
+      "opacity": 0.21,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.513, 1.79236, 1.79236, 2.07171, 2.07171, 2.35107, 2.35107, 2.63043, 2.63043, 2.90979, 2.90979, 3.18914, 3.18914, 3.4685, 3.4685, 3.74786, 3.74786, 4.02721, 4.02721, 4.30657, 4.30657, 4.58593, 4.58593, 4.86529, 4.86529, 5.14464, 5.14464, 5.424, 5.424],
+      "y": [3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835],
+      "z": [28.4403, 33.3406, 27.4302, 31.3214, 26.3052, 29.417, 24.9645, 27.7284, 23.331, 26.3326, 21.4601, 25.1741, 19.4577, 24.1473, 17.3893, 23.1863, 15.2863, 22.2599, 13.1636, 21.3533, 11.0287, 20.4588, 8.886, 19.5722, 6.73786, 18.691, 4.58587, 17.8137, 2.43104, 16.9392]
+    },
+    {
+      "error_x": {
+        "color": "rgba(127,127,127,1)"
+      },
+      "error_y": {
+        "color": "rgba(127,127,127,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#632F2B",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(127,127,127,1)",
+        "line": {
+          "color": "rgba(127,127,127,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "shadow",
+      "opacity": 0.3,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835, 3.8835],
+      "z": [30.8905, 29.3758, 27.8611, 26.3465, 24.8318, 23.3171, 21.8025, 20.2878, 18.7731, 17.2585, 15.7438, 14.2291, 12.7144, 11.1998, 9.68511]
+    },
+    {
+      "error_x": {
+        "color": "rgba(188,189,34,1)"
+      },
+      "error_y": {
+        "color": "rgba(188,189,34,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#F8766D",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(188,189,34,1)",
+        "line": {
+          "color": "rgba(188,189,34,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "shadow",
+      "opacity": 0.3,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 5.424],
+      "y": [4, 4],
+      "z": [1.58138, 1.58138]
+    },
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#00BA38"
+        ],
+        [
+          1,
+          "#00BA38"
+        ]
+      ],
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "surface 1",
+      "lighting": {
+        "ambient": 1,
+        "diffuse": 0,
+        "fresnel": 0,
+        "specular": 0
+      },
+      "opacity": 0.7,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.513, 1.79236, 1.79236, 2.07171, 2.07171, 2.35107, 2.35107, 2.63043, 2.63043, 2.90979, 2.90979, 3.18914, 3.18914, 3.4685, 3.4685, 3.74786, 3.74786, 4.02721, 4.02721, 4.30657, 4.30657, 4.58593, 4.58593, 4.86529, 4.86529, 5.14464, 5.14464, 5.424, 5.424],
+      "y": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+      "z": [23.2525, 28.2079, 22.5499, 26.7846, 21.819, 25.3894, 21.0411, 24.0413, 20.1847, 22.7717, 19.2087, 21.6218, 18.0881, 20.6163, 16.8402, 19.7382, 15.5054, 18.9469, 14.1182, 18.2082, 12.6996, 17.5007, 11.2618, 16.8125, 9.8115, 16.1368, 8.35281, 15.4695, 6.88826, 14.808]
+    },
+    {
+      "error_x": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "error_y": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#004A16",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(31,119,180,1)",
+        "line": {
+          "color": "rgba(31,119,180,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+      "z": [25.7302, 24.6672, 23.6042, 22.5412, 21.4782, 20.4152, 19.3522, 18.2892, 17.2262, 16.1632, 15.1002, 14.0372, 12.9742, 11.9111, 10.8481]
+    },
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#00BA38"
+        ],
+        [
+          1,
+          "#00BA38"
+        ]
+      ],
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "surface 1",
+      "lighting": {
+        "ambient": 1,
+        "diffuse": 0,
+        "fresnel": 0,
+        "specular": 0
+      },
+      "name": "shadow",
+      "opacity": 0.21,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.513, 1.79236, 1.79236, 2.07171, 2.07171, 2.35107, 2.35107, 2.63043, 2.63043, 2.90979, 2.90979, 3.18914, 3.18914, 3.4685, 3.4685, 3.74786, 3.74786, 4.02721, 4.02721, 4.30657, 4.30657, 4.58593, 4.58593, 4.86529, 4.86529, 5.14464, 5.14464, 5.424, 5.424],
+      "y": [3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005],
+      "z": [23.2525, 28.2079, 22.5499, 26.7846, 21.819, 25.3894, 21.0411, 24.0413, 20.1847, 22.7717, 19.2087, 21.6218, 18.0881, 20.6163, 16.8402, 19.7382, 15.5054, 18.9469, 14.1182, 18.2082, 12.6996, 17.5007, 11.2618, 16.8125, 9.8115, 16.1368, 8.35281, 15.4695, 6.88826, 14.808]
+    },
+    {
+      "error_x": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "error_y": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#004A16",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(44,160,44,1)",
+        "line": {
+          "color": "rgba(44,160,44,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "shadow",
+      "opacity": 0.3,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005, 3.9005],
+      "z": [25.7302, 24.6672, 23.6042, 22.5412, 21.4782, 20.4152, 19.3522, 18.2892, 17.2262, 16.1632, 15.1002, 14.0372, 12.9742, 11.9111, 10.8481]
+    },
+    {
+      "error_x": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "error_y": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#00BA38",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(214,39,40,1)",
+        "line": {
+          "color": "rgba(214,39,40,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "shadow",
+      "opacity": 0.3,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 5.424],
+      "y": [6, 6],
+      "z": [1.71512, 1.71512]
+    },
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#619CFF"
+        ],
+        [
+          1,
+          "#619CFF"
+        ]
+      ],
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "surface 1",
+      "lighting": {
+        "ambient": 1,
+        "diffuse": 0,
+        "fresnel": 0,
+        "specular": 0
+      },
+      "opacity": 0.7,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.513, 1.79236, 1.79236, 2.07171, 2.07171, 2.35107, 2.35107, 2.63043, 2.63043, 2.90979, 2.90979, 3.18914, 3.18914, 3.4685, 3.4685, 3.74786, 3.74786, 4.02721, 4.02721, 4.30657, 4.30657, 4.58593, 4.58593, 4.86529, 4.86529, 5.14464, 5.14464, 5.424, 5.424],
+      "y": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+      "z": [16.3853, 24.7548, 16.2125, 23.7048, 16.0334, 22.6613, 15.845, 21.627, 15.6426, 20.6067, 15.418, 19.6085, 15.1565, 18.6474, 14.831, 17.7502, 14.3982, 16.9603, 13.8114, 16.3244, 13.0625, 15.8506, 12.1914, 15.499, 11.2454, 15.2223, 10.2562, 14.9888, 9.24128, 14.7811]
+    },
+    {
+      "error_x": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "error_y": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#263E66",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(140,86,75,1)",
+        "line": {
+          "color": "rgba(140,86,75,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+      "z": [20.57, 19.9587, 19.3473, 18.736, 18.1246, 17.5133, 16.9019, 16.2906, 15.6792, 15.0679, 14.4566, 13.8452, 13.2339, 12.6225, 12.0112]
+    },
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#619CFF"
+        ],
+        [
+          1,
+          "#619CFF"
+        ]
+      ],
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "surface 1",
+      "lighting": {
+        "ambient": 1,
+        "diffuse": 0,
+        "fresnel": 0,
+        "specular": 0
+      },
+      "name": "shadow",
+      "opacity": 0.21,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.513, 1.79236, 1.79236, 2.07171, 2.07171, 2.35107, 2.35107, 2.63043, 2.63043, 2.90979, 2.90979, 3.18914, 3.18914, 3.4685, 3.4685, 3.74786, 3.74786, 4.02721, 4.02721, 4.30657, 4.30657, 4.58593, 4.58593, 4.86529, 4.86529, 5.14464, 5.14464, 5.424, 5.424],
+      "y": [3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175],
+      "z": [16.3853, 24.7548, 16.2125, 23.7048, 16.0334, 22.6613, 15.845, 21.627, 15.6426, 20.6067, 15.418, 19.6085, 15.1565, 18.6474, 14.831, 17.7502, 14.3982, 16.9603, 13.8114, 16.3244, 13.0625, 15.8506, 12.1914, 15.499, 11.2454, 15.2223, 10.2562, 14.9888, 9.24128, 14.7811]
+    },
+    {
+      "error_x": {
+        "color": "rgba(127,127,127,1)"
+      },
+      "error_y": {
+        "color": "rgba(127,127,127,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#263E66",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(127,127,127,1)",
+        "line": {
+          "color": "rgba(127,127,127,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "shadow",
+      "opacity": 0.3,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175, 3.9175],
+      "z": [20.57, 19.9587, 19.3473, 18.736, 18.1246, 17.5133, 16.9019, 16.2906, 15.6792, 15.0679, 14.4566, 13.8452, 13.2339, 12.6225, 12.0112]
+    },
+    {
+      "error_x": {
+        "color": "rgba(188,189,34,1)"
+      },
+      "error_y": {
+        "color": "rgba(188,189,34,1)"
+      },
+      "frame": null,
+      "hoverinfo": ["skip", "skip"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#619CFF",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(188,189,34,1)",
+        "line": {
+          "color": "rgba(188,189,34,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "shadow",
+      "opacity": 0.3,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 5.424],
+      "y": [8, 8],
+      "z": [1.84886, 1.84886]
+    },
+    {
+      "error_x": {
+        "color": "rgba(23,190,207,1)"
+      },
+      "error_y": {
+        "color": "rgba(23,190,207,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(23,190,207,1)"
+      },
+      "marker": {
+        "color": "rgba(23,190,207,1)",
+        "line": {
+          "color": "rgba(23,190,207,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "cyl: 4",
+      "textfont": {
+        "color": "#F8766D",
+        "size": 13
+      },
+      "textposition": "middle right",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 4,
+      "z": 30.8905
+    },
+    {
+      "error_x": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "error_y": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "marker": {
+        "color": "rgba(31,119,180,1)",
+        "line": {
+          "color": "rgba(31,119,180,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "cyl: 6",
+      "textfont": {
+        "color": "#00BA38",
+        "size": 13
+      },
+      "textposition": "middle right",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 6,
+      "z": 25.7302
+    },
+    {
+      "error_x": {
+        "color": "rgba(255,127,14,1)"
+      },
+      "error_y": {
+        "color": "rgba(255,127,14,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(255,127,14,1)"
+      },
+      "marker": {
+        "color": "rgba(255,127,14,1)",
+        "line": {
+          "color": "rgba(255,127,14,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "cyl: 8",
+      "textfont": {
+        "color": "#619CFF",
+        "size": 13
+      },
+      "textposition": "middle right",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 8,
+      "z": 20.57
+    },
+    {
+      "error_x": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "error_y": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "points",
+      "line": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "marker": {
+        "color": "#444444",
+        "line": {
+          "color": "rgba(44,160,44,1)"
+        },
+        "size": 4
+      },
+      "mode": "markers",
+      "name": "points",
+      "showlegend": false,
+      "text": ["Mazda RX4", "Mazda RX4 Wag", "Datsun 710", "Hornet 4 Drive", "Hornet Sportabout", "Valiant", "Duster 360", "Merc 240D", "Merc 230", "Merc 280", "Merc 280C", "Merc 450SE", "Merc 450SL", "Merc 450SLC", "Cadillac Fleetwood", "Lincoln Continental", "Chrysler Imperial", "Fiat 128", "Honda Civic", "Toyota Corolla", "Toyota Corona", "Dodge Challenger", "AMC Javelin", "Camaro Z28", "Pontiac Firebird", "Fiat X1-9", "Porsche 914-2", "Lotus Europa", "Ford Pantera L", "Ferrari Dino", "Maserati Bora", "Volvo 142E"],
+      "type": "scatter3d",
+      "x": [2.62, 2.875, 2.32, 3.215, 3.44, 3.46, 3.57, 3.19, 3.15, 3.44, 3.44, 4.07, 3.73, 3.78, 5.25, 5.424, 5.345, 2.2, 1.615, 1.835, 2.465, 3.52, 3.435, 3.84, 3.845, 1.935, 2.14, 1.513, 3.17, 2.77, 3.57, 2.78],
+      "y": [6, 6, 4, 6, 8, 6, 8, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 8, 8, 8, 8, 4, 4, 4, 8, 6, 8, 4],
+      "z": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  ],
+  "layout": {
+    "hovermode": "closest",
+    "legend": {
+      "title": {
+        "text": ""
+      }
+    },
+    "margin": {
+      "b": 40,
+      "l": 60,
+      "r": 10,
+      "t": 37
+    },
+    "scene": {
+      "aspectmode": "cube",
+      "camera": {
+        "center": {
+          "x": 0,
+          "y": 0,
+          "z": -0.1
+        },
+        "eye": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.1
+        }
+      },
+      "xaxis": {
+        "range": [1.39078, 5.54622],
+        "title": "wt"
+      },
+      "yaxis": {
+        "range": [3.875, 8.125],
+        "title": "cyl"
+      },
+      "zaxis": {
+        "range": [1.44763, 34.8834],
+        "title": "mpg"
+      }
+    },
+    "showlegend": false,
+    "title": {
+      "font": {
+        "size": 13
+      },
+      "text": "mpg = 54.3 - 8.66*wt - 3.8*cyl + 0.808*wt:cyl",
+      "x": 0.02,
+      "xanchor": "left",
+      "y": 0.98,
+      "yanchor": "top"
+    }
+  }
+}
+--- presets
+{
+  "default": {
+    "eye": {
+      "x": 1.25,
+      "y": 1.25,
+      "z": 1.25
+    }
+  },
+  "side": {
+    "eye": {
+      "x": 2.5,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "top": {
+    "eye": {
+      "x": 0,
+      "y": 0,
+      "z": 2.5
+    }
+  }
+}
+--- shell
+crosstalk 1.2.2
+htmlwidgets 1.6.4
+jquery 3.5.1
+plotly-binding 4.12.1
+plotly-htmlwidgets-css 2.25.2
+plotly-main 2.25.2
+typedarray 0.1

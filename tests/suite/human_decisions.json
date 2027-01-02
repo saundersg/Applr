@@ -712,5 +712,89 @@
     "decision": "approve",
     "note": "",
     "when": "2027-01-01T12:01:09-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/band",
+    "fingerprint": "3332f4d9d7e6",
+    "decision": "reject",
+    "note": "Result looks great, but do.call and modifyList is certainly not what the average user would use to build the plot. Is there a valid reason for it?",
+    "when": "2027-01-01T22:43:21-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/slice_color",
+    "fingerprint": "2ce911f75be5",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:47:52-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/interval_slice",
+    "fingerprint": "67939a5edf14",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:49:05-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/slice",
+    "fingerprint": "059bbea1a647",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:49:54-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held_slices",
+    "fingerprint": "75327e5dec38",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:50:16-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/hidden_surface",
+    "fingerprint": "a791769f6c60",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:50:55-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/shadow_levels",
+    "fingerprint": "a23030ea020a",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:51:54-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/both_axes",
+    "fingerprint": "140123694433",
+    "decision": "reject",
+    "note": "Might impact a few tests - labeling the top corner makes sense for bands, but when there is an interval, it makes more sense to label by the line end (ie midline or prediction line). Make that edit and resubmit.",
+    "when": "2027-01-01T22:59:51-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/shadow",
+    "fingerprint": "2f4f7e3172a1",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:00:29-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/band",
+    "fingerprint": "3332f4d9d7e6",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:00:59-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/both_axes",
+    "fingerprint": "da1648378e76",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:05:35-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/slice_color",
+    "fingerprint": "35c68651c86b",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:05:50-0700"
   }
 ]
