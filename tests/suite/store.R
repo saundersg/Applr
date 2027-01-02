@@ -32,7 +32,16 @@ read_state <- function(paths) {
 write_state <- function(state, paths) {
   dir.create(dirname(paths$state), showWarnings = FALSE, recursive = TRUE)
   state <- state[order(names(state))]
-  jsonlite::write_json(state, paths$state, pretty = TRUE, auto_unbox = TRUE)
+  # Read back, `states` is a list, which would be laid out differently
+  state <- lapply(state, function(r) { r$states <- unlist(r$states); r })
+  write_lf(jsonlite::toJSON(state, pretty = TRUE, auto_unbox = TRUE), paths$state)
+}
+
+# Writes LF line endings on every platform, as .gitattributes checks files out.
+write_lf <- function(lines, path) {
+  con <- file(path, "wb")
+  on.exit(close(con))
+  writeLines(lines, con, useBytes = TRUE)
 }
 
 read_decisions <- function(paths) {
@@ -66,7 +75,7 @@ review_records <- function(paths = suite_paths()) {
 
 write_form <- function(dir, id, form) {
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
-  writeLines(form, file.path(dir, paste0(file_id(id), ".txt")), useBytes = TRUE)
+  write_lf(form, file.path(dir, paste0(file_id(id), ".txt")))
 }
 
 # Runs one case file under testthat. Returns whether every expectation
@@ -208,7 +217,7 @@ diff_output <- function(id, paths = suite_paths()) {
   before <- file.path(paths$approved, paste0(file_id(id), ".txt"))
   if (!file.exists(now)) stop("No such judged output: ", id, call. = FALSE)
   if (!file.exists(before)) return(c("(no approved version yet)", readLines(now)))
-  out <- suppressWarnings(system2("git", c("diff", "--no-index", "--no-color", "--",
+  out <- suppressWarnings(system2("git", c("diff", "--no-index", "--no-color", "--ignore-cr-at-eol", "--",
                                            shQuote(before), shQuote(now)),
                                   stdout = TRUE, stderr = TRUE))
   if (length(out) == 0) "(identical to last approved version)" else out
@@ -237,6 +246,72 @@ agent_decide <- function(id, decision = c("approve", "reject"), note, paths = su
   state[[id]] <- rec
   write_state(state, paths)
   invisible(rec)
+}
+
+# Redraws the views of every inbox output of the named cases, or of all,
+# whatever its review status, for a folder that never drew them or whose
+# pictures a merge left behind. Writes only views. An output whose fingerprint
+# isn't the recorded one is skipped, so a picture always matches the status
+# shown beside it. Returns one result per output.
+draw_views <- function(dir = "tests/testthat", paths = suite_paths(), cases = NULL) {
+  state <- read_state(paths)
+  inbox <- Filter(function(rec) output_type(rec$type)$inbox, state)
+  files <- case_files(dir, cases)
+  report <- list()
+  for (file in files[case_name(files) %in% sub("/.*", "", names(inbox))]) {
+    r <- run_case_file(file)
+    if (!r$passed) report[[r$case]] <- "skipped: its expectations fail"
+    for (id in if (r$passed) names(r$outputs)) {
+      if (!is.null(state[[id]]) && is.null(inbox[[id]])) next
+      report[[id]] <- tryCatch({
+        drawn <- serialise_output(r$outputs[[id]])
+        if (identical(drawn$fingerprint, state[[id]]$fingerprint)) {
+          render_views(drawn, id, paths)
+          "drawn"
+        } else {
+          "skipped: not the recorded output, so use `suite.R run`"
+        }
+      }, error = function(e) paste("failed:", conditionMessage(e)))
+    }
+    # After the views, whose folder rendering clears
+    save_consoles(file, names(report)[report == "drawn" & startsWith(names(report), paste0(r$case, "/"))], paths)
+  }
+  report
+}
+
+# Recorded outputs their case no longer produces, because they were renamed or
+# removed. CI stops on these. `report` is run_suite()'s; a failed case may not
+# have reached all its outputs, so its records never count. `cases` are the ones
+# that ran, or NULL for all.
+leftover_records <- function(report, cases = NULL, paths = suite_paths()) {
+  ids <- names(read_state(paths))
+  case <- sub("/.*", "", ids)
+  failed <- names(report)[grepl("^(FAIL|ERROR)", unlist(report))]
+  ids[!ids %in% names(report) & !case %in% failed & (is.null(cases) | case %in% cases)]
+}
+
+# Deletes those records with their forms and views, after running the cases to
+# be sure nothing produces them. Leaves the human decisions alone. Returns the
+# ids deleted and the failed cases it skipped.
+prune_records <- function(dir = "tests/testthat", paths = suite_paths(), cases = NULL) {
+  recorded <- unique(sub("/.*", "", names(read_state(paths))))
+  files <- case_files(dir)
+  unknown <- setdiff(cases, c(recorded, case_name(files)))
+  if (length(unknown)) stop("No such case: ", paste(unknown, collapse = ", "), call. = FALSE)
+  report <- list()
+  for (file in files[case_name(files) %in% (cases %||% recorded)]) {
+    r <- run_case_file(file)
+    found <- if (r$passed) names(r$outputs) else r$case
+    report[found] <- if (r$passed) "produced" else "FAIL"
+  }
+  gone <- leftover_records(report, cases, paths)
+  for (id in gone) {
+    unlink(file.path(c(paths$forms, paths$approved), paste0(file_id(id), ".txt")))
+    unlink(c(view_dir(id, paths), view_dir(id, paths, approved = TRUE)), recursive = TRUE)
+  }
+  state <- read_state(paths)
+  if (length(gone)) write_state(state[setdiff(names(state), gone)], paths)
+  list(deleted = gone, skipped = as.character(names(report)[unlist(report) == "FAIL"]))
 }
 
 # Keeps an output's current form and views as the last approved version, for

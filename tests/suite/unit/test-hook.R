@@ -49,6 +49,16 @@ test_that("a shell command that only reads the decisions file is allowed", {
   expect_false(allowed("sed -i s/reject/approve/ tests/suite/human_decisions.json"))
 })
 
+test_that("the maintainer's decisions can be staged and committed, but not discarded", {
+  allowed <- function(command) run_hook("Bash", list(command = command)) == 0
+  expect_true(allowed("git add tests/suite/human_decisions.json && git commit -m 'Record review decisions'"))
+  expect_true(allowed("echo 'decisions:'; git log --oneline -3 -- tests/suite/human_decisions.json"))
+  expect_false(allowed("git checkout -- tests/suite/human_decisions.json"))
+  expect_false(allowed("git restore tests/suite/human_decisions.json"))
+  expect_false(allowed("git rm tests/suite/human_decisions.json"))
+  expect_false(allowed("git add tests/suite/human_decisions.json && rm tests/suite/human_decisions.json"))
+})
+
 test_that("the agent commands, and files that only mention the decisions file, are allowed", {
   expect_equal(run_hook("Bash", list(command = "Rscript tests/suite/suite.R approve single_predictor_line/plot \"ok\"")), 0)
   expect_equal(run_hook("Write", list(file_path = file.path(root, "tests", "suite", "store.R"),

@@ -151,7 +151,7 @@ Two entries in `.claude/settings.json` block any agent write to
 `Edit(tests/suite/human_decisions.json)`, covers the file-edit tools.
 `.claude/hooks/protect_human_decisions.R`, a PreToolUse hook on `Bash` and
 `PowerShell`, blocks commands that name the file, unless they only read it with
-the likes of `cat`, `grep` and `git diff`. A script that merely mentions the file
+the likes of `cat`, `grep` and `git diff`, or stage and commit it. A script that merely mentions the file
 is blocked too, so change such files with the edit tools. The project `.Rprofile` attaches devtools only in interactive
 sessions, so the hook's `Rscript` starts quickly. It's a guardrail against careless agents, not a lock (spec: *Human
 authority*). `unit/test-hook.R` shows a blocked edit, blocked shell writes,
@@ -200,8 +200,10 @@ headers. The review page typesets any example that is a `$$...$$` equation
 under its source, with the KaTeX that R ships for its help pages, and shows
 the error when it isn't valid LaTeX.
 
-Views are rendered only for Unreviewed outputs, when the fingerprint is new
-or the views are missing. A human approval keeps a copy of them under
+A run renders views only for Unreviewed outputs, when the fingerprint is new
+or the views are missing. They stay in the folder that drew them, so a new
+worktree has none, and a merge leaves the old ones. `suite.R draw`
+(`draw_views()` in `store.R`) redraws them whatever the status. A human approval keeps a copy of them under
 `tests/output/approved/` for comparison.
 
 The review page draws each view kind generically: a state file ending in
@@ -260,14 +262,15 @@ itself, a demo case, or a type.
 
 ## CI and the release check
 
-`.github/workflows/judged-outputs.yaml` runs `ci.R` on pushes to
-`main`, on Windows, macOS and Ubuntu. Each
+`.github/workflows/judged-outputs.yaml` runs `ci.R` on pull requests into
+`main`, on Ubuntu, and on pushes to `main`, on Windows, macOS and Ubuntu. Each
 runner installs `pins/versions.csv` (record it again with `pins/record.R`
 after updating packages locally, then re-run the suite). `ci.R` runs every
 case, fingerprints its outputs without writing the review state, and compares
 each with `review_state.json`. The fingerprints recorded on the maintainer's
 machine are authoritative on every platform (spec: *CI*). An output the state
-records but no case produced, or one that fails to serialise, stops the run.
+records but no case produced, or one that fails to serialise, stops the run. `suite.R prune` deletes the records
+of outputs that were renamed or removed (`prune_records()` in `store.R`).
 
 | Status on that platform | CI |
 |---|---|
