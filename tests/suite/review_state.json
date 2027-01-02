@@ -3242,10 +3242,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_slices/both_axes": {
-    "agent_note": "The wt 3 sheet crosses the hp 100 and 250 sheets, the lines meet on the surface, and each label sits at its own end. Every other output slices one axis only, so none shows sheets crossing.",
+    "agent_note": "As asked: each label sits at the end of its prediction line, not the sheet's corner. The hp labels are slightly muted through the interval but readable from every sampled angle.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T22:56:49-0700",
+    "when": "2027-01-01T23:04:02-0700",
     "case": "widget_scatter_3d_slices",
     "type": "plotly_3d",
     "view": "states",
@@ -3254,9 +3254,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "140123694433",
+    "fingerprint": "da1648378e76",
     "parts": {
-      "figure": "3e186d68c854",
+      "figure": "66eb7fae9569",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -3308,10 +3308,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_slices/slice_color": {
-    "agent_note": "Red, green and blue sheets with matching labels, wall shadows and floor lines. hidden_surface has one shade throughout and no intervals.",
+    "agent_note": "Only the labels moved, to the end of each prediction line, where they sit clear of the sheets in matching colours.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T22:38:13-0700",
+    "when": "2027-01-01T23:04:05-0700",
     "case": "widget_scatter_3d_slices",
     "type": "plotly_3d",
     "view": "states",
@@ -3320,9 +3320,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "2ce911f75be5",
+    "fingerprint": "35c68651c86b",
     "parts": {
-      "figure": "3daa924ef9e7",
+      "figure": "1f0f179268da",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },

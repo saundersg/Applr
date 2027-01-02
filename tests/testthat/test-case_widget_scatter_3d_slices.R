@@ -24,7 +24,7 @@ judged_output("band", band_plot,
               checks = "Each slice is an upright sheet filling the band, edged in dark blue along the top and bottom. Nothing sticks out of the band.")
 judged_output("both_axes", both_axes_plot,
               title = "Slices on both axes",
-              checks = "One slice at a weight crosses two at a horsepower, and their lines meet where they cross. Each is labelled at its end.")
+              checks = "One slice at a weight crosses two at a horsepower, and their lines meet where they cross. Each label sits at the end of its prediction line.")
 judged_output("shadow", shadow_plot,
               title = "Everything's shadow",
               checks = "On the back wall, the slices' shadows make the 2D plot of mpg against wt, with the points and the band's outline. The floor shows where each slice is.")
@@ -210,12 +210,22 @@ test_that("A band crossed with held values labels only the part asked for.", {
   expect_equal(on(TRUE), c("drat: 3; hp: 335", "drat: 3; hp: 52", "drat: 4; hp: 335", "drat: 4; hp: 52"))
 })
 
-test_that("A label for a slice sits at the end of its topmost line.", {
+test_that("A slice through a band is labelled at the end of its top edge.", {
   plot <- band(label = "slice")
   for (label in traces_of(plot, "scatter3d", "text")) {
     ends <- vapply(Filter(function(t) t$y[1] == label$y, slice_lines(plot)), function(t) t$z[t$x == label$x], 0)
     expect_length(ends, 2)
     expect_equal(label$z, max(ends))
+  }
+})
+
+test_that("A slice through an interval is labelled at the end of its prediction line.", {
+  lines <- slice_lines(both_axes_plot)
+  labels <- traces_of(both_axes_plot, "scatter3d", "text")
+  expect_length(labels, 3)
+  for (label in labels) {
+    at_end <- vapply(lines, function(t) any(t$x == label$x & t$y == label$y & t$z == label$z), NA)
+    expect_equal(sum(at_end), 1)
   }
 })
 

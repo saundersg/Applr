@@ -325,11 +325,11 @@
         "color": "#36525E",
         "size": 13
       },
-      "textposition": "top center",
+      "textposition": "middle right",
       "type": "scatter3d",
       "x": 1.513,
       "y": 100,
-      "z": 36.2762
+      "z": 30.9826
     },
     {
       "error_x": {
@@ -358,11 +358,11 @@
         "color": "#36525E",
         "size": 13
       },
-      "textposition": "top center",
+      "textposition": "middle right",
       "type": "scatter3d",
       "x": 1.513,
       "y": 250,
-      "z": 33.0737
+      "z": 26.8902
     },
     {
       "error_x": {
@@ -395,7 +395,7 @@
       "type": "scatter3d",
       "x": 3,
       "y": 335,
-      "z": 20.7815
+      "z": 15.0673
     },
     {
       "error_x": {

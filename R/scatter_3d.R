@@ -740,13 +740,17 @@ add_slices <- function(plot, spec, surfaces, label, shadow) {
       if ("slice" %in% label) {
         # The end on the right of the opening view
         end <- which.max(rank(path_y) - rank(path_x))
-        top <- max(vapply(c(list(cut$middle), cut$edges), function(z) z[end] %||% -Inf, 0))
+        # A label names the line, where there is one. A band has only its edges, so
+        # its label goes above the top one.
+        named <- if (is.null(cut$middle)) cut$edges else list(cut$middle)
         labels[[length(labels) + 1]] <- data.frame(
-          x = path_x[end], y = path_y[end], z = top,
+          x = path_x[end], y = path_y[end],
+          z = max(vapply(named, function(z) z[end], 0)),
           text = escape_html(label_text(slice$var, list(slice$value), "variable")),
           color = slice$color %||% ink, level = NA,
-          # Clear of the surface, whichever of its edges the slice ends on
-          place = if (slice$axis == "x") "middle right" else "top center"
+          # Clear of the surface, whichever of its edges the slice ends on, and of
+          # an interval's sheet, which goes on above the line
+          place = if (slice$axis == "x" || (on_sheet && is.null(band))) "middle right" else "top center"
         )
       }
     }
