@@ -6,8 +6,11 @@
 #   Rscript tests/suite/suite.R approve <id> "<note>"
 #   Rscript tests/suite/suite.R reject  <id> "<note>"
 #   Rscript tests/suite/suite.R prune [<case> ...]
+#   Rscript tests/suite/suite.R draw [<case> ...]
 #   Rscript tests/suite/suite.R variant <bundle> <id> "<what differs>"
 # `prune` deletes the records of outputs that were renamed or removed.
+# `draw` redraws the review page's pictures, approved outputs included. It is
+# slow and rarely needed unless the maintainer asks for it.
 # `variant` approves a platform variant from a CI run's downloaded bundle.
 # Each prints the review page link for the outputs it names; the page itself
 # is started with tests/suite/review.R.
@@ -75,6 +78,12 @@ switch(cmd,
       cat("Skipped, because their expectations fail:\n", sprintf("  %s\n", p$skipped), sep = "")
       quit(status = 1)
     }
+  },
+  draw = {
+    d <- draw_views(cases = if (length(args) > 1) args[-1])
+    for (id in names(d)) cat(sprintf("%-40s %s\n", id, d[[id]]))
+    if (!length(d)) cat("Nothing to draw: these cases have no outputs for the inbox.\n")
+    if (any(unlist(d) != "drawn")) quit(status = 1)
   },
   variant = {
     rec <- agent_approve_variant(args[[2]], args[[3]], if (length(args) >= 4) args[[4]] else "")

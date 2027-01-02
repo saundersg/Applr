@@ -200,8 +200,10 @@ headers. The review page typesets any example that is a `$$...$$` equation
 under its source, with the KaTeX that R ships for its help pages, and shows
 the error when it isn't valid LaTeX.
 
-Views are rendered only for Unreviewed outputs, when the fingerprint is new
-or the views are missing. A human approval keeps a copy of them under
+A run renders views only for Unreviewed outputs, when the fingerprint is new
+or the views are missing. They stay in the folder that drew them, so a new
+worktree has none, and a merge leaves the old ones. `suite.R draw`
+(`draw_views()` in `store.R`) redraws them whatever the status. A human approval keeps a copy of them under
 `tests/output/approved/` for comparison.
 
 The review page draws each view kind generically: a state file ending in

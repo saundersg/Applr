@@ -151,7 +151,7 @@ function sidebar() {
 
 // ---- case detail ----
 function stateView(url, alt) {
-  if (!url) return `<div class="noview">No view rendered. Views are rendered while an output is Unreviewed; run <code>suite.R run &lt;case&gt;</code>.</div>`;
+  if (!url) return `<div class="noview">No picture in this folder. Pictures are drawn while an output is Unreviewed; to draw this one, run <code>suite.R draw &lt;case&gt;</code>.</div>`;
   return /\.html?$/i.test(url) ? `<iframe class="state-frame" src="${esc(url)}" title="${esc(alt)}"></iframe>` : `<img src="${esc(url)}" alt="${esc(alt)}">`;
 }
 

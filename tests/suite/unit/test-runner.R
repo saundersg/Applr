@@ -76,6 +76,31 @@ test_that("list and diff work; approval requires a note and rejection stores it"
   expect_equal(c(rec$status, rec$rejection_note, rec$who), c("Rejected", "Title wrong.", "agent"))
 })
 
+test_that("draw redraws an approved output and changes nothing but views", {
+  paths <- temp_paths()
+  dir <- case_copy()
+  run_suite(dir, paths)
+  agent_decide(id, "approve", "ok", paths)
+  state <- readLines(paths$state)
+  writeLines("an old picture", view_file(paths))
+
+  expect_equal(draw_views(dir, paths), stats::setNames(list("drawn"), id))
+  expect_equal(dim(png::readPNG(view_file(paths)))[1:2], c(600, 800))
+  expect_false(is.null(read_console(id, paths)))
+  expect_equal(readLines(paths$state), state)
+})
+
+test_that("draw skips an output that isn't the recorded one, and a case that fails", {
+  paths <- temp_paths()
+  run_suite(case_copy(), paths)
+  unlink(view_file(paths))
+  expect_match(draw_views(renamed(), paths)[[id]], "^skipped: not the recorded")
+  broken <- case_copy(edit = c("geom_slice(model)", "ggplot2::geom_line(ggplot2::aes(y = 0 * x))"))
+  expect_match(draw_views(broken, paths)[["single_predictor_line"]], "^skipped: its expectations")
+  expect_false(file.exists(view_file(paths)))
+  expect_error(draw_views(case_copy(), paths, "nope"), "No such case: nope")
+})
+
 test_that("prune deletes only records no case produces, with their forms and views", {
   paths <- temp_paths()
   run_suite(case_copy(), paths)

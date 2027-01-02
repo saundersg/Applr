@@ -248,6 +248,37 @@ agent_decide <- function(id, decision = c("approve", "reject"), note, paths = su
   invisible(rec)
 }
 
+# Redraws the views of every inbox output of the named cases, or of all,
+# whatever its review status, for a folder that never drew them or whose
+# pictures a merge left behind. Writes only views. An output whose fingerprint
+# isn't the recorded one is skipped, so a picture always matches the status
+# shown beside it. Returns one result per output.
+draw_views <- function(dir = "tests/testthat", paths = suite_paths(), cases = NULL) {
+  state <- read_state(paths)
+  inbox <- Filter(function(rec) output_type(rec$type)$inbox, state)
+  files <- case_files(dir, cases)
+  report <- list()
+  for (file in files[case_name(files) %in% sub("/.*", "", names(inbox))]) {
+    r <- run_case_file(file)
+    if (!r$passed) report[[r$case]] <- "skipped: its expectations fail"
+    for (id in if (r$passed) names(r$outputs)) {
+      if (!is.null(state[[id]]) && is.null(inbox[[id]])) next
+      report[[id]] <- tryCatch({
+        drawn <- serialise_output(r$outputs[[id]])
+        if (identical(drawn$fingerprint, state[[id]]$fingerprint)) {
+          render_views(drawn, id, paths)
+          "drawn"
+        } else {
+          "skipped: not the recorded output, so use `suite.R run`"
+        }
+      }, error = function(e) paste("failed:", conditionMessage(e)))
+    }
+    # After the views, whose folder rendering clears
+    save_consoles(file, names(report)[report == "drawn" & startsWith(names(report), paste0(r$case, "/"))], paths)
+  }
+  report
+}
+
 # Recorded outputs their case no longer produces, because they were renamed or
 # removed. CI stops on these. `report` is run_suite()'s; a failed case may not
 # have reached all its outputs, so its records never count. `cases` are the ones

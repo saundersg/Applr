@@ -48,6 +48,10 @@ Rscript tests/suite/suite.R run <case> ...   # tests/testthat/test-case_<case>.R
 Rscript tests/suite/suite.R run all          # about two minutes: only before pushing a broad change
 ```
 
+`suite.R draw [<case> ...]` redraws the review page's pictures, approved outputs
+included. It's slow and changes no review status, so you'll rarely need it unless
+the maintainer asks.
+
 `devtools::test()` runs the same cases without the judged outputs, made for GitHub 
 CI and CRAN approval; not for local development.
 
