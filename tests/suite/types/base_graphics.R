@@ -13,7 +13,7 @@ register_output_type(
   render = function(draw, state, file, live) png_view(file, draw),
   view = "image",
   format = "png",
-  demo = "base_slice_2d",
+  demo = "look_base",
   mutations = list(
     annotation = function(x) { f <- x$object; x$object <- function() { f(); graphics::abline(h = 0) }; x },
     title = function(x) { f <- x$object; x$object <- function() { f(); graphics::title(sub = "Mutated") }; x },

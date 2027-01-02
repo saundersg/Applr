@@ -1,0 +1,2 @@
+# LF everywhere, on Windows too, so edits and scripts never mix line endings.
+* text=auto eol=lf

@@ -1,10 +1,13 @@
 # The judged-output suite's CI check (tests/suite/ci.R, spec: "CI"). Runs on
-# pushes to main, on saundersg/Applr only. Each
+# pushes to main and, on Ubuntu alone, on pull requests into it, on
+# saundersg/Applr only. Each
 # platform installs the pinned versions, compares every fingerprint with the
 # committed review state, and fails, warns or passes by review status. Forms
 # and views of any platform variant are uploaded as the run's artifact.
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -22,10 +25,12 @@ jobs:
       matrix:
         # macOS on Intel: in November 2026 the arm64 macos-latest jobs often
         # waited 15 minutes and were never given a runner.
-        include:
-          - {os: windows-latest,  platform: gha-windows}
-          - {os: macos-15-intel,  platform: gha-macos}
-          - {os: ubuntu-latest,   platform: gha-ubuntu}
+        include: >-
+          ${{ fromJSON(github.event_name == 'pull_request'
+          && '[{"os": "ubuntu-latest", "platform": "gha-ubuntu"}]'
+          || '[{"os": "windows-latest", "platform": "gha-windows"},
+          {"os": "macos-15-intel", "platform": "gha-macos"},
+          {"os": "ubuntu-latest", "platform": "gha-ubuntu"}]') }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       APPLR_SUITE_PLATFORM: ${{ matrix.platform }}

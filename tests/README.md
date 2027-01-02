@@ -45,8 +45,12 @@ simplest example of one output type.
 
 ```sh
 Rscript tests/suite/suite.R run <case> ...   # tests/testthat/test-case_<case>.R
-Rscript tests/suite/suite.R run all          # about 90 seconds: only before pushing a broad change
+Rscript tests/suite/suite.R run all          # about two minutes: only before pushing a broad change
 ```
+
+`suite.R draw [<case> ...]` redraws the review page's pictures, approved outputs
+included. It's slow and changes no review status, so you'll rarely need it unless
+the maintainer asks.
 
 `devtools::test()` runs the same cases without the judged outputs, made for GitHub 
 CI and CRAN approval; not for local development.
@@ -66,6 +70,9 @@ Take the first of these that applies:
    instruction: change the case or the code, then rerun.
 4. **passed**, **Agent approved** or **Human approved:** nothing to do.
 
+Renamed or removed a judged output or a case? Run `suite.R prune <case>` with the
+old case's name. It deletes the records nothing produces any more, which CI stops on.
+
 Commit the changes a run makes in `tests/suite/` along with your code, because
 CI compares against them.
 
@@ -81,6 +88,6 @@ maintainer. They decide on the review page (`Rscript tests/suite/review.R`),
 the only thing that may write their decisions. A hook blocks any other edit,
 and any shell command that names those files.
 
-On each push to `main`, CI runs every case. Unreviewed or Rejected fails,
-except for messages; Agent approved only warns. Pull requests into `main` run the
-expectations alone, as CRAN does.
+On each pull request into `main`, CI runs every case on Ubuntu, and on each push
+to `main` it does so on Windows and macOS too. Unreviewed or Rejected fails,
+except for messages; Agent approved only warns. Wait for it before merging.

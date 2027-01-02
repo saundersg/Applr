@@ -1,2 +1,3 @@
-message
-Error creating inverse: No inverse known for unary function: abs
+warning
+Could not infer the inverse of the model's response `abs(mpg)`.
+    Supply it directly, such as 'back_transform = exp'.

@@ -1,6 +1,6 @@
 Package: Applr
 Title: Visualize and Explain Linear Models
-Version: 1.1.1
+Version: 1.3.0
 Authors@R: c(
     person("Cameron", "McClellan", , "cameron.m.mcclellan@gmail.com", role = "aut"),
     person("James", "Beeson", , "jamesbeeson01@gmail.com", role = c("aut", "cre")),

@@ -258,11 +258,11 @@ observed_values <- function(column) {
 # geom_slice()'s default, except that a numeric predictor inside factor() is
 # held at its most common value: its mean is not a level the model knows.
 surface_impute <- function(column, var, factored) {
-  if (!is.numeric(column) || !var %in% factored) return(impute_value(column, var))
+  if (!is.numeric(column) || !var %in% factored) return(impute_value(column, var, fn = "scatter_3d"))
   as.numeric(as.character(impute_value(as.character(column), var)))
 }
 
-impute_quietly <- function(column, var) suppressMessages(impute_value(column, var))
+impute_quietly <- function(column, var) suppressMessages(impute_value(column, var, fn = "scatter_3d"))
 
 # `slice` as a list of (axis, value) pairs, one per line to draw.
 surface_slices <- function(slice, axes, data) {
@@ -1000,7 +1000,8 @@ scatter_3d <- function(model, n = 50, colors = NULL,
     slice_abort(what = "`n` must be a single number of at least 2.", hint = "For example, 'n = 50'.")
   }
   interval <- check_slice_interval(interval)
-  band <- check_slice_band(band, interval, "scatter_3d() plot")
+  check_slice_full_range(full_range)
+  band <- check_slice_band(band, interval, fn = "scatter_3d")
   back_transform <- check_back_transform(back_transform)
   label <- check_surface_parts(label, "label", c("slice", "band", "predict_vars"))
   shadow <- check_surface_parts(shadow, "shadow", c("surface", "slice", "point"))

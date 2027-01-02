@@ -12,6 +12,13 @@ slice_2d(
   back_transform = TRUE,
   interval = "none",
   ...,
+  predict_vars = list(),
+  color = NULL,
+  band = FALSE,
+  full_range = FALSE,
+  y_axis = NULL,
+  labels = TRUE,
+  legend = TRUE,
   xaxis = NULL
 )
 }
@@ -23,21 +30,65 @@ is the first x var in the lm. May also be an expression of the model's
 predictors, such as \code{x_axis = "x * x_pos"}, in which case predictions are
 made at the model's own data points and placed at the expression's value.}
 
-\item{n}{Number of displayed points; default is 100}
+\item{n}{Number of points along each line; default is 100}
 
 \item{caption}{Boolean to include caption with values of predictor variables not shown in the chart, TRUE by default}
 
 \item{back_transform}{How to map predictions onto the y-axis when the
 model's response is transformed. Default \code{TRUE} auto-detects from the
-model formula; \code{FALSE} turns back-transformation off; a one-argument
-function (e.g. \code{exp}) or a name (\code{"log"}, \code{"log10"}, \code{"log2"}, \code{"sqrt"},
-\code{"exp"}, \code{"inverse"}) applies that transformation.}
+model formula (and says so in a message); \code{FALSE} turns
+back-transformation off; a one-argument function (e.g. \code{exp}) or a name
+(\code{"log"}, \code{"log10"}, \code{"log2"}, \code{"sqrt"}, \code{"exp"}, \code{"inverse"}) applies
+that transformation.}
 
-\item{interval}{Draw a shaded band around the line: \code{"none"} (default), or
+\item{interval}{Draw a shaded band around each line: \code{"none"} (default), or
 \code{"confidence"} / \code{"prediction"} for the corresponding \code{\link[=predict.lm]{predict.lm()}}
-interval.}
+interval. Cannot be combined with \code{band}.}
 
-\item{...}{Remaining vars (color, linetype, etc.)}
+\item{...}{Values to hold predictors at, such as \code{hp = 110}, and graphical
+parameters for the lines (\code{col}, \code{lty}, \code{lwd}, etc.). Giving a predictor
+several values draws one line per value, and several such predictors are
+crossed: \verb{hp = c(100, 200), wt = c(2, 3)} draws 4 lines. Lines look
+alike unless you style them: give \code{col}, \code{lty} or \code{lwd} several values to
+style them one by one; with groups, \code{col} takes one color per group.
+Everything else goes to \code{\link[=plot]{plot()}}, such as \code{main}, \code{xlab}, \code{ylim}, \code{log},
+\code{pch}, \code{cex} or \code{las}. (To color the points, draw them with \code{\link[=plot]{plot()}} and
+use \code{\link[=add_slice_2d]{add_slice_2d()}}.)}
+
+\item{predict_vars}{A named list of values to hold predictors at, as in
+\code{\link[=geom_slice]{geom_slice()}}. The same as naming them in \code{...}, but also works for a
+predictor that shares its name with an argument, such as \code{n}.}
+
+\item{color}{The name of one predictor to group by, or a color. A predictor,
+such as \code{color = "drv"}, draws one line per value of it, in its own color,
+each spanning its own group's data,
+and colors the points to match.
+It is the same as \code{aes(color = drv)} with \code{\link[=geom_slice]{geom_slice()}}. A color, such as
+\code{color = "red"}, sets the lines' color. The default is \code{"skyblue"}, as in
+\code{\link[=geom_slice]{geom_slice()}}. \code{col} works the same way.}
+
+\item{band}{Draw a \emph{projection band}, two edge lines with shading between
+them, instead of a single line. \code{band = "variable"} spans that predictor:
+between the values you hold it at (e.g. \code{hp = c(100, 200)}), or its range
+in the data when you give none. \code{band = TRUE} infers the variable: the
+one given several values, or the single predictor not otherwise shown.}
+
+\item{full_range}{If \code{TRUE}, every line spans the plot's whole x range
+instead of stopping at its own group's data. Has no effect when \code{x_axis}
+is an expression.}
+
+\item{y_axis}{What the y-axis shows: \code{NULL} (default) for the response
+variable itself, or an expression of it such as \code{"log(mpg)"}.}
+
+\item{labels}{If \code{TRUE}, write the held values at the right end of each line
+when a predictor has several, as \code{\link[=geom_slice_text]{geom_slice_text()}} does. \code{"value"} leaves
+out the predictor's name: \code{75}, not \code{hp: 75}. The x-axis is
+widened to fit them.
+Default \code{TRUE}.}
+
+\item{legend}{A legend for the groups, if there are any. \code{TRUE} puts it in
+the emptiest corner, a position such as \code{"topright"} puts it there, and
+\code{FALSE} leaves it out. Default \code{TRUE}.}
 
 \item{xaxis}{Deprecated; use \code{x_axis} instead.}
 }
@@ -49,8 +100,9 @@ Take a linear model and display a 2D slice in base R. This function creates
 a new plot comparing the response y variable with one predictor x variable
 and displaying a linear model line with all other predictor variables
 held at constant values. For unspecified variables, the x_axis is assumed
-to be the first predictor in the model and all other variable are imputed
-(mean for numeric, first level for factors).
+to be the first predictor in the model and all other variables are imputed
+(mean for numeric, most common value for factor or character), as in
+\code{\link[=geom_slice]{geom_slice()}}.
 }
 \examples{
 model <- lm(log(mpg) ~ disp + hp, data = mtcars)
@@ -62,4 +114,24 @@ slice_2d(model, x_axis = "hp", disp = 250, n = 150, col = "blue", lwd = 2)
 # With a 95\% confidence band around the line
 slice_2d(model, interval = "confidence")
 
+# Several values draw one line each, labeled with its value
+slice_2d(model, x_axis = "disp", hp = c(75, 150, 300))
+# ... or the same, spelled as in geom_slice()
+slice_2d(model, x_axis = "disp", predict_vars = list(hp = c(75, 150, 300)))
+
+# A projection band shows the reach of a predictor
+slice_2d(model, x_axis = "disp", band = "hp", hp = c(75, 300))
+
+# One line and color per group
+iris_model <- lm(Sepal.Length ~ Petal.Length * Species, data = iris)
+slice_2d(iris_model, x_axis = "Petal.Length", color = "Species")
+
+# On a log axis, or with the response itself logged
+slice_2d(model, x_axis = "disp", log = "x")
+slice_2d(model, x_axis = "disp", y_axis = "log(mpg)")
+
+}
+\seealso{
+\code{\link[=add_slice_2d]{add_slice_2d()}} to add slices to a plot you already have, such as
+the panels of \code{par(mfrow = )}; \code{\link[=geom_slice]{geom_slice()}} for the ggplot2 version.
 }

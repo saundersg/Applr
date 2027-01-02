@@ -1,0 +1,3 @@
+warning
+Ignored `wtt`: not a predictor in the model or a graphical parameter.
+    Check the spelling.

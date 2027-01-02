@@ -57,3 +57,7 @@ raises("not_a_model", built(NULL), "error", "needs a fitted model",
        purpose = "scatter_3d(NULL) names scatter_3d() in its error.")
 raises("builds_quietly", built(lm(mpg ~ wt + hp, mtcars), n = 10), character(),
        purpose = "A good two-predictor model builds its widget with no plotly warnings.")
+
+test_that("scatter_3d() checks `full_range` as geom_slice() does.", {
+  expect_error(scatter_3d(lm(mpg ~ wt + hp, mtcars), full_range = "yes"), "must be TRUE or FALSE")
+})
