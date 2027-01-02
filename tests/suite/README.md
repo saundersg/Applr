@@ -68,6 +68,17 @@ in `review_state.json`. A decision for an older fingerprint has no effect, so
 a changed output is Unreviewed again without anyone editing the decisions.
 `list`, the agent commands and the review page all read status through it.
 
+**Merging branches.** `.gitattributes` has git keep both branches' decisions
+(`merge=union`). Run this once in each clone, or the merge looks clean but
+leaves invalid JSON, which `read_decisions()` stops on:
+
+```sh
+git config merge.conflictStyle diff3
+```
+
+GitHub's merge button doesn't have the setting. If both branches have new
+decisions, merge `main` into the branch locally first.
+
 A human approval also keeps that version's form (`forms/approved/`) and views
 (`tests/output/approved/`). They are what `diff` and the page's comparison are
 taken against, so both always show what changed since the maintainer last
@@ -193,7 +204,7 @@ A registration gives:
 Registered: `static_plot`, `base_graphics`, `conditions`, `returned_text` and
 `plotly_3d`, with demo cases `single_predictor_line`, `look_base`,
 `condition_imputed_values`, `text_lm_equation_styles` and
-`scatter_3d_two_predictors`. `returned_text` is for strings a function
+`widget_scatter_3d`. `returned_text` is for strings a function
 returns (an equation, a subtitle, a label), judged for wording like
 condition text; a named vector shows several examples under `[name]`
 headers. The review page typesets any example that is a `$$...$$` equation

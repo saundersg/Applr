@@ -59,6 +59,22 @@ slice_model_frame <- function(model) {
   )
 }
 
+# The model's *whole* data frame, not just the formula's variables, so a mapping
+# can reference any column the data carries, e.g. aes(color = cyl) for a model
+# that never mentions cyl. Falls back to the formula's variables.
+slice_full_data <- function(model) {
+  if (is.null(model$call$data)) return(slice_model_frame(model))
+  tryCatch(
+    as.data.frame(eval(model$call$data, environment(formula(model)))),
+    error = function(e) slice_model_frame(model)
+  )
+}
+
+# The predictors a model uses, as raw variables: log(x) and I(x^2) are both `x`.
+slice_predictors <- function(model) {
+  setdiff(all.vars(delete.response(terms(model))), all.vars(formula(model)[[2]]))
+}
+
 # Coerce one or more values recovered from the plot (facet layout, aesthetic
 # column, or predict_vars) back to the type of the model variable they pin.
 coerce_like <- function(value, template, var) {

@@ -1,0 +1,6 @@
+warning
+restarting interrupted promise evaluation
+
+error
+`x` must be a formula.
+    Put a `~` before the variable, such as 'x = ~wt'.

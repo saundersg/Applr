@@ -14,6 +14,21 @@
 #' @export
 ggplot2::autoplot
 
+# TRUE for a predictor that groups into a few discrete levels rather than
+# varying continuously: non-numeric, or numeric with only a handful of distinct
+# values (like cyl's 4/6/8). Such a predictor is worth showing as a colour
+# instead of holding at one value.
+categorical_like <- function(column) {
+  !is.numeric(column) || length(unique(column[!is.na(column)])) <= 5
+}
+
+# The expression that colours a plot by `var`. A numeric few-value predictor is
+# wrapped in factor() so it groups into discrete levels instead of stretching
+# across a continuous colour scale.
+discrete_colour_expr <- function(var, column) {
+  if (is.numeric(column)) call("factor", as.name(var)) else as.name(var)
+}
+
 #' Automatically plot a linear model
 #'
 #' `autoplot()` turns a fitted [lm()] into a complete ggplot in one call: the
@@ -22,9 +37,12 @@ ggplot2::autoplot
 #' regular ggplot, so it can be extended with `+` as usual (labels, scales,
 #' more layers).
 #'
-#' Pass `type = "3d"` for a model with exactly two numeric predictors to get an
-#' interactive [scatter_3d()] surface instead of the 2-D slice; `...` is then
-#' forwarded to [scatter_3d()] (e.g. `n`, `colors`).
+#' Pass `type = "3d"` for a model with at least two numeric predictors to get an
+#' interactive [scatter_3d()] surface instead of the 2-D slice. `predict_vars`,
+#' `interval`, `band`, `back_transform` and `full_range` mean the same in both,
+#' and `...` also takes [scatter_3d()]'s own arguments, such as `slice`. The
+#' response moves to the z-axis, so there `mapping = aes(x = , y = )` chooses two
+#' predictors.
 #'
 #' The model's *first numeric* predictor goes on the x-axis (override with
 #' `mapping = aes(x = ...)`) and the raw response variable goes on the y-axis.
@@ -48,7 +66,7 @@ ggplot2::autoplot
 #'   chooses the x-axis (`mapping = aes(x = hp)`), overriding the default first
 #'   numeric predictor; an entry named `y` overrides the response axis.
 #' @param type `"2d"` (default) for a [geom_slice()] ggplot, or `"3d"` for an
-#'   interactive [scatter_3d()] surface (needs exactly two numeric predictors).
+#'   interactive [scatter_3d()] surface (needs at least two numeric predictors).
 #' @param summary Whether to print `summary(object)` to the console before
 #'   returning the plot (default `TRUE`). Printing it up front means you can
 #'   refit the model and inspect its coefficients from inside the same
@@ -56,7 +74,7 @@ ggplot2::autoplot
 #' @param interval The ribbon drawn around the slice line, passed to
 #'   [geom_slice()]: `"confidence"` (default) for the mean's confidence
 #'   interval, `"prediction"` for a single new observation's interval, or
-#'   `"none"` for a bare line. Ignored when `type = "3d"`.
+#'   `"none"` for a bare line. When `type = "3d"` the default is `"none"`.
 #' @param ... Passed on to [geom_slice()] — for example
 #'   `predict_vars = list(hp = 110)` to choose the slice, or fixed aesthetics
 #'   such as `color = "red"` — or to [scatter_3d()] when `type = "3d"`.
@@ -93,6 +111,9 @@ ggplot2::autoplot
 #' # An interactive 3-D surface for a model with two numeric predictors
 #' if (interactive()) {
 #'   autoplot(lm(mpg ~ wt + I(wt^2) + hp, data = mtcars), type = "3d")
+#'
+#'   # One surface per level, each with its confidence interval
+#'   autoplot(model, type = "3d", interval = "confidence", summary = FALSE)
 #' }
 #'
 #' @export
@@ -108,17 +129,25 @@ autoplot.lm <- function(object, mapping = NULL, type = c("2d", "3d"),
     print(summary(object))
   }
 
-  # The 3-D surface is a wholly different view (a plotly object); hand the model
-  # and any surface options straight to scatter_3d() and skip the 2-D plumbing.
-  if (type == "3d") {
-    return(scatter_3d(object, ...))
-  }
-
   if (!is.null(mapping) && !inherits(mapping, "uneval")) {
     slice_abort(
       what = "`mapping` must be created by aes().",
       hint = "For example, 'mapping = aes(color = cyl)'."
     )
+  }
+
+  # The 3-D surface is a wholly different view (a plotly object), and
+  # scatter_3d() chooses its own axes and colour. The confidence ribbon is a 2-D
+  # default: in 3-D it is two more surfaces, so it is only drawn when asked for.
+  if (type == "3d") {
+    if (missing(interval)) interval <- "none"
+    dots <- list(...)
+    names(dots) <- canonical_args(names(dots))
+    # A formula in `...`, as scatter_3d()'s own hints suggest, beats the aes()
+    variables <- aes_to_formulas(mapping)
+    variables <- variables[setdiff(names(variables), names(dots))]
+    if (!"interval" %in% names(dots)) dots$interval <- interval
+    return(do.call(scatter_3d, c(list(object), variables, dots)))
   }
 
   # slice_model_frame() can sometimes recover data-argument-less models from
@@ -131,18 +160,12 @@ autoplot.lm <- function(object, mapping = NULL, type = c("2d", "3d"),
       hint = "Refit model with a data argument, such as 'lm(y ~ x, data = your_data)'."
     )
   }
-  # Plot the model's *whole* data frame, not just the formula variables, so a
-  # mapping can reference any column the data carries — e.g. aes(color = cyl)
-  # for a model that never mentions cyl. geom_slice() still reads the model,
-  # not this frame, for its predictions.
-  model_data <- tryCatch(
-    as.data.frame(eval(object$call$data, environment(formula(object)))),
-    error = function(e) slice_model_frame(object)
-  )
+  # geom_slice() still reads the model, not this frame, for its predictions.
+  model_data <- slice_full_data(object)
 
   response_expr <- formula(object)[[2]]
   response_vars <- all.vars(response_expr)
-  predictor_vars <- setdiff(all.vars(delete.response(terms(object))), response_vars)
+  predictor_vars <- slice_predictors(object)
 
   if (length(response_vars) != 1) {
     slice_abort(
@@ -196,27 +219,17 @@ autoplot.lm <- function(object, mapping = NULL, type = c("2d", "3d"),
   # worth *showing* instead of holding at one value. The first such predictor
   # not already on the plot becomes a colour aesthetic (geom_slice() then draws
   # one line per level); a second one facets the plot. Anything past that
-  # geom_slice() still imputes. "Categorical-like" means non-numeric, or
-  # numeric with only a handful of distinct values (like cyl's 4/6/8).
-  categorical_like <- function(v) {
-    column <- model_data[[v]]
-    !is.numeric(column) || length(unique(column[!is.na(column)])) <= 5
-  }
+  # geom_slice() still imputes.
   shown_vars <- unique(unlist(lapply(plot_mapping, function(q)
     all.vars(rlang::quo_get_expr(q)))))
   candidates <- setdiff(predictor_vars, shown_vars)
-  candidates <- candidates[vapply(candidates, categorical_like, logical(1))]
+  candidates <- candidates[vapply(candidates, function(v) categorical_like(model_data[[v]]),
+                                  logical(1))]
 
   facet_var <- NULL
   if (!"colour" %in% names(plot_mapping) && length(candidates) >= 1) {
     color_var <- candidates[1]
-    # A numeric few-value predictor is wrapped in factor() so it groups into
-    # discrete levels instead of stretching across a continuous colour scale.
-    color_expr <- if (is.numeric(model_data[[color_var]])) {
-      call("factor", as.name(color_var))
-    } else {
-      as.name(color_var)
-    }
+    color_expr <- discrete_colour_expr(color_var, model_data[[color_var]])
     plot_mapping$colour <- aes(colour = !!color_expr)$colour
     candidates <- candidates[-1]
     slice_inform(

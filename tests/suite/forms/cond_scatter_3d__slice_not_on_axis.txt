@@ -1,0 +1,3 @@
+error
+`slice` must be a named list of values for the predictors on the axes.
+    The axes show `wt` and `hp`, so for example 'slice = list(hp = 146.7)'.

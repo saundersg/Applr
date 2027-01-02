@@ -1,6 +1,6 @@
 Package: Applr
 Title: Visualize and Explain Linear Models
-Version: 1.2.1
+Version: 1.3.0
 Authors@R: c(
     person("Cameron", "McClellan", , "cameron.m.mcclellan@gmail.com", role = "aut"),
     person("James", "Beeson", , "jamesbeeson01@gmail.com", role = c("aut", "cre")),
@@ -8,7 +8,7 @@ Authors@R: c(
 Description: Tools for visualizing and explaining linear models fit with lm().
     Draws 2D slices of higher-dimensional models in base graphics and as a
     'ggplot2' layer, offers an interactive 'plotly' 3D scatter with a fitted
-    surface for two-predictor models, and renders model equations as plain
+    surface for two numeric predictors, and renders model equations as plain
     text or 'LaTeX'.
 License: MIT + file LICENSE
 URL: https://saundersg.github.io/Applr/, https://github.com/saundersg/Applr

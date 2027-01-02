@@ -101,6 +101,31 @@ test_that("an output is new until a human approves it", {
   expect_false(review_page_data(s$paths)[[id]]$new)
 })
 
+test_that("a merge with the README's git setting keeps both branches' decisions", {
+  skip_if(Sys.which("git") == "")
+  decision <- function(id) list(id = id, fingerprint = paste0("f", id), decision = "approve", note = "", when = paste("at", id))
+  repo <- withr::local_tempdir()
+  paths <- suite_paths(repo)
+  save <- function(ids) write_lf(jsonlite::toJSON(lapply(ids, decision), pretty = TRUE, auto_unbox = TRUE), paths$decisions)
+  git <- function(...) {
+    system2("git", c("-C", shQuote(repo), "-c user.name=t -c user.email=t@t -c core.autocrlf=false", ...),
+            stdout = FALSE, stderr = FALSE)
+  }
+  merged <- function(style) {
+    git("checkout -q -B merged ours")
+    git("-c", paste0("merge.conflictStyle=", style), "merge -q --no-edit theirs")
+    read_decisions(paths)
+  }
+  git("init -q")
+  write_lf(paste(basename(paths$decisions), "merge=union"), file.path(repo, ".gitattributes"))
+  save(c("a", "b")); git("add ."); git("commit -q -m base"); git("branch theirs")
+  git("checkout -q -b ours"); save(c("a", "b", "o1", "o2")); git("commit -q -a -m ours")
+  git("checkout -q theirs"); save(c("a", "b", "t1")); git("commit -q -a -m theirs")
+
+  expect_setequal(vapply(merged("diff3"), `[[`, "", "id"), c("a", "b", "o1", "o2", "t1"))
+  expect_error(merged("merge"), "git config merge.conflictStyle diff3", fixed = TRUE)
+})
+
 test_that("no agent command writes the decisions file", {
   paths <- temp_paths()
   dir <- case_copy()

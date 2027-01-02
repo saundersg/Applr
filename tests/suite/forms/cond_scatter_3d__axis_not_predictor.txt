@@ -1,0 +1,3 @@
+error
+The y-axis `mpg` must use one numeric predictor from the model.
+    The model's predictors are `wt`, `hp`. The response goes on the z-axis.

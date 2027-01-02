@@ -560,6 +560,244 @@
     "when": "2026-12-30T17:24:12-0700"
   },
   {
+    "id": "look_exact_fit/scatter_3d",
+    "fingerprint": "4c23fde39024",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:01:29-0700"
+  },
+  {
+    "id": "look_groups/held_overall",
+    "fingerprint": "ed5769283ecc",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:01:48-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/levels",
+    "fingerprint": "aa37b6b54c58",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:02:26-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/interval",
+    "fingerprint": "e7976bc868c5",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:03:17-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/band",
+    "fingerprint": "f9e54db1b334",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:04:03-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/slice",
+    "fingerprint": "5c616566a56d",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:04:51-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/levels_held_at_overall_mean",
+    "fingerprint": "ad999cd3f6fa",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:05:11-0700"
+  },
+  {
+    "id": "widget_scatter_3d/curved",
+    "fingerprint": "76106bca190c",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:05:39-0700"
+  },
+  {
+    "id": "widget_scatter_3d/twisted",
+    "fingerprint": "7316e6416605",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:06:11-0700"
+  },
+  {
+    "id": "scatter_3d_two_predictors/widget",
+    "fingerprint": "dae7e8387dee",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:06:30-0700"
+  },
+  {
+    "id": "widget_scatter_3d/flat",
+    "fingerprint": "dae7e8387dee",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:33:38-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/band",
+    "fingerprint": "46ccae4c77fe",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:34:03-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held",
+    "fingerprint": "962c804013a2",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:34:47-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/interval_slice",
+    "fingerprint": "681aa8be1643",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:45:31-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/solid",
+    "fingerprint": "e81fd71e5f6f",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:46:08-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/slice",
+    "fingerprint": "b830bcc863f8",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T11:48:07-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held_slices",
+    "fingerprint": "7da920c4be38",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:10-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held",
+    "fingerprint": "f8981fc2c82b",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:24-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/interval_slice",
+    "fingerprint": "478c6dff31d7",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:48-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/band",
+    "fingerprint": "a6cdad4f8ab2",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:00:56-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/solid",
+    "fingerprint": "78a6fc11785d",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:01:01-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/slice",
+    "fingerprint": "1af64af04361",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T12:01:09-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/band",
+    "fingerprint": "3332f4d9d7e6",
+    "decision": "reject",
+    "note": "Result looks great, but do.call and modifyList is certainly not what the average user would use to build the plot. Is there a valid reason for it?",
+    "when": "2027-01-01T22:43:21-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/slice_color",
+    "fingerprint": "2ce911f75be5",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:47:52-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/interval_slice",
+    "fingerprint": "67939a5edf14",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:49:05-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/slice",
+    "fingerprint": "059bbea1a647",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:49:54-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/held_slices",
+    "fingerprint": "75327e5dec38",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:50:16-0700"
+  },
+  {
+    "id": "widget_scatter_3d_more/hidden_surface",
+    "fingerprint": "a791769f6c60",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:50:55-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/shadow_levels",
+    "fingerprint": "a23030ea020a",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T22:51:54-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/both_axes",
+    "fingerprint": "140123694433",
+    "decision": "reject",
+    "note": "Might impact a few tests - labeling the top corner makes sense for bands, but when there is an interval, it makes more sense to label by the line end (ie midline or prediction line). Make that edit and resubmit.",
+    "when": "2027-01-01T22:59:51-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/shadow",
+    "fingerprint": "2f4f7e3172a1",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:00:29-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/band",
+    "fingerprint": "3332f4d9d7e6",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:00:59-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/both_axes",
+    "fingerprint": "da1648378e76",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:05:35-0700"
+  },
+  {
+    "id": "widget_scatter_3d_slices/slice_color",
+    "fingerprint": "35c68651c86b",
+    "decision": "approve",
+    "note": "",
+    "when": "2027-01-01T23:05:50-0700"
+  },
+  {
     "id": "look_exact_fit/slice_2d",
     "fingerprint": "8786bf625807",
     "decision": "approve",

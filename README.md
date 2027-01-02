@@ -130,11 +130,12 @@ autoplot(model,
 
 ### 3d
 
-`autoplot.lm` can also interactive 3d plotly plots using `type = "3d"`.
-Additional arguments pass to `scatter_3d`.
+`autoplot()` also draws interactive 3-D plots, using `type = "3d"`.
+`aes()` and `interval` work as they do in 2-D, and any other argument
+passes to `scatter_3d()`.
 
 ``` r
-# Two numeric predictors? Get the interactive 3-D surface instead
+# At least two numeric predictors? Get the interactive 3-D surface instead
 autoplot(lm(mpg ~ wt + I(wt^2) + hp, data = mtcars), type = "3d")
 ```
 
@@ -502,18 +503,20 @@ add_slice_2d(model, hp = max(mtcars$hp), col = "red", lty = 2)
 
 ### `scatter_3d()`
 
-Create an interactive 3-D scatter plot with a fitted regression surface
-(models must have exactly two numeric predictors). Points are colored by
-the response along the `colors` gradient, and transformed terms such as
-`I(x^2)` graph over their raw predictors. It is also reachable as
-`autoplot(model, type = "3d")`.
+Create an interactive 3-D scatter plot with a fitted regression surface,
+for any model with at least two numeric predictors. Other predictors are
+held, as in `geom_slice()`, or drawn as one surface per level with
+`color`. Transformed terms such as `I(x^2)` graph over their raw
+predictors. It is also reachable as `autoplot(model, type = "3d")`.
 
 ``` r
 model <- lm(mpg ~ wt + I(wt^2) + hp, data = mtcars)
-scatter_3d(model)
+
+# `slice` draws the line geom_slice() would, where it sits on the surface
+scatter_3d(model, interval = "prediction", slice = list(hp = 150))
 ```
 
-<img src="man/figures/README-scatter-3d-1.png" alt="3-D scatter with fitted surface, points colored blue to yellow by mpg (static snapshot)"  />
+<img src="man/figures/README-scatter-3d-1.png" alt="3-D scatter with fitted surface, a prediction interval, and the slice at hp = 150 (static snapshot)"  />
 
 *(static snapshot — the real plot is interactive: drag to rotate, hover
 for values)*

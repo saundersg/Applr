@@ -1,0 +1,3 @@
+error
+`shadow_on` must name walls by the two axes they show, as formulas.
+    Use 'mpg ~ wt' or 'mpg ~ hp' for a wall, 'hp ~ wt' for the floor, or a list() of several.

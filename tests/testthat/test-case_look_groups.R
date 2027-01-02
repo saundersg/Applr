@@ -11,6 +11,9 @@ facet_wrap <- mpg_plot + geom_slice(model) + facet_wrap(~drv)
 facet_grid <- mpg_plot + geom_slice(model, interval = "confidence") + facet_grid(drv ~ cyl)
 unused_facet <- ggplot(mtcars, aes(wt, mpg)) + geom_point() + geom_slice(lm(mpg ~ wt, mtcars)) +
   facet_wrap(~gear, labeller = label_both)
+species <- lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, data = iris)
+held_overall <- ggplot(iris, aes(Sepal.Width, Sepal.Length, colour = Species)) + geom_point() +
+  geom_slice(species)
 
 judged_output("colour", colour,
               title = "Colour by predictor",
@@ -24,6 +27,9 @@ judged_output("facet_grid", facet_grid,
 judged_output("unused_facet", unused_facet,
               title = "Facet outside model",
               checks = "Faceting by something the model doesn't use repeats the same line in every panel.")
+judged_output("held_overall", held_overall,
+              title = "Every group held at the overall mean",
+              checks = "Petal.Length is held at its overall mean for every species, so the lines sit away from their own points: setosa's far above, virginica's below.")
 
 cyl_mean <- mean(mpg$cyl)
 expect_line <- function(line, ...) {

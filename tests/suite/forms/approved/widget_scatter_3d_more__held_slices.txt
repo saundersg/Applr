@@ -1,0 +1,419 @@
+--- figure
+{
+  "config": {
+    "modeBarButtonsToAdd": ["hoverclosest", "hovercompare"],
+    "showSendToCloud": false
+  },
+  "data": [
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#87CEEB"
+        ],
+        [
+          1,
+          "#87CEEB"
+        ]
+      ],
+      "frame": null,
+      "hovertemplate": "<b>hp: 100<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>",
+      "legendgroup": "surface 1",
+      "opacity": 0.6,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [14.5, 15.1, 15.7, 16.3, 16.9, 17.5, 18.1, 18.7, 19.3, 19.9, 20.5, 21.1, 21.7, 22.3, 22.9],
+      "z": [21.8509, 22.9193, 23.9878, 25.0562, 26.1247, 27.1931, 28.2615, 29.33, 30.3984, 31.4669, 32.5353, 33.6038, 34.6722, 35.7407, 36.8091, 21.6459, 22.5545, 23.4632, 24.3718, 25.2804, 26.1891, 27.0977, 28.0063, 28.915, 29.8236, 30.7323, 31.6409, 32.5495, 33.4582, 34.3668, 21.4409, 22.1897, 22.9386, 23.6874, 24.4362, 25.1851, 25.9339, 26.6827, 27.4315, 28.1804, 28.9292, 29.678, 30.4268, 31.1757, 31.9245, 21.2359, 21.825, 22.414, 23.003, 23.592, 24.181, 24.7701, 25.3591, 25.9481, 26.5371, 27.1261, 27.7151, 28.3042, 28.8932, 29.4822, 21.031, 21.4602, 21.8894, 22.3186, 22.7478, 23.177, 23.6062, 24.0354, 24.4646, 24.8938, 25.3231, 25.7523, 26.1815, 26.6107, 27.0399, 20.826, 21.0954, 21.3648, 21.6342, 21.9036, 22.173, 22.4424, 22.7118, 22.9812, 23.2506, 23.52, 23.7894, 24.0588, 24.3282, 24.5976, 20.621, 20.7306, 20.8402, 20.9498, 21.0594, 21.169, 21.2786, 21.3882, 21.4977, 21.6073, 21.7169, 21.8265, 21.9361, 22.0457, 22.1553, 20.416, 20.3658, 20.3156, 20.2654, 20.2152, 20.1649, 20.1147, 20.0645, 20.0143, 19.9641, 19.9139, 19.8636, 19.8134, 19.7632, 19.713, 20.2111, 20.001, 19.791, 19.581, 19.371, 19.1609, 18.9509, 18.7409, 18.5308, 18.3208, 18.1108, 17.9008, 17.6907, 17.4807, 17.2707, 20.0061, 19.6363, 19.2664, 18.8966, 18.5267, 18.1569, 17.7871, 17.4172, 17.0474, 16.6776, 16.3077, 15.9379, 15.5681, 15.1982, 14.8284, 19.8011, 19.2715, 18.7418, 18.2122, 17.6825, 17.1529, 16.6232, 16.0936, 15.564, 15.0343, 14.5047, 13.975, 13.4454, 12.9157, 12.3861, 19.5961, 18.9067, 18.2172, 17.5278, 16.8383, 16.1489, 15.4594, 14.77, 14.0805, 13.391, 12.7016, 12.0121, 11.3227, 10.6332, 9.94378, 19.3912, 18.5419, 17.6926, 16.8434, 15.9941, 15.1448, 14.2956, 13.4463, 12.5971, 11.7478, 10.8985, 10.0493, 9.2, 8.35074, 7.50147, 19.1862, 18.1771, 17.168, 16.159, 15.1499, 14.1408, 13.1318, 12.1227, 11.1136, 10.1045, 9.09546, 8.08639, 7.07732, 6.06825, 5.05917, 18.9812, 17.8123, 16.6434, 15.4746, 14.3057, 13.1368, 11.9679, 10.799, 9.63016, 8.46128, 7.2924, 6.12352, 4.95463, 3.78575, 2.61687]
+    },
+    {
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
+      },
+      "colorscale": [
+        [
+          0,
+          "#87CEEB"
+        ],
+        [
+          1,
+          "#87CEEB"
+        ]
+      ],
+      "frame": null,
+      "hovertemplate": "<b>hp: 300<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>",
+      "legendgroup": "surface 2",
+      "opacity": 0.6,
+      "showlegend": false,
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [14.5, 15.1, 15.7, 16.3, 16.9, 17.5, 18.1, 18.7, 19.3, 19.9, 20.5, 21.1, 21.7, 22.3, 22.9],
+      "z": [16.2227, 17.2911, 18.3596, 19.428, 20.4964, 21.5649, 22.6333, 23.7018, 24.7702, 25.8387, 26.9071, 27.9756, 29.044, 30.1124, 31.1809, 16.0177, 16.9263, 17.835, 18.7436, 19.6522, 20.5609, 21.4695, 22.3781, 23.2868, 24.1954, 25.104, 26.0127, 26.9213, 27.8299, 28.7386, 15.8127, 16.5615, 17.3104, 18.0592, 18.808, 19.5568, 20.3057, 21.0545, 21.8033, 22.5521, 23.301, 24.0498, 24.7986, 25.5475, 26.2963, 15.6077, 16.1968, 16.7858, 17.3748, 17.9638, 18.5528, 19.1418, 19.7309, 20.3199, 20.9089, 21.4979, 22.0869, 22.6759, 23.265, 23.854, 15.4028, 15.832, 16.2612, 16.6904, 17.1196, 17.5488, 17.978, 18.4072, 18.8364, 19.2656, 19.6948, 20.1241, 20.5533, 20.9825, 21.4117, 15.1978, 15.4672, 15.7366, 16.006, 16.2754, 16.5448, 16.8142, 17.0836, 17.353, 17.6224, 17.8918, 18.1612, 18.4306, 18.7, 18.9694, 14.9928, 15.1024, 15.212, 15.3216, 15.4312, 15.5408, 15.6504, 15.7599, 15.8695, 15.9791, 16.0887, 16.1983, 16.3079, 16.4175, 16.5271, 14.7878, 14.7376, 14.6874, 14.6372, 14.587, 14.5367, 14.4865, 14.4363, 14.3861, 14.3359, 14.2856, 14.2354, 14.1852, 14.135, 14.0848, 14.5829, 14.3728, 14.1628, 13.9528, 13.7427, 13.5327, 13.3227, 13.1127, 12.9026, 12.6926, 12.4826, 12.2726, 12.0625, 11.8525, 11.6425, 14.3779, 14.008, 13.6382, 13.2684, 12.8985, 12.5287, 12.1589, 11.789, 11.4192, 11.0494, 10.6795, 10.3097, 9.93984, 9.57001, 9.20017, 14.1729, 13.6433, 13.1136, 12.584, 12.0543, 11.5247, 10.995, 10.4654, 9.93574, 9.4061, 8.87645, 8.3468, 7.81716, 7.28751, 6.75787, 13.9679, 13.2785, 12.589, 11.8996, 11.2101, 10.5207, 9.8312, 9.14175, 8.45229, 7.76284, 7.07338, 6.38393, 5.69448, 5.00502, 4.31557, 13.763, 12.9137, 12.0644, 11.2152, 10.3659, 9.51663, 8.66737, 7.81811, 6.96884, 6.11958, 5.27032, 4.42105, 3.57179, 2.72253, 1.87327, 13.558, 12.5489, 11.5398, 10.5308, 9.52169, 8.51261, 7.50354, 6.49447, 5.4854, 4.47632, 3.46725, 2.45818, 1.44911, 0.440036, -0.569037, 13.353, 12.1841, 11.0152, 9.84636, 8.67747, 7.50859, 6.33971, 5.17083, 4.00195, 2.83307, 1.66419, 0.495305, -0.673576, -1.84246, -3.01134]
+    },
+    {
+      "error_x": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "error_y": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(44,160,44,1)"
+      },
+      "marker": {
+        "color": "rgba(44,160,44,1)",
+        "line": {
+          "color": "rgba(44,160,44,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "hp: 100",
+      "textfont": {
+        "color": "#87CEEB",
+        "size": 13
+      },
+      "textposition": "top right",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 22.9,
+      "z": 36.8091
+    },
+    {
+      "error_x": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "error_y": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(214,39,40,1)"
+      },
+      "marker": {
+        "color": "rgba(214,39,40,1)",
+        "line": {
+          "color": "rgba(214,39,40,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "hp: 300",
+      "textfont": {
+        "color": "#87CEEB",
+        "size": 13
+      },
+      "textposition": "bottom right",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 22.9,
+      "z": 31.1809
+    },
+    {
+      "error_x": {
+        "color": "rgba(148,103,189,1)"
+      },
+      "error_y": {
+        "color": "rgba(148,103,189,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#36525E",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(148,103,189,1)",
+        "line": {
+          "color": "rgba(148,103,189,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16],
+      "z": [24.522, 23.9175, 23.313, 22.7085, 22.104, 21.4995, 20.895, 20.2905, 19.686, 19.0815, 18.477, 17.8725, 17.268, 16.6635, 16.059]
+    },
+    {
+      "error_x": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "error_y": {
+        "color": "rgba(140,86,75,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#36525E",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(140,86,75,1)",
+        "line": {
+          "color": "rgba(140,86,75,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
+      "z": [31.6449, 29.9751, 28.3052, 26.6353, 24.9654, 23.2955, 21.6256, 19.9557, 18.2858, 16.6159, 14.946, 13.2761, 11.6062, 9.93636, 8.26646]
+    },
+    {
+      "error_x": {
+        "color": "rgba(227,119,194,1)"
+      },
+      "error_y": {
+        "color": "rgba(227,119,194,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 16<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 2",
+      "line": {
+        "color": "#36525E",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(227,119,194,1)",
+        "line": {
+          "color": "rgba(227,119,194,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16],
+      "z": [18.8938, 18.2893, 17.6848, 17.0803, 16.4758, 15.8713, 15.2668, 14.6623, 14.0578, 13.4533, 12.8488, 12.2443, 11.6398, 11.0353, 10.4308]
+    },
+    {
+      "error_x": {
+        "color": "rgba(127,127,127,1)"
+      },
+      "error_y": {
+        "color": "rgba(127,127,127,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 20<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 2",
+      "line": {
+        "color": "#36525E",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(127,127,127,1)",
+        "line": {
+          "color": "rgba(127,127,127,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
+      "z": [26.0167, 24.3468, 22.677, 21.0071, 19.3372, 17.6673, 15.9974, 14.3275, 12.6576, 10.9877, 9.31782, 7.64793, 5.97804, 4.30815, 2.63825]
+    },
+    {
+      "error_x": {
+        "color": "rgba(188,189,34,1)"
+      },
+      "error_y": {
+        "color": "rgba(188,189,34,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(188,189,34,1)"
+      },
+      "marker": {
+        "color": "rgba(188,189,34,1)",
+        "line": {
+          "color": "rgba(188,189,34,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "qsec: 20",
+      "textfont": {
+        "color": "#36525E",
+        "size": 13
+      },
+      "textposition": "top center",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 20,
+      "z": 31.6449
+    },
+    {
+      "error_x": {
+        "color": "rgba(23,190,207,1)"
+      },
+      "error_y": {
+        "color": "rgba(23,190,207,1)"
+      },
+      "frame": null,
+      "hoverinfo": "skip",
+      "legendgroup": "labels",
+      "line": {
+        "color": "rgba(23,190,207,1)"
+      },
+      "marker": {
+        "color": "rgba(23,190,207,1)",
+        "line": {
+          "color": "rgba(23,190,207,1)"
+        }
+      },
+      "mode": "text",
+      "name": "label",
+      "showlegend": false,
+      "text": "qsec: 16",
+      "textfont": {
+        "color": "#36525E",
+        "size": 13
+      },
+      "textposition": "top center",
+      "type": "scatter3d",
+      "x": 1.513,
+      "y": 16,
+      "z": 24.522
+    },
+    {
+      "error_x": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "error_y": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "frame": null,
+      "hovertemplate": ["<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "points",
+      "line": {
+        "color": "rgba(31,119,180,1)"
+      },
+      "marker": {
+        "color": "#444444",
+        "line": {
+          "color": "rgba(31,119,180,1)"
+        },
+        "size": 4
+      },
+      "mode": "markers",
+      "name": "points",
+      "showlegend": false,
+      "text": ["Mazda RX4", "Mazda RX4 Wag", "Datsun 710", "Hornet 4 Drive", "Hornet Sportabout", "Valiant", "Duster 360", "Merc 240D", "Merc 230", "Merc 280", "Merc 280C", "Merc 450SE", "Merc 450SL", "Merc 450SLC", "Cadillac Fleetwood", "Lincoln Continental", "Chrysler Imperial", "Fiat 128", "Honda Civic", "Toyota Corolla", "Toyota Corona", "Dodge Challenger", "AMC Javelin", "Camaro Z28", "Pontiac Firebird", "Fiat X1-9", "Porsche 914-2", "Lotus Europa", "Ford Pantera L", "Ferrari Dino", "Maserati Bora", "Volvo 142E"],
+      "type": "scatter3d",
+      "x": [2.62, 2.875, 2.32, 3.215, 3.44, 3.46, 3.57, 3.19, 3.15, 3.44, 3.44, 4.07, 3.73, 3.78, 5.25, 5.424, 5.345, 2.2, 1.615, 1.835, 2.465, 3.52, 3.435, 3.84, 3.845, 1.935, 2.14, 1.513, 3.17, 2.77, 3.57, 2.78],
+      "y": [16.46, 17.02, 18.61, 19.44, 17.02, 20.22, 15.84, 20, 22.9, 18.3, 18.9, 17.4, 17.6, 18, 17.98, 17.82, 17.42, 19.47, 18.52, 19.9, 20.01, 16.87, 17.3, 15.41, 17.05, 18.9, 16.7, 16.9, 14.5, 15.5, 14.6, 18.6],
+      "z": [21, 21, 22.8, 21.4, 18.7, 18.1, 14.3, 24.4, 22.8, 19.2, 17.8, 16.4, 17.3, 15.2, 10.4, 10.4, 14.7, 32.4, 30.4, 33.9, 21.5, 15.5, 15.2, 13.3, 19.2, 27.3, 26, 30.4, 15.8, 19.7, 15, 21.4]
+    }
+  ],
+  "layout": {
+    "hovermode": "closest",
+    "legend": {
+      "title": {
+        "text": ""
+      }
+    },
+    "margin": {
+      "b": 40,
+      "l": 60,
+      "r": 10,
+      "t": 37
+    },
+    "scene": {
+      "aspectmode": "cube",
+      "camera": {
+        "center": {
+          "x": 0,
+          "y": 0,
+          "z": -0.1
+        },
+        "eye": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.1
+        }
+      },
+      "xaxis": {
+        "title": "wt"
+      },
+      "yaxis": {
+        "title": "qsec"
+      },
+      "zaxis": {
+        "title": "mpg"
+      }
+    },
+    "showlegend": false,
+    "title": {
+      "font": {
+        "size": 13
+      },
+      "text": "mpg = -21 + 13.1*wt + 3.22*qsec - 0.0281*hp - 0.953*wt:qsec",
+      "x": 0.02,
+      "xanchor": "left",
+      "y": 0.98,
+      "yanchor": "top"
+    }
+  }
+}
+--- presets
+{
+  "default": {
+    "eye": {
+      "x": 1.25,
+      "y": 1.25,
+      "z": 1.25
+    }
+  },
+  "side": {
+    "eye": {
+      "x": 2.5,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "top": {
+    "eye": {
+      "x": 0,
+      "y": 0,
+      "z": 2.5
+    }
+  }
+}
+--- shell
+crosstalk 1.2.2
+htmlwidgets 1.6.4
+jquery 3.5.1
+plotly-binding 4.12.1
+plotly-htmlwidgets-css 2.25.2
+plotly-main 2.25.2
+typedarray 0.1

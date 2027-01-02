@@ -1,0 +1,3 @@
+warning
+`shadow_on` is ignored, because nothing casts a shadow.
+    Add 'shadow = TRUE', or name what should cast one, such as 'shadow = "slice"'.

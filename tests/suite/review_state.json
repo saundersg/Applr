@@ -1023,6 +1023,38 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_scatter_3d/argument_twice": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "f84f0dce81f6",
+    "parts": {
+      "main": "f84f0dce81f6"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/axis_not_predictor": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "57f4dd333997",
+    "parts": {
+      "main": "57f4dd333997"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_scatter_3d/builds_quietly": {
     "agent_note": "No conditions: a good model builds with no plotly warnings. As expected.",
     "rejection_note": "",
@@ -1039,43 +1071,91 @@
     "engine_version": "",
     "status": "Agent approved"
   },
-  "cond_scatter_3d/factor_in_formula": {
-    "agent_note": "One error naming both predictors and the likely cause. Reads well.",
+  "cond_scatter_3d/colour_chosen": {
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "2af493c2e3cd",
+    "fingerprint": "7daf295a465f",
     "parts": {
-      "main": "2af493c2e3cd"
+      "main": "7daf295a465f"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/factor_in_formula": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "128bea41d2b2",
+    "parts": {
+      "main": "128bea41d2b2"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/factor_predictor": {
-    "agent_note": "One error naming `Species` and \"factor\", pointing to geom_slice(). Reads well.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "0979f3ed98ab",
+    "fingerprint": "128bea41d2b2",
     "parts": {
-      "main": "0979f3ed98ab"
+      "main": "128bea41d2b2"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/held_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "7ab169c6862a",
+    "parts": {
+      "main": "7ab169c6862a"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/not_a_formula": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T10:35:25-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "c52916df4b0d",
+    "parts": {
+      "main": "c52916df4b0d"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/not_a_model": {
     "agent_note": "",
     "rejection_note": "",
     "who": "runner",
-    "when": "2026-12-31T13:14:28-0700",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
@@ -1088,36 +1168,148 @@
     "status": "Unreviewed"
   },
   "cond_scatter_3d/one_predictor": {
-    "agent_note": "One error with the count and an example. Reads well.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "affb5f568286",
+    "fingerprint": "128bea41d2b2",
     "parts": {
-      "main": "affb5f568286"
+      "main": "128bea41d2b2"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/residuals_held": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T10:35:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "4489bfd42aec",
+    "parts": {
+      "main": "4489bfd42aec"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/shadow_on_not_a_wall": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "649fb61805a9",
+    "parts": {
+      "main": "649fb61805a9"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/shadow_on_without_shadow": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "5e04ca69ba34",
+    "parts": {
+      "main": "5e04ca69ba34"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/shadow_unknown": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e142bf590b13",
+    "parts": {
+      "main": "e142bf590b13"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slice_color_not_a_color": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0f424b92902d",
+    "parts": {
+      "main": "0f424b92902d"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slice_not_on_axis": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "7548447ccf07",
+    "parts": {
+      "main": "7548447ccf07"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slice_out_of_range": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2026-12-31T13:08:19-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0e07e27efe06",
+    "parts": {
+      "main": "0e07e27efe06"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/three_predictors": {
-    "agent_note": "One error with the count and an example. Reads well.",
+    "agent_note": "",
     "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:16-0700",
+    "who": "runner",
+    "when": "2026-12-31T13:03:52-0700",
     "case": "cond_scatter_3d",
     "type": "conditions",
     "view": "text",
     "states": "conditions",
-    "fingerprint": "c8da4413de51",
+    "fingerprint": "240ac712f04a",
     "parts": {
-      "main": "c8da4413de51"
+      "main": "240ac712f04a"
     },
     "engine_version": "",
-    "status": "Agent approved"
+    "status": "Unreviewed"
   },
   "cond_scatter_3d/two_response_variables": {
     "agent_note": "One error naming `I(mpg + hp)` and the count. Reads well.",
@@ -1134,6 +1326,22 @@
     },
     "engine_version": "",
     "status": "Agent approved"
+  },
+  "cond_scatter_3d/unknown_argument": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "cdcd97cbbe4e",
+    "parts": {
+      "main": "cdcd97cbbe4e"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_slice_2d/band_on_factor": {
     "agent_note": "",
@@ -2128,17 +2336,17 @@
     "status": "Agent approved"
   },
   "look_exact_fit/scatter_3d": {
-    "agent_note": "The surface cuts each point in half from the default, front and side cameras. The widget_scatter_3d surfaces go through scattered data, so they could be slightly off, or have the axes swapped, without it being obvious.",
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-12-30T12:05:23-0700",
+    "when": "2027-01-01T10:08:39-0700",
     "case": "look_exact_fit",
     "type": "plotly_3d",
     "view": "states",
     "states": ["default", "front", "side"],
-    "fingerprint": "d8698c50ddf6",
+    "fingerprint": "4c23fde39024",
     "parts": {
-      "figure": "5cf6283be727",
+      "figure": "a8062286f1a5",
       "presets": "ed823597472b",
       "shell": "3634b05d2a92"
     },
@@ -2253,6 +2461,22 @@
     "fingerprint": "b3627706bfea",
     "parts": {
       "main": "b3627706bfea"
+    },
+    "engine_version": "2.0",
+    "status": "Agent approved"
+  },
+  "look_groups/held_overall": {
+    "agent_note": "Right for the current default: with Petal.Length at 3.758 for every species, setosa's line is far above its points and virginica's below. The other outputs here hold nothing so far from a group's data.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:53:36-0700",
+    "case": "look_groups",
+    "type": "static_plot",
+    "view": "image",
+    "states": "plot",
+    "fingerprint": "ed5769283ecc",
+    "parts": {
+      "main": "ed5769283ecc"
     },
     "engine_version": "2.0",
     "status": "Agent approved"
@@ -2945,24 +3169,6 @@
     "engine_version": "2.0",
     "status": "Agent approved"
   },
-  "scatter_3d_two_predictors/widget": {
-    "agent_note": "Demo: mpg ~ wt + hp, a flat translucent plane through the points, axis titles wt, hp, mpg, readable from all three cameras. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
-    "rejection_note": "",
-    "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
-    "case": "scatter_3d_two_predictors",
-    "type": "plotly_3d",
-    "view": "states",
-    "states": ["default", "top", "side"],
-    "fingerprint": "929bf6d0e5f6",
-    "parts": {
-      "figure": "40a26a277e02",
-      "presets": "4d0746003d0e",
-      "shell": "3634b05d2a92"
-    },
-    "engine_version": "",
-    "status": "Agent approved"
-  },
   "single_predictor_line/plot": {
     "agent_note": "Demo: one predictor, skyblue line through the points, title, default theme.",
     "rejection_note": "",
@@ -3092,17 +3298,35 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d/curved": {
-    "agent_note": "mpg ~ wt + I(wt^2) + hp with a purple-to-orange gradient: a curved translucent surface, points readable through it from default, top and side. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "agent_note": "The surface bends along wt, and the points follow the purple to orange gradient named mpg.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
+    "when": "2026-12-31T13:08:49-0700",
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
     "states": ["default", "top", "side"],
-    "fingerprint": "d9ce10a86df1",
+    "fingerprint": "76106bca190c",
     "parts": {
-      "figure": "02e2e057a8fa",
+      "figure": "33f24ae55595",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d/flat": {
+    "agent_note": "The plot that was scatter_3d_two_predictors/widget, moved here unchanged: a flat surface through the points. Unlike curved and twisted, it is the simplest case.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:19:23-0700",
+    "case": "widget_scatter_3d",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "dae7e8387dee",
+    "parts": {
+      "figure": "084c22cb926c",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -3110,17 +3334,287 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d/twisted": {
-    "agent_note": "Interaction surface for iris: nearly flat from the default camera, its twist plain from the side. Points readable. In every camera a stray 'trace 0' legend entry overlaps the colour bar's title in the top-right corner (the marker trace's legend isn't turned off), and the surface uses plotly's default colourscale, unrelated to the marker gradient.",
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2026-11-11T20:10:30-0700",
+    "when": "2027-01-01T10:08:46-0700",
     "case": "widget_scatter_3d",
     "type": "plotly_3d",
     "view": "states",
     "states": ["default", "top", "side"],
-    "fingerprint": "ce0725f6ae52",
+    "fingerprint": "7316e6416605",
     "parts": {
-      "figure": "ca1c298ff9e6",
+      "figure": "b32ec22ef099",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/band": {
+    "agent_note": "Only the label colour changed: it is now the surface's own skyblue, as geom_slice_text() colours 2D labels. Paler than before, but readable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:52:06-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "a6cdad4f8ab2",
+    "parts": {
+      "figure": "2a98363c0f8e",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/held": {
+    "agent_note": "Only the label colour changed: it is now the surface's own skyblue, as geom_slice_text() colours 2D labels. Paler than before, but readable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:52:12-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "f8981fc2c82b",
+    "parts": {
+      "figure": "8c6c2d2c1efb",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/held_slices": {
+    "agent_note": "Now made with label = TRUE: dark blue qsec labels on the lines, skyblue hp labels on the surfaces. One point overlaps the 16, still readable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:24-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "75327e5dec38",
+    "parts": {
+      "figure": "8da90354e77a",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/hidden_surface": {
+    "agent_note": "Slices aren't labelled by default any more; the text lists cyl 4, 6, 8 and each line sits at its value on the axis.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:27-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "a791769f6c60",
+    "parts": {
+      "figure": "d4efb8d35ad6",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/interval": {
+    "agent_note": "Points are now plain dark with no colour bar, matching the 2D plots, and all stay readable through the skyblue surface.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T10:08:52-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "e7976bc868c5",
+    "parts": {
+      "figure": "5ff5816847ca",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/interval_slice": {
+    "agent_note": "The slice is now a sheet through the interval with its line on the surface. The interval is thin here, so the sheet is too, which is true to the model.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:20-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "67939a5edf14",
+    "parts": {
+      "figure": "5f8373a4962f",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/levels": {
+    "agent_note": "Catches what the single-surface outputs can't: three surfaces in their points' colours, each ending with its own data, with residuals in the same colour.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2026-12-31T13:08:50-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "aa37b6b54c58",
+    "parts": {
+      "figure": "4eb82cfe625b",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/levels_held_at_overall_mean": {
+    "agent_note": "Right for the current default: Petal.Length is 3.758 for every species, so setosa's surface floats above its points and virginica's sits below. levels can't show this, as it holds nothing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T09:53:33-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "ad999cd3f6fa",
+    "parts": {
+      "figure": "2672743f34fb",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/slice": {
+    "agent_note": "The line is now thinner and a dark shade of the surface. It still stands out, and both lines of text are there.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:16-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "059bbea1a647",
+    "parts": {
+      "figure": "0d834b6ad362",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_more/solid": {
+    "agent_note": "Only the label colour changed: it is now the surface's own skyblue, as geom_slice_text() colours 2D labels. Paler than before, but readable.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T11:52:09-0700",
+    "case": "widget_scatter_3d_more",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "78a6fc11785d",
+    "parts": {
+      "figure": "ce54a7020359",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/band": {
+    "agent_note": "Both sheets fill the band exactly, edged thinly in dark blue, and the text lists qsec 16 and 20. interval_slice has a middle line and no edges; this has edges and no middle.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:37:58-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "3332f4d9d7e6",
+    "parts": {
+      "figure": "c2b3c4e6060e",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/both_axes": {
+    "agent_note": "As asked: each label sits at the end of its prediction line, not the sheet's corner. The hp labels are slightly muted through the interval but readable from every sampled angle.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T23:04:02-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "da1648378e76",
+    "parts": {
+      "figure": "66eb7fae9569",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/shadow": {
+    "agent_note": "The back wall shows both slices, the points and the band's faint outline; the floor lines sit at qsec 16 and 20. The only output with all three kinds of shadow.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:05-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "2f4f7e3172a1",
+    "parts": {
+      "figure": "6b1d996ac303",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/shadow_levels": {
+    "agent_note": "Red and teal each cast shadows in their own colour on both walls and the floor. Busy, but it is the one output where a shadow could take the wrong level's colour.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:09-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "a23030ea020a",
+    "parts": {
+      "figure": "0e9c58a82076",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/slice_color": {
+    "agent_note": "Only the labels moved, to the end of each prediction line, where they sit clear of the sheets in matching colours.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T23:04:05-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": ["default", "top", "side"],
+    "fingerprint": "35c68651c86b",
+    "parts": {
+      "figure": "1f0f179268da",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },

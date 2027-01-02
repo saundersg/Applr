@@ -1,2 +1,6 @@
 # LF everywhere, on Windows too, so edits and scripts never mix line endings.
 * text=auto eol=lf
+
+# Merging keeps the decisions of both branches. Each clone needs
+# `git config merge.conflictStyle diff3` for that: see tests/suite/README.md.
+tests/suite/human_decisions.json merge=union

@@ -43,7 +43,7 @@ register_output_type(
   render = function(built, state, file, live) screenshot_state(live, state, file),
   view = "states",
   format = "png",
-  demo = "scatter_3d_two_predictors",
+  demo = "widget_scatter_3d",
   mutations = list(
     layout = function(x) { x$object <- plotly::layout(x$object, title = "Mutated"); x },
     style = function(x) { x$object <- plotly::style(x$object, opacity = 0.5, traces = 1); x },
