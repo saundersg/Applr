@@ -76,6 +76,59 @@ test_that("list and diff work; approval requires a note and rejection stores it"
   expect_equal(c(rec$status, rec$rejection_note, rec$who), c("Rejected", "Title wrong.", "agent"))
 })
 
+test_that("prune deletes only records no case produces, with their forms and views", {
+  paths <- temp_paths()
+  run_suite(case_copy(), paths)
+  old <- "single_predictor_line/old"
+  state <- read_state(paths)
+  state[[old]] <- state[[id]]
+  state[["gone_case/plot"]] <- state[[id]]
+  write_state(state, paths)
+  write_form(paths$forms, old, "old")
+  write_form(paths$approved, old, "old")
+
+  report <- run_suite(case_copy(), paths)
+  expect_setequal(leftover_records(report, paths = paths), c(old, "gone_case/plot"))
+  expect_equal(leftover_records(report, "single_predictor_line", paths), old)
+
+  expect_equal(prune_records(case_copy(), paths, "single_predictor_line")$deleted, old)
+  expect_setequal(names(read_state(paths)), c(id, "gone_case/plot"))
+  expect_equal(read_state(paths)[[id]], state[[id]])
+  expect_equal(list.files(paths$forms, "[.]txt$", recursive = TRUE), "single_predictor_line__plot.txt")
+  expect_true(file.exists(view_file(paths)))
+
+  expect_equal(prune_records(case_copy(), paths)$deleted, "gone_case/plot")
+  expect_error(prune_records(case_copy(), paths, "nope"), "No such case: nope")
+})
+
+test_that("prune keeps every record of a case that fails", {
+  paths <- temp_paths()
+  run_suite(case_copy(), paths)
+  state <- read_state(paths)
+  state[["single_predictor_line/old"]] <- state[[id]]
+  write_state(state, paths)
+  before <- read_state(paths)
+  broken <- case_copy(edit = c("geom_slice(model)", "ggplot2::geom_line(ggplot2::aes(y = 0 * x))"))
+  expect_equal(prune_records(broken, paths), list(deleted = character(), skipped = "single_predictor_line"))
+  expect_equal(read_state(paths), before)
+})
+
+test_that("writing the review state back unchanged gives the same file", {
+  paths <- temp_paths()
+  write_state(list("a/w" = list(states = c("default", "top")), "b/p" = list(states = "plot")), paths)
+  before <- readLines(paths$state)
+  write_state(read_state(paths), paths)
+  expect_equal(readLines(paths$state), before)
+})
+
+test_that("forms and the review state are written with LF line endings", {
+  paths <- temp_paths()
+  run_suite(case_copy(), paths)
+  for (f in c(paths$state, file.path(paths$forms, "single_predictor_line__plot.txt"))) {
+    expect_false(as.raw(13) %in% readBin(f, "raw", file.size(f)))
+  }
+})
+
 test_that("an agent's decisions never write Human approved", {
   paths <- temp_paths()
   run_suite(case_copy(), paths)

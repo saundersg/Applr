@@ -5,7 +5,9 @@
 #   Rscript tests/suite/suite.R diff <id>
 #   Rscript tests/suite/suite.R approve <id> "<note>"
 #   Rscript tests/suite/suite.R reject  <id> "<note>"
+#   Rscript tests/suite/suite.R prune [<case> ...]
 #   Rscript tests/suite/suite.R variant <bundle> <id> "<what differs>"
+# `prune` deletes the records of outputs that were renamed or removed.
 # `variant` approves a platform variant from a CI run's downloaded bundle.
 # Each prints the review page link for the outputs it names; the page itself
 # is started with tests/suite/review.R.
@@ -21,12 +23,19 @@ switch(cmd,
     cases <- args[-1]
     if (!length(cases)) {
       stop("Name the cases that cover your change: suite.R run <case> ...\n",
-           "`run all` runs every case, which takes about 90 seconds.", call. = FALSE)
+           "`run all` runs every case, which takes about two minutes.", call. = FALSE)
     }
     r <- run_suite(cases = if (!identical(cases, "all")) cases)
     for (id in names(r)) cat(sprintf("%-40s %s\n", id, r[[id]]))
     nxt <- run_next_steps(r)
     if (length(nxt$lines)) cat("", nxt$lines, sep = "\n")
+    gone <- leftover_records(r, if (!identical(cases, "all")) cases)
+    if (length(gone)) {
+      cat("\nNo case produces these recorded outputs any more, and CI stops on them.\n",
+          "If you meant to rename or remove them, run `suite.R prune ",
+          paste(unique(sub("/.*", "", gone)), collapse = " "), "`:\n",
+          sprintf("  %s\n", gone), sep = "")
+    }
     g <- update_case_groups("tests/testthat", "tests/suite/case_groups.txt")
     if (length(g$added)) {
       cat("\n", sprintf("New group \"%s\" added to tests/suite/case_groups.txt.\n", g$added),
@@ -58,6 +67,14 @@ switch(cmd,
     note <- if (length(args) >= 3) args[[3]] else ""
     agent_decide(args[[2]], cmd, note)
     cat(args[[2]], "->", review_records()[[args[[2]]]]$status, "\n  ", review_url(args[[2]]), "\n")
+  },
+  prune = {
+    p <- prune_records(cases = if (length(args) > 1) args[-1])
+    if (length(p$deleted)) cat("Deleted:\n", sprintf("  %s\n", p$deleted), sep = "") else cat("Nothing to delete.\n")
+    if (length(p$skipped)) {
+      cat("Skipped, because their expectations fail:\n", sprintf("  %s\n", p$skipped), sep = "")
+      quit(status = 1)
+    }
   },
   variant = {
     rec <- agent_approve_variant(args[[2]], args[[3]], if (length(args) >= 4) args[[4]] else "")
