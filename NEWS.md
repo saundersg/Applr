@@ -1,4 +1,4 @@
-# Applr (development version)
+# Applr 1.3.0
 
 * `scatter_3d()` now takes any model with at least two numeric predictors.
   Predictors off the axes are held (`predict_vars`), drawn as one surface per

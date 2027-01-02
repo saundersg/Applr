@@ -284,7 +284,7 @@ ggplot(iris, aes(Sepal.Length, Petal.Length, color = Species)) +
 - `?geom_slice_text` and `?geom_slice_subtitle` cover label styles,
   placement, and `prepend`/`append` text.
 - `?slice_2d` and `?add_slice_2d` draw the same slices in base graphics.
-- `?scatter_3d` (or `autoplot(model, type = "3d")`) shows a model with two
-  numeric predictors as an interactive 3-D surface.
+- `?scatter_3d` (or `autoplot(model, type = "3d")`) shows a model with at
+  least two numeric predictors as an interactive 3-D surface.
 - `?lm_equation` and `?lm_latex` turn the fitted model into text or LaTeX for
   reports, and `?diagnose` draws the standard residual plots.

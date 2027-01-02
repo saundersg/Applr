@@ -60,7 +60,6 @@ date: "2026-07-11"
 
 ## scatter_3d
 
-- [ ] Refresh the README: `README.Rmd` still says models must have exactly two numeric predictors, and its alt text says the points run blue to yellow
 - [ ] Sliders, on their own branch: plotly's own can't be combined, so they need JavaScript (see the slider prototypes). A single plotly slider was built and then taken out; see "Take the slider out of scatter_3d()" in the git log
 - [ ] Label intervals in the legend
 - [ ] Show where the data is: fade or trim the corners of a surface that no point is near
