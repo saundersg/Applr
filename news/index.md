@@ -1,5 +1,13 @@
 # Changelog
 
+## Applr 1.2.1
+
+No changes to how the package behaves.
+
+- Two README figures show equations as Applr now writes them, without
+  [`I()`](https://rdrr.io/r/base/AsIs.html).
+- Internal changes to the test suite and its checks.
+
 ## Applr 1.2.0
 
 ### New features
