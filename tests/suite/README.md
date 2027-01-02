@@ -68,6 +68,17 @@ in `review_state.json`. A decision for an older fingerprint has no effect, so
 a changed output is Unreviewed again without anyone editing the decisions.
 `list`, the agent commands and the review page all read status through it.
 
+**Merging branches.** `.gitattributes` has git keep both branches' decisions
+(`merge=union`). Run this once in each clone, or the merge looks clean but
+leaves invalid JSON, which `read_decisions()` stops on:
+
+```sh
+git config merge.conflictStyle diff3
+```
+
+GitHub's merge button doesn't have the setting. If both branches have new
+decisions, merge `main` into the branch locally first.
+
 A human approval also keeps that version's form (`forms/approved/`) and views
 (`tests/output/approved/`). They are what `diff` and the page's comparison are
 taken against, so both always show what changed since the maintainer last

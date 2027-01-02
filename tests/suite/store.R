@@ -46,7 +46,11 @@ write_lf <- function(lines, path) {
 
 read_decisions <- function(paths) {
   if (!file.exists(paths$decisions)) return(list())
-  jsonlite::read_json(paths$decisions)
+  tryCatch(jsonlite::read_json(paths$decisions), error = function(e) {
+    stop("human_decisions.json is not valid JSON, probably because branches were merged without this clone's git setting.\n",
+         "Undo the merge, run `git config merge.conflictStyle diff3`, and merge again.\n",
+         conditionMessage(e), call. = FALSE)
+  })
 }
 
 # The one place an output's review status is worked out (spec: "Review state
