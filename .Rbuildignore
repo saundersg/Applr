@@ -5,6 +5,7 @@
 ^LICENSE\.md$
 ^\.claude$
 ^\.gitignore$
+^\.gitattributes$
 ^CLAUDE\.md$
 ^README\.Rmd$
 ^for_devs$
