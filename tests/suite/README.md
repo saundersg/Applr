@@ -151,7 +151,7 @@ Two entries in `.claude/settings.json` block any agent write to
 `Edit(tests/suite/human_decisions.json)`, covers the file-edit tools.
 `.claude/hooks/protect_human_decisions.R`, a PreToolUse hook on `Bash` and
 `PowerShell`, blocks commands that name the file, unless they only read it with
-the likes of `cat`, `grep` and `git diff`. A script that merely mentions the file
+the likes of `cat`, `grep` and `git diff`, or stage and commit it. A script that merely mentions the file
 is blocked too, so change such files with the edit tools. The project `.Rprofile` attaches devtools only in interactive
 sessions, so the hook's `Rscript` starts quickly. It's a guardrail against careless agents, not a lock (spec: *Human
 authority*). `unit/test-hook.R` shows a blocked edit, blocked shell writes,
