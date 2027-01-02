@@ -3241,6 +3241,28 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "widget_scatter_3d_slices/both_axes": {
+    "agent_note": "The wt 3 sheet crosses the hp 100 and 250 sheets, the lines meet on the surface, and each label sits at its own end. Every other output slices one axis only, so none shows sheets crossing.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:56:49-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "140123694433",
+    "parts": {
+      "figure": "3e186d68c854",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
   "widget_scatter_3d_slices/shadow": {
     "agent_note": "The back wall shows both slices, the points and the band's faint outline; the floor lines sit at qsec 16 and 20. The only output with all three kinds of shadow.",
     "rejection_note": "",

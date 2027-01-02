@@ -9,24 +9,36 @@ few <- lm(mpg ~ wt * cyl, mtcars)
 gears <- transform(mtcars, am = factor(am, labels = c("automatic", "manual")))
 geared <- lm(mpg ~ wt * am + hp, gears)
 
-band_args <- list(three, n = 15, x = ~wt, y = ~qsec, band = "hp", slice = list(qsec = c(16, 20)))
-band <- function(...) do.call(scatter_3d, utils::modifyList(band_args, list(...)))
+band_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp", slice = list(qsec = c(16, 20)))
+shadow_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp", slice = list(qsec = c(16, 20)),
+                          shadow = TRUE)
+both_axes_plot <- scatter_3d(curved, n = 15, interval = "prediction", slice = list(wt = 3, hp = c(100, 250)),
+                             label = "slice")
+shadow_levels_plot <- scatter_3d(geared, n = 15, color = ~am, interval = "confidence", slice = list(hp = 110),
+                                 shadow = c("slice", "point"), shadow_on = list(mpg ~ wt, mpg ~ hp, hp ~ wt))
+slice_color_plot <- scatter_3d(few, n = 15, x = ~wt, y = ~cyl, interval = "confidence", surface = FALSE,
+                               slice = list(cyl = c(4, 6, 8)), slice_color = TRUE, label = "slice", shadow = "slice")
 
-judged_output("band", band(),
+judged_output("band", band_plot,
               title = "Slices through a band",
               checks = "Each slice is an upright sheet filling the band, edged in dark blue along the top and bottom. Nothing sticks out of the band.")
-judged_output("shadow", band(shadow = TRUE),
+judged_output("both_axes", both_axes_plot,
+              title = "Slices on both axes",
+              checks = "One slice at a weight crosses two at a horsepower, and their lines meet where they cross. Each is labelled at its end.")
+judged_output("shadow", shadow_plot,
               title = "Everything's shadow",
               checks = "On the back wall, the slices' shadows make the 2D plot of mpg against wt, with the points and the band's outline. The floor shows where each slice is.")
-judged_output("shadow_levels", scatter_3d(geared, n = 15, color = ~am, interval = "confidence", slice = list(hp = 110),
-                                          shadow = c("slice", "point"), shadow_on = list(mpg ~ wt, mpg ~ hp, hp ~ wt)),
+judged_output("shadow_levels", shadow_levels_plot,
               title = "Shadows in each level's colour, on all three walls",
               checks = "Each level's slice and points cast shadows in their own colour. Edge on and on the floor, a slice's shadow is a straight line.")
-judged_output("slice_color", scatter_3d(few, n = 15, x = ~wt, y = ~cyl, interval = "confidence", surface = FALSE,
-                                        slice = list(cyl = c(4, 6, 8)), slice_color = TRUE, label = "slice", shadow = "slice"),
+judged_output("slice_color", slice_color_plot,
               title = "A colour per slice",
               checks = "With the surface hidden, each cylinder count is a sheet in its own colour, with its label and its shadow to match.")
 
+# band_plot with something changed
+band <- function(..., slice = list(qsec = c(16, 20))) {
+  scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp", slice = slice, ...)
+}
 slice_lines <- function(widget) Filter(function(t) t$name != "shadow", traces_of(widget, "scatter3d", "lines"))
 slice_sheets <- function(widget) Filter(function(t) t$opacity == 0.7, traces_of(widget, "surface"))
 shadows_of <- function(widget) Filter(function(t) identical(t$name, "shadow"), figure(widget)$data)
@@ -58,6 +70,20 @@ test_that("A slice through an interval is the line and ribbon geom_slice() draws
   lines <- slice_lines(plot)
   expect_length(lines, 1)
   expect_equal(as.vector(lines[[1]]$z), flat$y)
+})
+
+test_that("Slices on both axes are each the line geom_slice() draws along the other axis.", {
+  lines <- slice_lines(both_axes_plot)
+  expect_length(lines, 3)
+  across_hp <- slice_data(ggplot(mtcars, aes(hp, mpg)) + geom_slice(curved, n = 15, predict_vars = list(wt = 3)))
+  expect_equal(as.vector(lines[[1]]$y), across_hp$x)
+  expect_equal(as.vector(lines[[1]]$z), across_hp$y)
+  for (i in 1:2) {
+    across_wt <- slice_data(ggplot(mtcars, aes(wt, mpg)) +
+                              geom_slice(curved, n = 15, predict_vars = list(hp = c(100, 250)[i])))
+    expect_equal(as.vector(lines[[i + 1]]$x), across_wt$x)
+    expect_equal(as.vector(lines[[i + 1]]$z), across_wt$y)
+  }
 })
 
 test_that("A slice's shadow on the wall it faces is the slice itself, flattened.", {
@@ -124,8 +150,8 @@ test_that("A transformed axis can be named as shown or by its variable.", {
 
 test_that("By default, shadows fall on the wall each slice faces and on the floor.", {
   faced <- function(slice, walls) {
-    expect_equal(plot_seen(band(slice = NULL, shadow = TRUE, slices = slice)),
-                 plot_seen(band(slice = NULL, shadow = TRUE, slices = slice, shadow_on = walls)))
+    expect_equal(plot_seen(band(shadow = TRUE, slice = slice)),
+                 plot_seen(band(shadow = TRUE, slice = slice, shadow_on = walls)))
   }
   faced(list(qsec = 18), list(mpg ~ wt, qsec ~ wt))
   faced(list(wt = 3), list(mpg ~ qsec, qsec ~ wt))
