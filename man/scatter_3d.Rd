@@ -16,12 +16,17 @@ scatter_3d(
   interval = "none",
   band = FALSE,
   slice = list(),
+  slice_color = FALSE,
+  surface = TRUE,
+  shadow = FALSE,
+  shadow_on = NULL,
+  label = c("band", "predict_vars"),
   residuals = FALSE,
   back_transform = NULL,
   full_range = FALSE,
   opacity = 0.6,
   subtitle = TRUE,
-  surface = TRUE
+  ...
 )
 }
 \arguments{
@@ -55,15 +60,37 @@ crossed.}
 with \code{band}.}
 
 \item{band}{Draw the reach of one predictor as a closed shape between the
-surfaces at each end of its range, each labelled with its value. Takes the same values as in
-\code{\link[=geom_slice]{geom_slice()}}. Raise \code{opacity} to 1 for a solid, which hides the points
-inside it.}
+surfaces at each end of its range, each labelled with its value. Takes the
+same values as in \code{\link[=geom_slice]{geom_slice()}}. Raise \code{opacity} to 1 for a solid, which
+hides the points inside it.}
 
 \item{slice}{A named list of values for the predictors on the axes, such as
-\code{slice = list(hp = 110)}. Each value draws a line on the surface: the same
-line \code{\link[=geom_slice]{geom_slice()}} draws in 2D. Several lines are labelled with their
-values; a single one is named above the plot. A surface that doesn't reach the value gets
-no line.}
+\code{slice = list(hp = 110)}. Each value draws what \code{\link[=geom_slice]{geom_slice()}} draws in 2D: a
+line on the surface, or an upright sheet through its interval or band. A
+surface that doesn't reach the value isn't sliced.}
+
+\item{slice_color}{Colors for the slices: \code{FALSE} (default) for shades of the
+surface's own, \code{TRUE} for a different one each, or a vector of colors.}
+
+\item{surface}{If \code{FALSE}, leave the surfaces out and keep everything else
+where it was. Useful with \code{slice} when an axis variable takes only a few
+values, because a surface also fills the gaps between them.}
+
+\item{shadow}{What casts a shadow on the walls behind the plot: any of
+\code{"surface"}, \code{"slice"} and \code{"point"}, \code{TRUE} for all of them, or \code{FALSE}
+(default) for none. A slice's shadow is its \code{\link[=geom_slice]{geom_slice()}} plot. Shadows stay
+on their walls when you turn the plot.}
+
+\item{shadow_on}{The walls that shadows fall on, each named by the two axes it
+shows, in either order. For a plot of \code{mpg} over \code{wt} and \code{hp}, \code{mpg ~ wt}
+and \code{mpg ~ hp} are walls and \code{hp ~ wt} is the floor. Give several as a
+\code{list()}. By default, the wall each slice faces and the floor.}
+
+\item{label}{What to label on the plot with its value: any of \code{"slice"},
+\code{"band"} and \code{"predict_vars"}, \code{TRUE} for all of them, or \code{FALSE} for none.
+By default slices aren't labelled, because you can read them off their axis.
+What isn't labelled is listed above the plot, and so is a predictor held at a
+single value.}
 
 \item{residuals}{If \code{TRUE}, join each point to its own prediction. Needs every
 predictor to be on an axis or pinned by the colour, because otherwise the
@@ -81,11 +108,10 @@ stopping at its own group's data range.}
 \item{opacity}{How solid the surfaces are, from 0 to 1 (default 0.6).}
 
 \item{subtitle}{If \code{TRUE} (default), describe the model above the plot: its
-equation, any held values and a single slice.}
+equation, and the values that aren't labelled on it.}
 
-\item{surface}{If \code{FALSE}, leave the surfaces out and keep everything else
-where it was. Useful with \code{slice} when an axis variable takes only a few
-values, because a surface also fills the gaps between them.}
+\item{...}{Other spellings of the arguments above: British (\code{colour}) or
+plural (\code{slices}, \code{slice_colors}, \code{labels}). Anything else is an error.}
 }
 \value{
 A plotly object (an interactive 3D plot). When printed — e.g. at
@@ -119,8 +145,11 @@ if (interactive()) {
   model <- lm(mpg ~ wt + I(wt^2) + hp, data = mtcars)
   scatter_3d(model, residuals = TRUE)
 
-  # The line geom_slice() would draw at hp = 110, on the surface it cuts
+  # What geom_slice() would draw at hp = 110, where it cuts the surface. Its
+  # shadow on the wall is the 2D plot.
   scatter_3d(model, slice = list(hp = 110))
+  scatter_3d(model, slice = list(hp = 110), interval = "confidence",
+             shadow = c("slice", "point"))
 
   # A categorical predictor becomes one surface per level
   scatter_3d(lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris))

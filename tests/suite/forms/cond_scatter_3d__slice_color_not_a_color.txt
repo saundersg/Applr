@@ -1,0 +1,3 @@
+error
+`slice_color` must be TRUE, FALSE, or a vector of colors.
+    For example, 'slice_color = TRUE' or 'slice_color = c("red", "orange")'.

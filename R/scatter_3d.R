@@ -10,11 +10,104 @@
 #   surface_list()      one entry per surface: its fixed values, colour and grid.
 #   surface_heights()   the only place the model is evaluated. It returns the
 #                       heights of everything drawn from a surface (the surface,
-#                       its interval or band, its slice lines).
+#                       its interval or band, its slices).
 #   scatter_3d()        turns those into plotly traces.
 #
 # Everything about *values* (imputing, coercing, bands, back-transforms) is
 # geom_slice()'s own code, so the two functions cannot drift apart.
+
+# ---------------------------------------------------------------------------
+# Arguments
+# ---------------------------------------------------------------------------
+
+# Other spellings of scatter_3d()'s arguments: British, singular and plural.
+SURFACE_ARG_ALIASES <- c(
+  colour = "color", colours = "colors", predict_var = "predict_vars",
+  intervals = "interval", bands = "band", slices = "slice",
+  slice_colors = "slice_color", slice_colour = "slice_color", slice_colours = "slice_color",
+  surfaces = "surface", residual = "residuals", shadows = "shadow", labels = "label",
+  fullrange = "full_range"
+)
+
+canonical_args <- function(names) {
+  known <- names %in% names(SURFACE_ARG_ALIASES)
+  names[known] <- SURFACE_ARG_ALIASES[names[known]]
+  names
+}
+
+# Move what the user gave under another spelling into the argument itself. It
+# stays unevaluated, like any argument, so surface_quosure() can still catch a
+# missing `~`.
+use_arg_aliases <- function(call, env) {
+  given <- names(call$...) %||% rep("", length(call$...))
+  arg <- canonical_args(given)
+  for (i in seq_along(given)) {
+    if (!given[i] %in% names(SURFACE_ARG_ALIASES)) {
+      known <- setdiff(names(formals(scatter_3d)), "...")
+      distance <- utils::adist(given[i], known)
+      slice_abort(
+        what = if (nzchar(given[i])) {
+          paste0("scatter_3d() has no argument `", given[i], "`.")
+        } else {
+          "scatter_3d() was given more unnamed arguments than it takes."
+        },
+        hint = if (!nzchar(given[i])) {
+          "Name them, such as 'slice = list(hp = 110)'."
+        } else if (min(distance) <= 2) {
+          paste0("Did you mean `", known[which.min(distance)], "`?")
+        } else {
+          "See '?scatter_3d' for the arguments it takes."
+        }
+      )
+    }
+    if (arg[i] %in% c(names(call), arg[-i])) {
+      slice_abort(
+        what = paste0("`", arg[i], "` was given twice, once as `", given[i], "`."),
+        hint = "They are the same argument; use only one."
+      )
+    }
+  }
+  lapply(seq_along(given), function(i) {
+    force(i)
+    delayedAssign(arg[i], eval(call("...elt", i), env), assign.env = env)
+  })
+}
+
+# `shadow` and `label` take TRUE (everything), FALSE, or the names of some parts.
+check_surface_parts <- function(value, arg, parts) {
+  if (isTRUE(value)) return(parts)
+  if (isFALSE(value) || is.null(value)) return(character())
+  aliases <- c(surfaces = "surface", slices = "slice", points = "point", bands = "band",
+               predict_var = "predict_vars")
+  value <- unlist(value)
+  known <- value %in% names(aliases)
+  value[known] <- aliases[value[known]]
+  if (!is.character(value) || !all(value %in% parts)) {
+    slice_abort(
+      what = paste0("`", arg, "` must be TRUE, FALSE, or any of ", paste0('"', parts, '"', collapse = ", "), "."),
+      hint = paste0("For example, '", arg, " = c(\"", parts[1], "\", \"", parts[2], "\")'.")
+    )
+  }
+  unique(value)
+}
+
+# One colour per slice, or NULL to leave slices in their surface's colour.
+surface_slice_colors <- function(slice_color, k) {
+  if (isFALSE(slice_color) || is.null(slice_color) || k == 0) return(NULL)
+  if (isTRUE(slice_color)) return(discrete_colors(k))
+  tryCatch(
+    {
+      stopifnot(is.character(slice_color), !is.na(slice_color))
+      discrete_colors(k, slice_color)
+    },
+    error = function(e) {
+      slice_abort(
+        what = "`slice_color` must be TRUE, FALSE, or a vector of colors.",
+        hint = "For example, 'slice_color = TRUE' or 'slice_color = c(\"red\", \"orange\")'."
+      )
+    }
+  )
+}
 
 # ---------------------------------------------------------------------------
 # Choosing the axes and the colour
@@ -272,7 +365,7 @@ surface_spec <- function(model, mapping, data, predict_vars, band, slice,
 
 # One entry per surface: a colour level crossed with every combination of held
 # values, each over its own level's data range (or the whole plot's). `chosen` holds
-# the values that tell it from the others.
+# the values that tell it from the others, and `first` marks one per level.
 surface_list <- function(spec, n, full_range) {
   combos <- expand.grid(spec$held, KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
   if (length(spec$held) == 0) combos <- data.frame(row.names = 1)
@@ -297,7 +390,7 @@ surface_list <- function(spec, n, full_range) {
       if (!is.na(level)) fixed[[spec$pin$var]] <- spec$pin$values[[level]]
       surfaces[[length(surfaces) + 1]] <- list(
         level = level, fixed = fixed, chosen = fixed[several],
-        x = grid$x, y = grid$y, slices = slices
+        x = grid$x, y = grid$y, slices = slices, first = i == 1
       )
     }
   }
@@ -327,7 +420,8 @@ surface_predict <- function(spec, newdata, fixed, interval = "none") {
 # The heights of everything drawn from one surface:
 #   sheets  [y, x] matrices: the surface, then its interval's lower and upper
 #           edges; or, for a band, one sheet at each end of its range.
-#   lines   a vector per slice line, on each sheet the model itself gives.
+#   cuts    what each slice cuts out of them: the `middle` line on the surface,
+#           and the two `edges` of its interval or band. A band has no middle.
 surface_heights <- function(spec, surface, interval) {
   vars <- c(spec$axes$x$var, spec$axes$y$var)
   # expand.grid() varies x fastest, so predictions fill an [x, y] matrix column
@@ -336,20 +430,22 @@ surface_heights <- function(spec, surface, interval) {
   as_sheet <- function(z) t(matrix(z, nrow = length(surface$x)))
 
   ends <- if (is.null(spec$band)) list(NULL) else as.list(spec$band$values)
-  at_ends <- lapply(ends, function(end) {
-    fixed <- surface$fixed
-    if (!is.null(end)) fixed[[spec$band$var]] <- end
-    list(
-      sheets = lapply(surface_predict(spec, grid, fixed, interval), as_sheet),
-      lines = lapply(surface$slices, function(slice) {
-        path <- surface_slice_path(surface, slice)
-        list(slice = slice, path = path,
-             z = surface_predict(spec, setNames(path, vars), fixed)$fit)
-      })
-    )
+  # A list of columns: the fit and its interval, or the fit at each end
+  columns <- function(newdata) {
+    unname(unlist(lapply(ends, function(end) {
+      fixed <- surface$fixed
+      if (!is.null(end)) fixed[[spec$band$var]] <- end
+      as.list(surface_predict(spec, newdata, fixed, interval))
+    }), recursive = FALSE))
+  }
+  cuts <- lapply(surface$slices, function(slice) {
+    path <- surface_slice_path(surface, slice)
+    z <- columns(setNames(path, vars))
+    list(slice = slice, path = path,
+         middle = if (is.null(spec$band)) z[[1]],
+         edges = if (length(z) > 1) utils::tail(z, 2))
   })
-  list(sheets = unname(unlist(lapply(at_ends, `[[`, "sheets"), recursive = FALSE)),
-       lines = unlist(lapply(at_ends, `[[`, "lines"), recursive = FALSE))
+  list(sheets = lapply(columns(grid), as_sheet), cuts = cuts)
 }
 
 # The wall that closes the gap between two sheets, as a surface of its own: two
@@ -364,7 +460,7 @@ surface_wall <- function(surface, from, to) {
        z = rbind(from[rim], to[rim]))
 }
 
-# The raw x and y along a slice line: one axis stays at the slice's value.
+# The raw x and y along a slice: one axis stays at the slice's value.
 surface_slice_path <- function(surface, slice) {
   path <- if (slice$axis == "x") {
     list(x = slice$value, y = surface$y)
@@ -408,14 +504,15 @@ escape_html <- function(x) {
   gsub(">", "&gt;", x, fixed = TRUE)
 }
 
-# The equation and held values, as geom_slice_subtitle() words them, and a lone
-# slice. Values the legend or a label already shows are left out.
-surface_subtitle <- function(spec) {
+# The equation and held values, as geom_slice_subtitle() words them, and the
+# slices. Values the legend or a label already shows are left out.
+surface_subtitle <- function(spec, label) {
   lines <- lm_equation(spec$model)
-  held <- lapply(spec$held[lengths(spec$held) == 1], as_plain)
-  if (length(held) > 0) lines <- c(lines, slice_subtitle_held_line(held))
+  held <- spec$held
+  if ("predict_vars" %in% label) held <- held[lengths(held) == 1]
+  if (length(held) > 0) lines <- c(lines, slice_subtitle_held_line(lapply(held, as_plain)))
   if (!is.null(spec$band)) lines <- c(lines, slice_subtitle_band_line(spec$band))
-  if (length(spec$slices) == 1) lines <- c(lines, slice_heading(spec$slices[[1]]))
+  if (length(spec$slices) > 0 && !"slice" %in% label) lines <- c(lines, slice_heading(spec$slices))
   unlist(lapply(lines, strwrap, width = 90, exdent = 4))
 }
 
@@ -441,15 +538,32 @@ surface_hover <- function(spec, heading) {
          titles[3], ": %{z:.4~g}<extra></extra>")
 }
 
-slice_heading <- function(slice) paste0("slice at: ", slice$var, " = ", format_value(slice$value))
+# "slice at: hp = 110", or "slices at: hp = 110, 200; wt = 3"
+slice_heading <- function(slices) {
+  values <- split(vapply(slices, function(slice) format_value(slice$value), ""),
+                  factor(vapply(slices, `[[`, "", "var"), unique(vapply(slices, `[[`, "", "var"))))
+  paste0(if (length(slices) == 1) "slice at: " else "slices at: ",
+         paste0(names(values), " = ", vapply(values, paste, "", collapse = ", "), collapse = "; "))
+}
 
-# Slice lines are black on every surface, so that they stand out from it.
-SLICE_LINE_COLOR <- "black"
+# The lines of a slice are a dark shade of what they lie on, so that they stand
+# out from it and still belong to it.
+dark_shade <- function(color) {
+  grDevices::rgb(t(grDevices::col2rgb(color)) * 0.4, maxColorValue = 255)
+}
 
-# The surfaces, and what surface_heights() gives each: an interval or a band is a
-# closed shape, its two sheets joined by a wall. Hidden, they leave their lines
-# and labels behind.
-add_surfaces <- function(plot, spec, surfaces, interval, opacity, hidden) {
+# A slice through an interval or a band is a sheet, which needs to stand out
+# from the shape around it
+SLICE_SHEET_OPACITY <- 0.7
+SLICE_LINE_WIDTH <- 4
+SLICE_EDGE_WIDTH <- 2
+# Shading would make upright sheets look darker than level ones
+UNSHADED <- list(ambient = 1, diffuse = 0, specular = 0, fresnel = 0)
+
+# The surfaces, with the heights surface_heights() gives each: an interval or a
+# band is a closed shape, its two sheets joined by a wall. Hidden, they leave
+# their slices and labels behind.
+add_surfaces <- function(plot, spec, surfaces, interval, opacity, hidden, label, shadow) {
   x_axis <- spec$axes$x
   y_axis <- spec$axes$y
   band <- spec$band
@@ -467,13 +581,14 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity, hidden) {
     if (is.null(band)) return(surface$chosen)
     c(surface$chosen, setNames(list(band$values[j]), band$var))
   }
+  label_of <- function(chosen) {
+    if (length(chosen) > 0) label_text(names(chosen), chosen, "variable")
+  }
 
   labels <- list()
-  line_labels <- list()
   for (i in seq_along(surfaces)) {
     surface <- surfaces[[i]]
-    heights <- surface_heights(spec, surface, interval)
-    sheets <- heights$sheets
+    sheets <- surface$sheets
     pinned <- !is.na(surface$level)
     group <- if (pinned) surface$level else paste("surface", i)
     name <- if (pinned) escape_html(surface$level) else ""
@@ -495,19 +610,20 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity, hidden) {
     }
     for (j in seq_along(sheets)) {
       chosen <- chosen_at(surface, j)
-      label <- if (length(chosen) > 0) label_text(names(chosen), chosen, "variable")
-      heading <- c(if (pinned) surface$level, label, if (j > 1) limits[j - 1])
+      heading <- c(if (pinned) surface$level, label_of(chosen), if (j > 1) limits[j - 1])
       plot <- add_sheet(
         plot, surface$x, surface$y, sheets[[j]], sheet_opacity[j],
         hovertemplate = surface_hover(spec, escape_html(paste(heading, collapse = ", ")))
       )
-      if (!is.null(label) && (j == 1 || !is.null(band))) {
+      on_band <- names(chosen) %in% band$var
+      text <- label_of(chosen[ifelse(on_band, "band", "predict_vars") %in% label])
+      if (!is.null(text) && (j == 1 || (!is.null(band) && "band" %in% label))) {
         # The right-hand corner of the opening view
         at_x <- which.min(x_axis$show(surface$x))
         at_y <- which.max(y_axis$show(surface$y))
         labels[[length(labels) + 1]] <- data.frame(
           x = x_axis$show(surface$x)[at_x], y = y_axis$show(surface$y)[at_y],
-          z = sheets[[j]][at_y, at_x], text = escape_html(label),
+          z = sheets[[j]][at_y, at_x], text = escape_html(text),
           color = surface$color, level = surface$level
         )
       }
@@ -516,38 +632,126 @@ add_surfaces <- function(plot, spec, surfaces, interval, opacity, hidden) {
       edges <- utils::tail(seq_along(sheets), 2)
       wall <- surface_wall(surface, sheets[[edges[1]]], sheets[[edges[2]]])
       plot <- add_sheet(plot, wall$x, wall$y, wall$z, sheet_opacity[edges[1]],
-                        hoverinfo = "skip",
-                        # Unshaded, or the sides look darker than the sheets
-                        lighting = list(ambient = 1, diffuse = 0, specular = 0, fresnel = 0))
+                        hoverinfo = "skip", lighting = UNSHADED)
     }
-    for (line in heights$lines) {
-      if (length(spec$slices) > 1) {
-        # The end on the right of the opening view
-        path_x <- x_axis$show(line$path$x)
-        path_y <- y_axis$show(line$path$y)
-        end <- which.max(rank(path_y) - rank(path_x))
-        line_labels[[length(line_labels) + 1]] <- data.frame(
-          x = path_x[end], y = path_y[end], z = line$z[end],
-          text = escape_html(label_text(line$slice$var, line$slice$value, "variable")),
-          color = SLICE_LINE_COLOR, level = NA,
-          # Clear of the surface, whichever of its edges the line ends on
-          place = if (line$slice$axis == "x") "middle right" else "top center"
-        )
-      }
-      plot <- add_trace(
-        plot, type = "scatter3d", mode = "lines",
-        x = x_axis$show(line$path$x), y = y_axis$show(line$path$y), z = line$z,
-        line = list(color = SLICE_LINE_COLOR, width = 7),
-        name = name, legendgroup = group, showlegend = FALSE,
-        hovertemplate = surface_hover(
-          spec, escape_html(slice_heading(line$slice))
-        )
-      )
+    # A surface you can't see casts no shadow
+    if (casts_shadow(shadow, "surface") && !hidden && opacity > 0) {
+      plot <- add_surface_shadow(plot, spec, surface, sheet_opacity, shadow, group)
     }
   }
-  plot |>
-    add_surface_labels(do.call(rbind, labels)) |>
-    add_line_labels(do.call(rbind, line_labels))
+
+  plot <- add_surface_labels(plot, do.call(rbind, labels))
+  add_slices(plot, spec, surfaces, label, shadow)
+}
+
+# `x`, `y` and `z` are as plotly wants a surface's.
+add_flat_sheet <- function(plot, x, y, z, color, opacity, ...) {
+  add_trace(plot, type = "surface", x = x, y = y, z = z, opacity = opacity,
+            colorscale = as_colorscale(color), showscale = FALSE, lighting = UNSHADED,
+            showlegend = FALSE, hoverinfo = "skip", ...)
+}
+
+add_surface_shadow <- function(plot, spec, surface, sheet_opacity, shadow, group) {
+  # The pairs of sheets with something between them: a surface is its own pair
+  n <- length(surface$sheets)
+  pairs <- if (!is.null(spec$band)) list(1:2) else c(list(c(1, 1)), if (n > 1) list(2:3))
+  for (wall in shadow$walls) {
+    # Every surface over the same data has the same shadow on the floor
+    if (wall$flat == "z" && !surface$first) next
+    for (pair in if (wall$flat == "z") pairs[1] else pairs) {
+      cast <- surface_silhouette(
+        spec$axes$x$show(surface$x), spec$axes$y$show(surface$y),
+        surface$sheets[[pair[1]]], surface$sheets[[pair[2]]], wall
+      )
+      plot <- add_flat_sheet(plot, cast$x, cast$y, cast$z, surface$color,
+                             sheet_opacity[pair[1]] * SHADOW_STRENGTH,
+                             name = "shadow", legendgroup = group)
+    }
+  }
+  plot
+}
+
+# Each slice, on each surface it cuts: a line, or a sheet through an interval or
+# a band, which is what geom_slice() draws in 2D.
+add_slices <- function(plot, spec, surfaces, label, shadow) {
+  band <- spec$band
+  labels <- list()
+  for (i in seq_along(surfaces)) {
+    surface <- surfaces[[i]]
+    pinned <- !is.na(surface$level)
+    group <- if (pinned) surface$level else paste("surface", i)
+    name <- if (pinned) escape_html(surface$level) else ""
+    for (cut in surface$cuts) {
+      slice <- cut$slice
+      path_x <- spec$axes$x$show(cut$path$x)
+      path_y <- spec$axes$y$show(cut$path$y)
+      on_sheet <- !is.null(cut$edges)
+      fill <- slice$color %||% surface$color
+      # A chosen colour is darkened only where its line would vanish into a sheet
+      ink <- if (is.null(slice$color) || on_sheet) dark_shade(fill) else fill
+      add_line <- function(plot, x, y, z, width, ..., color = ink) {
+        add_trace(plot, type = "scatter3d", mode = "lines", x = x, y = y, z = z,
+                  line = list(color = color, width = width), legendgroup = group,
+                  showlegend = FALSE, ...)
+      }
+      # `strength` is less than 1 for a shadow
+      draw <- function(plot, x, y, strength, name, hover) {
+        if (on_sheet) {
+          plot <- add_flat_sheet(
+            plot, rbind(x, x, deparse.level = 0), rbind(y, y, deparse.level = 0),
+            rbind(cut$edges[[1]], cut$edges[[2]]), fill,
+            SLICE_SHEET_OPACITY * strength, name = name, legendgroup = group
+          )
+        }
+        lines <- if (is.null(cut$middle)) cut$edges else list(cut$middle)
+        width <- if (is.null(cut$middle)) SLICE_EDGE_WIDTH else SLICE_LINE_WIDTH
+        for (j in seq_along(lines)) {
+          plot <- add_line(plot, x, y, lines[[j]], width, opacity = strength, name = name,
+                           hovertemplate = hover[j], hoverinfo = if (is.null(hover)) "skip")
+        }
+        plot
+      }
+      ends <- if (is.null(band)) "" else {
+        vapply(band$values, function(v) paste0(", ", label_text(band$var, list(v), "variable")), "")
+      }
+      hover <- vapply(escape_html(paste0(slice_heading(list(slice)), ends)),
+                      function(heading) surface_hover(spec, heading), "", USE.NAMES = FALSE)
+      plot <- draw(plot, path_x, path_y, 1, name, hover)
+
+      heights <- unlist(c(list(cut$middle), cut$edges))
+      if (casts_shadow(shadow, "slice")) {
+        for (wall in shadow$walls) {
+          at <- wall$at()
+          if (wall$flat == slice$axis) {
+            # Face on: the geom_slice() plot
+            flat <- list(x = path_x, y = path_y)
+            flat[[wall$flat]][] <- at
+            plot <- draw(plot, flat$x, flat$y, SHADOW_STRENGTH, "shadow", NULL)
+          } else if (wall$flat != "z" || surface$first) {
+            # Edge on, or from above: a straight line
+            flat <- list(x = range(path_x), y = range(path_y), z = range(heights, na.rm = TRUE))
+            flat[[wall$flat]] <- rep(at, 2)
+            plot <- add_line(plot, flat$x, flat$y, flat$z, SLICE_LINE_WIDTH,
+                             color = slice$color %||% ink, opacity = SHADOW_STRENGTH, name = "shadow", hoverinfo = "skip")
+          }
+        }
+      }
+
+      if ("slice" %in% label) {
+        # The end on the right of the opening view
+        end <- which.max(rank(path_y) - rank(path_x))
+        top <- max(vapply(c(list(cut$middle), cut$edges), function(z) z[end] %||% -Inf, 0))
+        labels[[length(labels) + 1]] <- data.frame(
+          x = path_x[end], y = path_y[end], z = top,
+          text = escape_html(label_text(slice$var, list(slice$value), "variable")),
+          color = slice$color %||% ink, level = NA,
+          # Clear of the surface, whichever of its edges the slice ends on
+          place = if (slice$axis == "x") "middle right" else "top center"
+        )
+      }
+    }
+  }
+  add_slice_labels(plot, do.call(rbind, labels))
 }
 
 # The values behind each surface, worded as geom_slice_text() words them and
@@ -564,9 +768,9 @@ add_surface_labels <- function(plot, labels) {
   plot
 }
 
-# Several slice lines, each named at its end. One slice's lines all have the same
-# value, so only the topmost is named.
-add_line_labels <- function(plot, labels) {
+# Each slice, named at its end. It has the same value on every surface, so only
+# the topmost is named.
+add_slice_labels <- function(plot, labels) {
   if (is.null(labels)) return(plot)
   labels <- labels[order(-labels$z), ]
   labels <- labels[!duplicated(labels$text), ]
@@ -587,22 +791,24 @@ add_labels <- function(plot, rows, place) {
   plot
 }
 
-# The data, one trace per colour level, and its residuals. Sharing the level's
-# legend group means a click on the legend hides a level's points and surface
-# together.
-add_points <- function(plot, spec, colors, residuals) {
+# The points' places on the plot, and what colours them.
+surface_points <- function(spec, residuals) {
   data <- spec$data
   points <- data.frame(x = spec$axes$x$show(data[[spec$axes$x$var]]),
                        y = spec$axes$y$show(data[[spec$axes$y$var]]),
                        z = spec$z, name = escape_html(rownames(data)))
   points$shade <- spec$colour$value %||% spec$z
   if (residuals) points$fit <- surface_predict(spec, data, fixed = list())$fit
-
   points$level <- spec$colour$level
   # A row missing a coordinate has no place on the plot; plotly would drop it
   # with a warning of its own
-  points <- points[stats::complete.cases(points[c("x", "y", "z")]), ]
+  points[stats::complete.cases(points[c("x", "y", "z")]), ]
+}
 
+# The data, one trace per colour level, and its residuals. Sharing the level's
+# legend group means a click on the legend hides a level's points and surface
+# together.
+add_points <- function(plot, spec, points, colors, residuals, shadow) {
   levels <- levels(spec$colour$level)
   grouped <- length(levels) > 0
   dark <- "#444444"
@@ -632,6 +838,15 @@ add_points <- function(plot, spec, colors, residuals) {
       name = escape_html(group), legendgroup = group, showlegend = grouped,
       hovertemplate = surface_hover(spec, "%{text}")
     )
+    for (wall in if (casts_shadow(shadow, "point")) shadow$walls) {
+      cast <- rows
+      cast[[wall$flat]] <- wall$at()
+      plot <- add_markers(
+        plot, data = cast, x = ~x, y = ~y, z = ~z, type = "scatter3d", mode = "markers",
+        marker = utils::modifyList(marker, list(showscale = FALSE)), opacity = SHADOW_STRENGTH,
+        name = "shadow", legendgroup = group, showlegend = FALSE, hoverinfo = "skip"
+      )
+    }
     if (residuals) {
       gap <- rep(NA, nrow(rows)) # breaks the line between one point and the next
       plot <- add_trace(
@@ -692,17 +907,31 @@ add_points <- function(plot, spec, colors, residuals) {
 #'   `"none"` (default), `"confidence"` or `"prediction"`. Cannot be combined
 #'   with `band`.
 #' @param band Draw the reach of one predictor as a closed shape between the
-#'   surfaces at each end of its range, each labelled with its value. Takes the same values as in
-#'   [geom_slice()]. Raise `opacity` to 1 for a solid, which hides the points
-#'   inside it.
+#'   surfaces at each end of its range, each labelled with its value. Takes the
+#'   same values as in [geom_slice()]. Raise `opacity` to 1 for a solid, which
+#'   hides the points inside it.
 #' @param slice A named list of values for the predictors on the axes, such as
-#'   `slice = list(hp = 110)`. Each value draws a line on the surface: the same
-#'   line [geom_slice()] draws in 2D. Several lines are labelled with their
-#'   values; a single one is named above the plot. A surface that doesn't reach the value gets
-#'   no line.
+#'   `slice = list(hp = 110)`. Each value draws what [geom_slice()] draws in 2D: a
+#'   line on the surface, or an upright sheet through its interval or band. A
+#'   surface that doesn't reach the value isn't sliced.
+#' @param slice_color Colors for the slices: `FALSE` (default) for shades of the
+#'   surface's own, `TRUE` for a different one each, or a vector of colors.
 #' @param surface If `FALSE`, leave the surfaces out and keep everything else
 #'   where it was. Useful with `slice` when an axis variable takes only a few
 #'   values, because a surface also fills the gaps between them.
+#' @param shadow What casts a shadow on the walls behind the plot: any of
+#'   `"surface"`, `"slice"` and `"point"`, `TRUE` for all of them, or `FALSE`
+#'   (default) for none. A slice's shadow is its [geom_slice()] plot. Shadows stay
+#'   on their walls when you turn the plot.
+#' @param shadow_on The walls that shadows fall on, each named by the two axes it
+#'   shows, in either order. For a plot of `mpg` over `wt` and `hp`, `mpg ~ wt`
+#'   and `mpg ~ hp` are walls and `hp ~ wt` is the floor. Give several as a
+#'   `list()`. By default, the wall each slice faces and the floor.
+#' @param label What to label on the plot with its value: any of `"slice"`,
+#'   `"band"` and `"predict_vars"`, `TRUE` for all of them, or `FALSE` for none.
+#'   By default slices aren't labelled, because you can read them off their axis.
+#'   What isn't labelled is listed above the plot, and so is a predictor held at a
+#'   single value.
 #' @param residuals If `TRUE`, join each point to its own prediction. Needs every
 #'   predictor to be on an axis or pinned by the colour, because otherwise the
 #'   surface isn't the point's own prediction.
@@ -715,7 +944,9 @@ add_points <- function(plot, spec, colors, residuals) {
 #'   stopping at its own group's data range.
 #' @param opacity How solid the surfaces are, from 0 to 1 (default 0.6).
 #' @param subtitle If `TRUE` (default), describe the model above the plot: its
-#'   equation, any held values and a single slice.
+#'   equation, and the values that aren't labelled on it.
+#' @param ... Other spellings of the arguments above: British (`colour`) or
+#'   plural (`slices`, `slice_colors`, `labels`). Anything else is an error.
 #'
 #' @returns A plotly object (an interactive 3D plot). When printed — e.g. at
 #'   the console or in RStudio — it renders in the Viewer pane.
@@ -729,8 +960,11 @@ add_points <- function(plot, spec, colors, residuals) {
 #'   model <- lm(mpg ~ wt + I(wt^2) + hp, data = mtcars)
 #'   scatter_3d(model, residuals = TRUE)
 #'
-#'   # The line geom_slice() would draw at hp = 110, on the surface it cuts
+#'   # What geom_slice() would draw at hp = 110, where it cuts the surface. Its
+#'   # shadow on the wall is the 2D plot.
 #'   scatter_3d(model, slice = list(hp = 110))
+#'   scatter_3d(model, slice = list(hp = 110), interval = "confidence",
+#'              shadow = c("slice", "point"))
 #'
 #'   # A categorical predictor becomes one surface per level
 #'   scatter_3d(lm(Sepal.Length ~ Sepal.Width * Species + Petal.Length, iris))
@@ -748,9 +982,11 @@ add_points <- function(plot, spec, colors, residuals) {
 scatter_3d <- function(model, n = 50, colors = NULL,
                        x = NULL, y = NULL, z = NULL, color = NULL,
                        predict_vars = list(), interval = "none", band = FALSE,
-                       slice = list(), residuals = FALSE, back_transform = NULL,
-                       full_range = FALSE, opacity = 0.6, subtitle = TRUE,
-                       surface = TRUE) {
+                       slice = list(), slice_color = FALSE, surface = TRUE,
+                       shadow = FALSE, shadow_on = NULL, label = c("band", "predict_vars"),
+                       residuals = FALSE, back_transform = NULL,
+                       full_range = FALSE, opacity = 0.6, subtitle = TRUE, ...) {
+  use_arg_aliases(match.call(expand.dots = FALSE), environment())
   check_slice_model(model, "scatter_3d")
   mapping <- list(x = surface_quosure(x, "x"), y = surface_quosure(y, "y"),
                   z = surface_quosure(z, "z"), colour = surface_quosure(color, "color"))
@@ -762,11 +998,21 @@ scatter_3d <- function(model, n = 50, colors = NULL,
   interval <- check_slice_interval(interval)
   band <- check_slice_band(band, interval, "scatter_3d() plot")
   back_transform <- check_back_transform(back_transform)
+  label <- check_surface_parts(label, "label", c("slice", "band", "predict_vars"))
+  shadow <- check_surface_parts(shadow, "shadow", c("surface", "slice", "point"))
+  if (!is.null(shadow_on) && length(shadow) == 0) {
+    slice_warn(
+      what = "`shadow_on` is ignored, because nothing casts a shadow.",
+      hint = "Add 'shadow = TRUE', or name what should cast one, such as 'shadow = \"slice\"'."
+    )
+  }
 
   data <- slice_full_data(model)
   reserved <- c(names(predict_vars), if (is.character(band)) band)
   mapping <- surface_mapping(model, mapping, data, back_transform, reserved)
   spec <- surface_spec(model, mapping, data, predict_vars, band, slice, back_transform)
+  slice_colors <- surface_slice_colors(slice_color, length(spec$slices))
+  for (i in seq_along(slice_colors)) spec$slices[[i]]$color <- slice_colors[i]
   surfaces <- surface_list(spec, n, full_range)
   drawn <- unique(unlist(lapply(surfaces, `[[`, "slices"), recursive = FALSE))
   for (slice in setdiff(spec$slices, drawn)) {
@@ -789,12 +1035,23 @@ scatter_3d <- function(model, n = 50, colors = NULL,
     residuals <- FALSE
   }
 
+  surfaces <- lapply(surfaces, function(surface) c(surface, surface_heights(spec, surface, interval)))
   surfaces <- color_surfaces(surfaces, spec, colors)
+  points <- surface_points(spec, residuals)
+  reach <- list(
+    x = range(points$x, spec$axes$x$show(unlist(lapply(surfaces, `[[`, "x")))),
+    y = range(points$y, spec$axes$y$show(unlist(lapply(surfaces, `[[`, "y")))),
+    z = range(points$z, unlist(lapply(surfaces, `[[`, "sheets")), na.rm = TRUE)
+  )
+  shadow <- surface_shadow(shadow, if (length(shadow) > 0) shadow_walls(shadow_on, spec), reach)
   plot <- plot_ly() |>
-    add_surfaces(spec, surfaces, interval, opacity, hidden = !surface) |>
-    add_points(spec, colors, residuals)
+    add_surfaces(spec, surfaces, interval, opacity, hidden = !surface, label, shadow) |>
+    add_points(spec, points, colors, residuals, shadow)
 
-  title <- if (subtitle) surface_subtitle(spec)
+  title <- if (subtitle) surface_subtitle(spec, label)
+  axis <- function(title, name) {
+    c(list(title = title), if (length(shadow$casts) > 0) list(range = shadow_axis_range(reach[[name]])))
+  }
   layout(
     plot,
     title = list(text = paste(escape_html(title), collapse = "<br>"), x = 0.02,
@@ -802,9 +1059,9 @@ scatter_3d <- function(model, n = 50, colors = NULL,
     margin = list(t = 20 + 17 * length(title)),
     legend = list(title = list(text = escape_html(if (is.null(spec$colour$level)) "" else spec$colour$title))),
     scene = list(
-      xaxis = list(title = spec$axes$x$title),
-      yaxis = list(title = spec$axes$y$title),
-      zaxis = list(title = spec$z_title),
+      xaxis = axis(spec$axes$x$title, "x"),
+      yaxis = axis(spec$axes$y$title, "y"),
+      zaxis = axis(spec$z_title, "z"),
       aspectmode = "cube",
       # plotly's default view crops the nearest corner
       camera = list(eye = list(x = 1.5, y = 1.5, z = 1.1), center = list(x = 0, y = 0, z = -0.1))

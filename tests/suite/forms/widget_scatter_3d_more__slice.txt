@@ -42,8 +42,8 @@
       "hovertemplate": ["<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: qsec = 18<\/b><br>wt: %{x:.4~g}<br>qsec: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 1",
       "line": {
-        "color": "black",
-        "width": 7
+        "color": "#36525E",
+        "width": 4
       },
       "marker": {
         "color": "rgba(255,127,14,1)",
@@ -53,6 +53,7 @@
       },
       "mode": "lines",
       "name": "",
+      "opacity": 1,
       "showlegend": false,
       "type": "scatter3d",
       "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],

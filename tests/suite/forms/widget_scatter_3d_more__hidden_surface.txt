@@ -44,8 +44,8 @@
       "hovertemplate": ["<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 4<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 1",
       "line": {
-        "color": "black",
-        "width": 7
+        "color": "#36525E",
+        "width": 4
       },
       "marker": {
         "color": "rgba(255,127,14,1)",
@@ -55,6 +55,7 @@
       },
       "mode": "lines",
       "name": "",
+      "opacity": 1,
       "showlegend": false,
       "type": "scatter3d",
       "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
@@ -72,8 +73,8 @@
       "hovertemplate": ["<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 6<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 1",
       "line": {
-        "color": "black",
-        "width": 7
+        "color": "#36525E",
+        "width": 4
       },
       "marker": {
         "color": "rgba(44,160,44,1)",
@@ -83,6 +84,7 @@
       },
       "mode": "lines",
       "name": "",
+      "opacity": 1,
       "showlegend": false,
       "type": "scatter3d",
       "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
@@ -100,8 +102,8 @@
       "hovertemplate": ["<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: cyl = 8<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "surface 1",
       "line": {
-        "color": "black",
-        "width": 7
+        "color": "#36525E",
+        "width": 4
       },
       "marker": {
         "color": "rgba(214,39,40,1)",
@@ -111,6 +113,7 @@
       },
       "mode": "lines",
       "name": "",
+      "opacity": 1,
       "showlegend": false,
       "type": "scatter3d",
       "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
@@ -125,114 +128,15 @@
         "color": "rgba(148,103,189,1)"
       },
       "frame": null,
-      "hoverinfo": "skip",
-      "legendgroup": "labels",
+      "hovertemplate": ["<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "points",
       "line": {
         "color": "rgba(148,103,189,1)"
       },
       "marker": {
-        "color": "rgba(148,103,189,1)",
-        "line": {
-          "color": "rgba(148,103,189,1)"
-        }
-      },
-      "mode": "text",
-      "name": "label",
-      "showlegend": false,
-      "text": "cyl: 4",
-      "textfont": {
-        "color": "black",
-        "size": 13
-      },
-      "textposition": "top center",
-      "type": "scatter3d",
-      "x": 1.513,
-      "y": 4,
-      "z": 30.8905
-    },
-    {
-      "error_x": {
-        "color": "rgba(140,86,75,1)"
-      },
-      "error_y": {
-        "color": "rgba(140,86,75,1)"
-      },
-      "frame": null,
-      "hoverinfo": "skip",
-      "legendgroup": "labels",
-      "line": {
-        "color": "rgba(140,86,75,1)"
-      },
-      "marker": {
-        "color": "rgba(140,86,75,1)",
-        "line": {
-          "color": "rgba(140,86,75,1)"
-        }
-      },
-      "mode": "text",
-      "name": "label",
-      "showlegend": false,
-      "text": "cyl: 6",
-      "textfont": {
-        "color": "black",
-        "size": 13
-      },
-      "textposition": "top center",
-      "type": "scatter3d",
-      "x": 1.513,
-      "y": 6,
-      "z": 25.7302
-    },
-    {
-      "error_x": {
-        "color": "rgba(227,119,194,1)"
-      },
-      "error_y": {
-        "color": "rgba(227,119,194,1)"
-      },
-      "frame": null,
-      "hoverinfo": "skip",
-      "legendgroup": "labels",
-      "line": {
-        "color": "rgba(227,119,194,1)"
-      },
-      "marker": {
-        "color": "rgba(227,119,194,1)",
-        "line": {
-          "color": "rgba(227,119,194,1)"
-        }
-      },
-      "mode": "text",
-      "name": "label",
-      "showlegend": false,
-      "text": "cyl: 8",
-      "textfont": {
-        "color": "black",
-        "size": 13
-      },
-      "textposition": "top center",
-      "type": "scatter3d",
-      "x": 1.513,
-      "y": 8,
-      "z": 20.57
-    },
-    {
-      "error_x": {
-        "color": "rgba(127,127,127,1)"
-      },
-      "error_y": {
-        "color": "rgba(127,127,127,1)"
-      },
-      "frame": null,
-      "hovertemplate": ["<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>cyl: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
-      "legendgroup": "points",
-      "line": {
-        "color": "rgba(127,127,127,1)"
-      },
-      "marker": {
         "color": "#444444",
         "line": {
-          "color": "rgba(127,127,127,1)"
+          "color": "rgba(148,103,189,1)"
         },
         "size": 4
       },
@@ -257,7 +161,7 @@
       "b": 40,
       "l": 60,
       "r": 10,
-      "t": 37
+      "t": 54
     },
     "scene": {
       "aspectmode": "cube",
@@ -288,7 +192,7 @@
       "font": {
         "size": 13
       },
-      "text": "mpg = 54.3 - 8.66*wt - 3.8*cyl + 0.808*wt:cyl",
+      "text": "mpg = 54.3 - 8.66*wt - 3.8*cyl + 0.808*wt:cyl<br>slices at: cyl = 4, 6, 8",
       "x": 0.02,
       "xanchor": "left",
       "y": 0.98,

@@ -6,15 +6,21 @@
   `geom_slice()`. Choose variables with plotly-style formulas, such as
   `scatter_3d(model, x = ~wt, y = ~hp, color = ~factor(cyl))`. New arguments:
   `x`, `y`, `z`, `color`, `predict_vars`, `interval`, `band`, `slice`,
-  `residuals`, `back_transform`, `full_range`, `opacity`, `subtitle` and
-  `surface`.
+  `slice_color`, `surface`, `shadow`, `shadow_on`, `label`, `residuals`,
+  `back_transform`, `full_range`, `opacity` and `subtitle`.
 * `scatter_3d()`'s points are plain by default, as in the 2D plots, instead of
   shaded blue to yellow by the response. `colors` or a continuous
   `color` shades them.
 * `scatter_3d()` draws an interval or a band as a closed shape.
 * `scatter_3d()` labels the surfaces of several held values, and the two sides of
-  a band, as `geom_slice_text()` labels lines. Colour is left to `color`. Several
-  `slice` lines are labelled too; a single one is named above the plot.
+  a band, as `geom_slice_text()` labels lines. `label` chooses what is labelled;
+  the rest is listed above the plot.
+* `scatter_3d(slice = )` draws what `geom_slice()` does at that value: a line, or
+  a sheet through an interval or band. `slice_color` colours them.
+* `scatter_3d(shadow = )` casts the surfaces, slices or points onto the walls and
+  floor. A slice's shadow on the wall is its `geom_slice()` plot.
+* `scatter_3d()` also takes British and plural spellings of its arguments, such as
+  `colour` and `slices`.
 * `scatter_3d()` back-transforms a transformed response, so the surface and the
   points share a scale. Before, `lm(log(y) ~ ...)` drew them on different ones.
 * `scatter_3d()`'s default grid is now 50 points per axis instead of 100.

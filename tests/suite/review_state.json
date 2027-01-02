@@ -1039,6 +1039,22 @@
     "engine_version": "",
     "status": "Agent approved"
   },
+  "cond_scatter_3d/argument_twice": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "f84f0dce81f6",
+    "parts": {
+      "main": "f84f0dce81f6"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_scatter_3d/axis_not_predictor": {
     "agent_note": "",
     "rejection_note": "",
@@ -1199,6 +1215,70 @@
     "engine_version": "",
     "status": "Unreviewed"
   },
+  "cond_scatter_3d/shadow_on_not_a_wall": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "649fb61805a9",
+    "parts": {
+      "main": "649fb61805a9"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/shadow_on_without_shadow": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "5e04ca69ba34",
+    "parts": {
+      "main": "5e04ca69ba34"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/shadow_unknown": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "e142bf590b13",
+    "parts": {
+      "main": "e142bf590b13"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
+  "cond_scatter_3d/slice_color_not_a_color": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "0f424b92902d",
+    "parts": {
+      "main": "0f424b92902d"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
+  },
   "cond_scatter_3d/slice_not_on_axis": {
     "agent_note": "",
     "rejection_note": "",
@@ -1262,6 +1342,22 @@
     },
     "engine_version": "",
     "status": "Agent approved"
+  },
+  "cond_scatter_3d/unknown_argument": {
+    "agent_note": "",
+    "rejection_note": "",
+    "who": "runner",
+    "when": "2027-01-01T22:34:26-0700",
+    "case": "cond_scatter_3d",
+    "type": "conditions",
+    "view": "text",
+    "states": "conditions",
+    "fingerprint": "cdcd97cbbe4e",
+    "parts": {
+      "main": "cdcd97cbbe4e"
+    },
+    "engine_version": "",
+    "status": "Unreviewed"
   },
   "cond_slice_2d/data_changed": {
     "agent_note": "One error naming `m` with a refit example using the model's own name. Reads well.",
@@ -2948,10 +3044,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/held_slices": {
-    "agent_note": "Labels now match what they name: black for the slice lines, skyblue for the surfaces, so the two kinds can't be confused.",
+    "agent_note": "Now made with label = TRUE: dark blue qsec labels on the lines, skyblue hp labels on the surfaces. One point overlaps the 16, still readable.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T11:52:20-0700",
+    "when": "2027-01-01T22:38:24-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -2960,9 +3056,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "7da920c4be38",
+    "fingerprint": "75327e5dec38",
     "parts": {
-      "figure": "f6e22d49d15d",
+      "figure": "8da90354e77a",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -2970,10 +3066,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/hidden_surface": {
-    "agent_note": "Three lines, each through its own cylinder count's points, with no surface over the gaps and the axes still full length. slice shows a line on its surface; only this one shows a plot without one.",
+    "agent_note": "Slices aren't labelled by default any more; the text lists cyl 4, 6, 8 and each line sits at its value on the axis.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T12:39:43-0700",
+    "when": "2027-01-01T22:38:27-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -2982,9 +3078,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "505dea35ac81",
+    "fingerprint": "a791769f6c60",
     "parts": {
-      "figure": "74f709084da1",
+      "figure": "d4efb8d35ad6",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -3014,10 +3110,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/interval_slice": {
-    "agent_note": "Only the slice line's colour changed, to black. It stands out from the surface and still reads through what's in front of it.",
+    "agent_note": "The slice is now a sheet through the interval with its line on the surface. The interval is thin here, so the sheet is too, which is true to the model.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T11:52:17-0700",
+    "when": "2027-01-01T22:38:20-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -3026,9 +3122,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "478c6dff31d7",
+    "fingerprint": "67939a5edf14",
     "parts": {
-      "figure": "1ea4a8937f8b",
+      "figure": "5f8373a4962f",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -3080,10 +3176,10 @@
     "status": "Agent approved"
   },
   "widget_scatter_3d_more/slice": {
-    "agent_note": "Only the slice line's colour changed, to black. It stands out from the surface and still reads through what's in front of it.",
+    "agent_note": "The line is now thinner and a dark shade of the surface. It still stands out, and both lines of text are there.",
     "rejection_note": "",
     "who": "agent",
-    "when": "2027-01-01T11:52:14-0700",
+    "when": "2027-01-01T22:38:16-0700",
     "case": "widget_scatter_3d_more",
     "type": "plotly_3d",
     "view": "states",
@@ -3092,9 +3188,9 @@
       "top",
       "side"
     ],
-    "fingerprint": "1af64af04361",
+    "fingerprint": "059bbea1a647",
     "parts": {
-      "figure": "80f2108388ed",
+      "figure": "0d834b6ad362",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },
@@ -3117,6 +3213,94 @@
     "fingerprint": "78a6fc11785d",
     "parts": {
       "figure": "ce54a7020359",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/band": {
+    "agent_note": "Both sheets fill the band exactly, edged thinly in dark blue, and the text lists qsec 16 and 20. interval_slice has a middle line and no edges; this has edges and no middle.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:37:58-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "3332f4d9d7e6",
+    "parts": {
+      "figure": "c2b3c4e6060e",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/shadow": {
+    "agent_note": "The back wall shows both slices, the points and the band's faint outline; the floor lines sit at qsec 16 and 20. The only output with all three kinds of shadow.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:05-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "2f4f7e3172a1",
+    "parts": {
+      "figure": "6b1d996ac303",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/shadow_levels": {
+    "agent_note": "Red and teal each cast shadows in their own colour on both walls and the floor. Busy, but it is the one output where a shadow could take the wrong level's colour.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:09-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "a23030ea020a",
+    "parts": {
+      "figure": "0e9c58a82076",
+      "presets": "4d0746003d0e",
+      "shell": "3634b05d2a92"
+    },
+    "engine_version": "",
+    "status": "Agent approved"
+  },
+  "widget_scatter_3d_slices/slice_color": {
+    "agent_note": "Red, green and blue sheets with matching labels, wall shadows and floor lines. hidden_surface has one shade throughout and no intervals.",
+    "rejection_note": "",
+    "who": "agent",
+    "when": "2027-01-01T22:38:13-0700",
+    "case": "widget_scatter_3d_slices",
+    "type": "plotly_3d",
+    "view": "states",
+    "states": [
+      "default",
+      "top",
+      "side"
+    ],
+    "fingerprint": "2ce911f75be5",
+    "parts": {
+      "figure": "3daa924ef9e7",
       "presets": "4d0746003d0e",
       "shell": "3634b05d2a92"
     },

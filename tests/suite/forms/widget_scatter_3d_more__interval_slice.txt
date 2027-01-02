@@ -116,32 +116,36 @@
       "z": [29.9038, 34.6805, 28.3319, 32.0191, 26.7015, 29.7226, 24.9848, 27.819, 23.2305, 26.2594, 21.5345, 24.948, 19.9667, 23.8148, 18.5591, 22.8279, 17.3194, 21.9797, 16.241, 21.2766, 15.3084, 20.7342, 14.4999, 20.3742, 13.7911, 20.221, 13.1586, 20.298, 12.5836, 20.624, 12.5836, 20.624, 12.2642, 19.8403, 11.929, 19.0725, 11.5748, 18.3237, 11.1981, 17.5974, 10.795, 16.8975, 10.3616, 16.2279, 9.89406, 15.5925, 9.3893, 14.9942, 8.84547, 14.435, 8.26225, 13.9153, 7.64093, 13.4336, 6.98417, 12.9873, 6.29553, 12.573, 5.57899, 12.1865, 5.57899, 12.1865, 6.11411, 11.9004, 6.63837, 11.9317, 7.16599, 12.2661, 7.72958, 12.871, 8.36819, 13.7074, 9.11394, 14.7431, 9.9861, 15.9589, 10.9915, 17.348, 12.1268, 18.9136, 13.3819, 20.6659, 14.7422, 22.6195, 16.1914, 24.7907, 17.7142, 27.1947, 19.2978, 29.8444, 19.2978, 29.8444, 20.1436, 30.1017, 20.9843, 30.364, 21.8188, 30.6325, 22.6459, 30.9084, 23.464, 31.1933, 24.2711, 31.4891, 25.0648, 31.7985, 25.8419, 32.1244, 26.5986, 32.4707, 27.3303, 32.842, 28.0319, 33.2435, 28.6978, 33.6805, 29.323, 34.1583, 29.9038, 34.6805]
     },
     {
-      "error_x": {
-        "color": "rgba(148,103,189,1)"
+      "colorbar": {
+        "ticklen": 2,
+        "title": "z"
       },
-      "error_y": {
-        "color": "rgba(148,103,189,1)"
-      },
+      "colorscale": [
+        [
+          0,
+          "#87CEEB"
+        ],
+        [
+          1,
+          "#87CEEB"
+        ]
+      ],
       "frame": null,
-      "hovertemplate": ["<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "hoverinfo": "skip",
       "legendgroup": "surface 1",
-      "line": {
-        "color": "black",
-        "width": 7
+      "lighting": {
+        "ambient": 1,
+        "diffuse": 0,
+        "fresnel": 0,
+        "specular": 0
       },
-      "marker": {
-        "color": "rgba(148,103,189,1)",
-        "line": {
-          "color": "rgba(148,103,189,1)"
-        }
-      },
-      "mode": "lines",
-      "name": "",
+      "opacity": 0.7,
       "showlegend": false,
-      "type": "scatter3d",
-      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
-      "y": [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200],
-      "z": [28.2543, 26.1376, 24.1742, 22.364, 20.7071, 19.2034, 17.8529, 16.6557, 15.6117, 14.721, 13.9835, 13.3992, 12.9682, 12.6904, 12.5659]
+      "showscale": false,
+      "type": "surface",
+      "x": [1.513, 1.513, 1.79236, 1.79236, 2.07171, 2.07171, 2.35107, 2.35107, 2.63043, 2.63043, 2.90979, 2.90979, 3.18914, 3.18914, 3.4685, 3.4685, 3.74786, 3.74786, 4.02721, 4.02721, 4.30657, 4.30657, 4.58593, 4.58593, 4.86529, 4.86529, 5.14464, 5.14464, 5.424, 5.424],
+      "y": [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200],
+      "z": [24.8113, 31.6974, 23.3157, 28.9596, 21.8618, 26.4866, 20.4505, 24.2776, 19.0879, 22.3262, 17.7883, 20.6185, 16.5724, 19.1334, 15.4606, 17.8508, 14.4611, 16.7624, 13.5625, 15.8794, 12.7353, 15.2316, 11.9477, 14.8508, 11.1836, 14.7528, 10.4439, 14.937, 9.73593, 15.3959]
     },
     {
       "error_x": {
@@ -151,15 +155,44 @@
         "color": "rgba(140,86,75,1)"
       },
       "frame": null,
+      "hovertemplate": ["<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>slice at: hp = 200<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
+      "legendgroup": "surface 1",
+      "line": {
+        "color": "#36525E",
+        "width": 4
+      },
+      "marker": {
+        "color": "rgba(140,86,75,1)",
+        "line": {
+          "color": "rgba(140,86,75,1)"
+        }
+      },
+      "mode": "lines",
+      "name": "",
+      "opacity": 1,
+      "showlegend": false,
+      "type": "scatter3d",
+      "x": [1.513, 1.79236, 2.07171, 2.35107, 2.63043, 2.90979, 3.18914, 3.4685, 3.74786, 4.02721, 4.30657, 4.58593, 4.86529, 5.14464, 5.424],
+      "y": [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200],
+      "z": [28.2543, 26.1376, 24.1742, 22.364, 20.7071, 19.2034, 17.8529, 16.6557, 15.6117, 14.721, 13.9835, 13.3992, 12.9682, 12.6904, 12.5659]
+    },
+    {
+      "error_x": {
+        "color": "rgba(227,119,194,1)"
+      },
+      "error_y": {
+        "color": "rgba(227,119,194,1)"
+      },
+      "frame": null,
       "hovertemplate": ["<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>", "<b>%{text}<\/b><br>wt: %{x:.4~g}<br>hp: %{y:.4~g}<br>mpg: %{z:.4~g}<extra><\/extra>"],
       "legendgroup": "points",
       "line": {
-        "color": "rgba(140,86,75,1)"
+        "color": "rgba(227,119,194,1)"
       },
       "marker": {
         "color": "#444444",
         "line": {
-          "color": "rgba(140,86,75,1)"
+          "color": "rgba(227,119,194,1)"
         },
         "size": 4
       },

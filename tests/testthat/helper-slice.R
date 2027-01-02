@@ -65,3 +65,29 @@ raises <- function(name, call, kinds, has = character(), format = TRUE, purpose 
 # A plot's subtitle (or caption) once every layer has been added, with the
 # messages its construction raises silenced.
 annotation_of <- function(p, what = "subtitle") p$labels[[what]]
+
+# plotly tags built vectors with an apiSrc attribute; the values are what count.
+strip_api <- function(x) {
+  if (is.list(x)) return(lapply(x, strip_api))
+  attr(x, "apiSrc") <- NULL
+  x
+}
+figure <- function(widget) strip_api(plotly::plotly_build(widget)$x)
+# What you see of some traces. plotly_build() also fills in defaults that a trace
+# doesn't use, and they depend on how many traces there are.
+drawn <- function(traces) {
+  lapply(unname(traces), function(t) {
+    seen <- c("type", "mode", "x", "y", "z", "text", "textposition", "textfont", "opacity", "name",
+              "legendgroup", "showlegend", "hovertemplate", "hoverinfo", if (t$type == "surface") "colorscale",
+              if (identical(t$mode, "lines")) "line", if (identical(t$mode, "markers")) "marker")
+    t[intersect(seen, names(t))]
+  })
+}
+# The whole plot as seen, for asking whether two calls make the same one.
+plot_seen <- function(widget) {
+  x <- figure(widget)
+  list(data = drawn(x$data), title = x$layout$title, scene = x$layout$scene, legend = x$layout$legend)
+}
+traces_of <- function(widget, type, mode = NULL) {
+  Filter(function(t) t$type == type && (is.null(mode) || t$mode == mode), figure(widget)$data)
+}

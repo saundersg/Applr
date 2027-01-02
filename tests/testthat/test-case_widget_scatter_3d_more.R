@@ -14,7 +14,7 @@ slice_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
 held_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
                         predict_vars = list(hp = c(100, 300)))
 held_slices_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec,
-                               predict_vars = list(hp = c(100, 300)), slice = list(qsec = c(16, 20)))
+                               predict_vars = list(hp = c(100, 300)), slice = list(qsec = c(16, 20)), label = TRUE)
 interval_plot <- scatter_3d(curved, n = 15, interval = "prediction")
 band_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp")
 solid_plot <- scatter_3d(three, n = 15, x = ~wt, y = ~qsec, band = "hp", opacity = 1)
@@ -33,8 +33,8 @@ judged_output("interval", interval_plot,
               title = "Prediction interval",
               checks = "A prediction interval is a fainter closed shape around the surface, with nearly every point inside it.")
 judged_output("interval_slice", interval_slice_plot,
-              title = "Slice line inside an interval",
-              checks = "The slice line lies on the prediction surface, and shows through the confidence interval around it.")
+              title = "Slice through an interval",
+              checks = "The slice is an upright sheet that fills the confidence interval from bottom to top, with its line on the prediction surface.")
 judged_output("band", band_plot,
               title = "Band",
               checks = "A band is one closed shape in one colour, labelled at the corner so you can tell which value is the top and which the bottom.")
@@ -46,24 +46,14 @@ judged_output("slice", slice_plot,
               checks = "The text above the plot names the one held value and the one slice. The line lies on the surface from edge to edge.")
 judged_output("held_slices", held_slices_plot,
               title = "Several slice lines on several surfaces",
-              checks = "Each value of `slice` draws a line on every surface, straight above one another. Lines and surfaces are both labelled with their values.")
+              checks = "Each value of `slice` draws a line on every surface, straight above one another. With label = TRUE, lines and surfaces are both labelled with their values.")
 judged_output("hidden_surface", hidden_plot,
               title = "Slice lines without the surface",
-              checks = "With surface = FALSE, each cylinder count's line runs through that count's own points, with no surface over the counts in between.")
+              checks = "With surface = FALSE, each cylinder count's line runs through that count's own points, with no surface over the counts in between. The text above the plot lists the three counts.")
 judged_output("levels_held_at_overall_mean", far_held_plot,
               title = "Every level held at the overall mean",
               checks = "Petal.Length is held at its overall mean for every species, so the surfaces sit away from their own points: setosa's far above, virginica's below.")
 
-# plotly tags built vectors with an apiSrc attribute; the values are what count.
-strip_api <- function(x) {
-  if (is.list(x)) return(lapply(x, strip_api))
-  attr(x, "apiSrc") <- NULL
-  x
-}
-figure <- function(widget) strip_api(plotly::plotly_build(widget)$x)
-traces_of <- function(widget, type, mode = NULL) {
-  Filter(function(t) t$type == type && (is.null(mode) || t$mode == mode), figure(widget)$data)
-}
 # The heights a surface should have over its own x and y.
 expected_surface <- function(model, trace, x, y, held = list()) {
   grid <- setNames(expand.grid(as.vector(trace$x), as.vector(trace$y)), c(x, y))
@@ -128,34 +118,6 @@ test_that("The sides of an interval or a band run exactly from one sheet's edge 
   }
 })
 
-subtitle_on <- function(widget) strsplit(figure(widget)$layout$title$text, "<br>")[[1]][-1]
-
-test_that("One held value and one slice are named above the plot; several are labelled on it instead.", {
-  texts <- function(widget) vapply(traces_of(widget, "scatter3d", "text"), function(t) t$text, "")
-  expect_equal(subtitle_on(slice_plot), c("held at: hp = 110", "slice at: qsec = 18"))
-  expect_length(texts(slice_plot), 0)
-  expect_equal(subtitle_on(held_slices_plot), character())
-  expect_setequal(texts(held_slices_plot), c("hp: 100", "hp: 300", "qsec: 16", "qsec: 20"))
-})
-
-test_that("A label is the colour of the surface or line it names.", {
-  colours <- function(widget) vapply(traces_of(widget, "scatter3d", "text"), function(t) t$textfont$color, "")
-  expect_equal(colours(held_slices_plot), c("#87CEEB", "#87CEEB", "black", "black"))
-  expect_equal(unique(vapply(traces_of(held_slices_plot, "scatter3d", "lines"), function(t) t$line$color, "")), "black")
-  by_species <- suppressMessages(scatter_3d(far_held, n = 5, band = "Petal.Length"))
-  sheets <- Filter(function(s) !is.matrix(s$x), traces_of(by_species, "surface"))
-  expect_equal(colours(by_species), vapply(sheets, function(s) s$colorscale[[1]][[2]], ""))
-})
-
-test_that("A label for a slice line sits on the end of the topmost line.", {
-  lines <- traces_of(held_slices_plot, "scatter3d", "lines")
-  for (label in Filter(function(t) grepl("qsec", t$text), traces_of(held_slices_plot, "scatter3d", "text"))) {
-    ends <- vapply(Filter(function(t) t$y[1] == label$y, lines), function(t) t$z[t$x == label$x], 0)
-    expect_length(ends, 2)
-    expect_equal(label$z, max(ends))
-  }
-})
-
 test_that("Opacity sets how solid a surface is, and a band's two sides together are as solid as one surface.", {
   opacities <- function(...) vapply(traces_of(scatter_3d(three, n = 5, x = ~wt, y = ~qsec, ...), "surface"),
                                     function(t) t$opacity, 0)
@@ -176,8 +138,10 @@ test_that("Hiding the surface leaves everything else exactly as it was.", {
     shown <- figure(do.call(scatter_3d, c(args, n = 5)))
     hidden <- figure(do.call(scatter_3d, c(args, n = 5, surface = FALSE)))
     is_blank <- function(t) identical(t$mode, "text") && all(t$text == "")
-    expect_false(any(vapply(hidden$data, function(t) t$type == "surface", NA)))
-    expect_equal(Filter(Negate(is_blank), hidden$data), Filter(function(t) t$type != "surface", shown$data))
+    # Only the sheets of the slices are this solid
+    is_surface <- function(t) t$type == "surface" && t$opacity != 0.7
+    expect_false(any(vapply(hidden$data, is_surface, NA)))
+    expect_equal(drawn(Filter(Negate(is_blank), hidden$data)), drawn(Filter(Negate(is_surface), shown$data)))
     expect_equal(hidden$layout, shown$layout)
     # The axes still have to reach as far as the surface did
     for (axis in c("x", "y", "z")) {

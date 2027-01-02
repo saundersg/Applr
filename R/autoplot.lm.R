@@ -142,10 +142,12 @@ autoplot.lm <- function(object, mapping = NULL, type = c("2d", "3d"),
   if (type == "3d") {
     if (missing(interval)) interval <- "none"
     dots <- list(...)
+    names(dots) <- canonical_args(names(dots))
     # A formula in `...`, as scatter_3d()'s own hints suggest, beats the aes()
     variables <- aes_to_formulas(mapping)
     variables <- variables[setdiff(names(variables), names(dots))]
-    return(do.call(scatter_3d, c(list(object, interval = interval), variables, dots)))
+    if (!"interval" %in% names(dots)) dots$interval <- interval
+    return(do.call(scatter_3d, c(list(object), variables, dots)))
   }
 
   # slice_model_frame() can sometimes recover data-argument-less models from
